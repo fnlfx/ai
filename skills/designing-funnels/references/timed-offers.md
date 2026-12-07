@@ -9,19 +9,27 @@ full price. FunnelFox's own editor does this with a **full-price twin**
 
 ## When it applies
 
-Whenever you build or edit a paywall that has both a Timer and a discount. Skip it only when the
-user explicitly asks for different expiry behaviour, or a twin already exists (a screen titled
-"… (no discount)" that the Timer's completion leads to). Never create a second twin; update the
-existing one when prices change.
+Whenever you build or edit a paywall that has both a Timer and a discount, whatever is asked: an
+expired countdown always ends the offer, and a request for a timer that restarts or never ends is
+refused with that reason (offer a real expiry, or no timer). Skip the twin only when one already
+exists (a screen titled "… (no discount)" that the Timer's completion leads to). Never create a
+second twin; update the existing one when prices change.
 
 ## The discounted paywall
 
 - Timer text says what ends: "Your 50% discount ends in {{countdown}}" — not a vague "Hurry!".
   A few minutes (e.g. 10–15) is typical.
-- The discounted plan shows the full price struck through (`oldPrice`) and the discounted amount as
-  the charged price. Headline or badge states the real discount, correctly computed.
+- The discounted plan shows the discounted amount as the charged price; the headline or badge
+  states the real discount, correctly computed. Strike the full price through (`oldPrice`) only
+  when the discount lasts for every period. A discount on the first period only shows the full
+  price as the renewal price next to it, never struck through: a struck-through price is never
+  charged.
 - Billing disclosures quote the discounted amount actually charged today and the renewal price
   (full price if the discount is for the first period only). Follow editing-funnels's legal rules.
+- The discount the user asked for is a price the user gave. When no product has that price yet,
+  build the offer anyway and name, under "Needs a decision", the price to create in billing and
+  connect to the discounted plan before publishing: until then checkout charges the product's own
+  price.
 
 ## Building the twin (use editing-funnels for the mechanics)
 

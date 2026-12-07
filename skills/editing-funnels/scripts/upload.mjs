@@ -1,22 +1,32 @@
 #!/usr/bin/env node
 // Validate a design with the kit (and check theme/themeId against design.orig.json next to it) and,
 // only if both pass, PUT it to the upload URL.
-//   node upload.mjs <design.json> <upload_url> [--allow-low-contrast]
+//   node upload.mjs <design.json> <upload_url> [--allow-low-contrast] [--whole] [--warnings]
 // Also refuses text/background pairs of the theme below WCAG AA (contrast.mjs); pass
 // --allow-low-contrast only when the user asked for exactly those colours.
+// Also refuses the save check findings (checks.mjs) that design.orig.json lacks and counts the others
+// in one line (--warnings lists them); --whole, a missing design.orig.json or the .new-funnel marker
+// judge every finding.
 // Prints the HTTP status (expect 200), or the validation errors / HTTP error; exits non-zero on failure.
+// After a successful upload it adds what the save touched (path-change.mjs), against design.orig.json:
+//   path: touched | untouched
+//   screens changed: <id>,<id>,… | all | none
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { deepEqual } from '../../../hooks/lib.mjs';
+import { findings, where } from './checks.mjs';
 import { lowContrast } from './contrast.mjs';
 import { KIT_DIR, kitMismatch } from './kit.mjs';
+import { saveTouched } from './path-change.mjs';
 
 const args = process.argv.slice(2);
 const allowLowContrast = args.includes('--allow-low-contrast');
-const [file, url] = args.filter((a) => a !== '--allow-low-contrast');
+const whole = args.includes('--whole');
+const listWarnings = args.includes('--warnings');
+const [file, url] = args.filter((a) => !['--allow-low-contrast', '--whole', '--warnings'].includes(a));
 if (!file || !/^https?:\/\//.test(url ?? '')) {
-  console.error('usage: node upload.mjs <design.json> <upload_url>');
+  console.error('usage: node upload.mjs <design.json> <upload_url> [--allow-low-contrast] [--whole] [--warnings]');
   process.exit(2);
 }
 
@@ -67,9 +77,34 @@ if (mismatch) {
   const v = spawnSync(process.execPath, [`${KIT_DIR}validate.cjs`, file], { encoding: 'utf8', timeout: 30_000 });
   if (v.status !== 0) {
     process.stderr.write(v.stderr || v.error?.message || 'validator failed\n');
+    if (/expected object, received (?:string|number)/.test(v.stderr ?? '')) {
+      console.error('hint: a style value (and a len prop such as Timer duration) is an object like {"value":700} or {"unit":"px","value":12}; see "Value shapes" in references/props.md');
+    }
+    if (/received undefined/.test(v.stderr ?? '')) {
+      console.error('hint: a required key is missing: add every key marked ! in references/props.md, also inside a required style group');
+    }
     refused = true;
   }
 }
+// Save checks: refuse only what this save added; a finding the downloaded design already had is the
+// funnel's, not this edit's. trust-funnel.mjs marks a funnel made from a template with funnel_create,
+// whose first save must not keep the template's leftovers; a copy of a funnel is judged like any edit.
+const marker = join(dirname(file), '.new-funnel');
+let origDoc = null;
+try { origDoc = existsSync(origFile) ? JSON.parse(readFileSync(origFile, 'utf8')) : null; } catch {}
+// A Checkout finding is judged per payment provider: an old one of one provider hides no new one of another.
+const key = (f) => `${f.rule}|${f.screen}|${f.element}|${f.part ?? ''}`;
+const oldKeys = new Set(whole || !origDoc || existsSync(marker) ? [] : findings(origDoc, origDoc).map(key));
+// Old findings are one count line by default: one line each made agents pipe the output to read it.
+const old = [];
+for (const f of findings(doc, origDoc)) {
+  if (f.warn) console.error(`warning: ${where(f)}: ${f.reason}`);
+  else if (oldKeys.has(key(f))) old.push(`warning: ${where(f)}: ${f.reason} (already in the downloaded design)`);
+  else { console.error(`refused: ${where(f)}: ${f.reason}`); refused = true; }
+}
+if (listWarnings) old.forEach((w) => console.error(w));
+else if (old.length) console.error(`${old.length} finding${old.length === 1 ? ' was' : 's were'} already in the downloaded design, not from this edit; --warnings lists them`);
+
 if (refused) {
   console.error('not uploaded: fix the errors above and run upload.mjs again');
   process.exit(1);
@@ -87,6 +122,9 @@ try {
     console.error((await res.text()).slice(0, 500));
     process.exit(1);
   }
+  const { path, screens } = saveTouched(doc, origDoc);
+  console.log(`path: ${path ? 'touched' : 'untouched'}\nscreens changed: ${screens === 'all' ? 'all' : screens.join(',') || 'none'}`);
+  rmSync(marker, { force: true });
 } catch (e) {
   console.error(`upload failed: ${e.cause?.message ?? e.message}`);
   process.exit(1);

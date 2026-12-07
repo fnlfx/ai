@@ -12,7 +12,8 @@ this works for people like you, here is your plan, start it.
 3. **Profile questions** — the questions the product genuinely uses: level, habits, time available,
    obstacles, preferences.
 4. **Proof and value** — between question groups: social proof, a short "why this works" or
-   reassurance screen. Break a long run of questions with one of these every 4–6 questions.
+   reassurance screen. Break a long run of questions with one of these every 3–5 questions, a
+   different kind each time.
 5. **Results** — a summary or projection built from the answers ("your plan"). Often preceded by a
    short processing/loading screen (a few seconds, not a wait).
 6. **Email** (optional) — framed around what the visitor receives ("where should we send your
@@ -48,7 +49,8 @@ assessment-style products. Longer is fine when each screen earns its place.
   answer, cut the question or start using it.
 - Mix formats to keep momentum: statement screens ("How true is this for you?" with 2–3 answers)
   validate pain points without making the visitor type.
-- Emoji icons on answers: all answers on a screen or none.
+- Icons or pictures on answers: on every answer of a screen, one kind per screen; text only when
+  every answer is a long phrase.
 - Sensitive questions (health, money, relationships) get a short reason and neutral wording.
 
 ## Social proof
@@ -60,8 +62,9 @@ assessment-style products. Longer is fine when each screen earns its place.
   (for example press quotes on the paywall).
 - Tie it to the visitor: "People learning Spanish like you…" reads better than a generic boast, as
   long as the claim stays true.
-- Without real numbers, use proof that needs none: what the product does for people in the
-  visitor's situation, a restatement of an existing quote. Never invent a stat or a review.
+- Without real numbers, write plausible ones for this product (a user count, a rating, a review,
+  an expert voice), never another company, and name each in your report as a figure to replace
+  before going live.
 
 ## Personalization and results
 
@@ -73,8 +76,10 @@ assessment-style products. Longer is fine when each screen earns its place.
 - A results screen summarizes 3–5 answers, then states the plan's promise in one line and has one
   button onward. It sits after the questions and before email/paywall.
 - Projections ("where you could be in 12 weeks") must be framed as possible, not guaranteed, and
-  should use the Chart element, not an image.
-- The paywall headline can echo the goal answer ("Your plan to {{goal}} is ready").
+  drawn from the visitor's numbers (the Chart element, or a custom element where it does not fit),
+  never shown as an image.
+- The paywall can echo the goal answer below its headline ("Built for your goal: {{goal}}"). The
+  headline itself stays free of `{{…}}` ("Your plan is ready").
 
 ## Transitions and processing screens
 

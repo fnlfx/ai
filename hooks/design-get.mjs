@@ -101,7 +101,7 @@ try {
         `Structure index (${what}; do not re-run the overview; full copy in ${txt}):`,
         capped,
         '',
-        `One screen's elements: node "${INDEX}" "${file}" --screen <screen id or #n>`,
+        `One screen's elements: node "${INDEX}" "${file}" --screen <screen id or n>`,
       );
     }
   }

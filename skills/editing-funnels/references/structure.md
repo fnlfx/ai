@@ -12,6 +12,10 @@
   `localThemeOverrides`; see `theme.md`.
 <!-- /s5:theme -->
 - `progressBar`, `meta`: funnel-wide settings. Leave them alone unless the goal is about them.
+- `progressBar` is `{ "type": "line" | "segments" | "groups", "segments": <integer> }`, both keys
+  required. `line` and `segments` draw `segments` bars; `groups` draws a dot and one part per
+  `tree` group. A new funnel that drops the template's screen groups sets
+  `{ "type": "line", "segments": 1 }`: a `groups` bar with no groups shows a lone dot.
 
 ### screens[] and tree must agree
 
@@ -57,6 +61,12 @@ For the exact props and style keys of a type, see `references/props.md`. Never r
 `customId` is the readable name of an Input or Options element, and it is what `{{variables}}`
 and analytics use.
 
+A List item's `marker` is one of:
+- `{ "type": "text", "value": "✓" }`
+- `{ "type": "image", "src": "<url>", "width"?: <number>, "height"?: <number> }`, with no `alt`
+- `{ "type": "iterator" }` (numbers the items: `1.`, `2.`…)
+- `{ "type": "disc" }` (a `•`)
+
 ## Layout
 
 A screen renders top to bottom as the header, then the content flow in hierarchy order (it scrolls
@@ -92,7 +102,7 @@ fresh id (and fresh option or item ids), and insert its node into `hierarchy` at
 1. Give the screen, every element, and every option, item and review a new unique id.
 2. Rewrite every internal reference to the old ids: hierarchy nodes, visibility conditions,
    `switch_input_value.inputId`, branching keys (option ids), and `{{…}}` placeholders that named
-   the old ids.
+   the old ids. The hierarchy root keeps its id `__root__` on every screen.
 3. Give it a new `title`, and a unique `customId` if the original had one.
 4. Insert it into `screens[]` and `tree` at the same position.
 5. Check navigation. `null` means "next screen", so the new neighbour order may change where

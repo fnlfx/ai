@@ -106,7 +106,7 @@ the closest Google family; say which one you picked in your report.
 
 Element `styles.*` beat screen `styles.container` (and screen `styles.progressBar`), which beat the
 theme. So after a theme change, elements and screens that carry their own colours keep them. Check
-for them (`jq` on `styles` of the screens you care about, or a screenshot) and decide per case.
+for them (`jq` on `styles` of the screens you care about) and decide per case.
 
 Use element or screen styles only for deliberate one-off exceptions (one highlighted plan, one
 dark hero screen). For a look that should apply funnel-wide, use `localThemeOverrides`, and remove
@@ -145,6 +145,3 @@ for (const [g, keys] of Object.entries(brand)) d.localThemeOverrides[g] = { ...d
 
 Run it inside the usual `node -e` edit script (read `design.json`, change `d`, write it back). Then
 upload and save.
-<!-- s5:shots -->
-After saving, shoot a few screens (question, paywall) to check contrast and the font.
-<!-- /s5:shots -->

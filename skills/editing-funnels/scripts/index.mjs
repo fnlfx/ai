@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 // Structure index of a FunnelFox design, so you never read the JSON whole.
-//   node index.mjs <design.json>                   overview: every screen in order + warnings
-//   node index.mjs <design.json> --screen <id|#n>  one screen: its elements as a tree with text previews
+//   node index.mjs <design.json>                       overview: every screen in order + warnings
+//   node index.mjs <design.json> --screen <id|n> [...]  each named screen (id or 1-based position):
+//                                                        its elements as a tree with text previews
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 // Types that make a screen worth noticing; the rest (Text, Image, Button, Container, List) is layout.
 const QUIET = new Set(['Text', 'Image', 'Button', 'Container', 'List']);
 
-const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
-const arr = (v) => (Array.isArray(v) ? v : []);
+export const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+export const arr = (v) => (Array.isArray(v) ? v : []);
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
 const plain = (s) => String(s ?? '').replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 const q = (s, n = 60) => JSON.stringify(clip(plain(s), n));
@@ -26,7 +27,7 @@ function treeScreens(tree) {
 }
 
 /** Every navigate action under v: {kind:'next'|'screen'|'branch', target?, source?, key?}. */
-function navigates(v, out = []) {
+export function navigates(v, out = []) {
   if (Array.isArray(v)) { for (const x of v) navigates(x, out); return out; }
   if (!isObj(v)) return out;
   if (v.type === 'navigate' && isObj(v.payload)) {
@@ -95,7 +96,7 @@ function stripComments(js) {
 }
 
 /** The JS that runs in a Raw element's __html, outside HTML comments, with JS comments removed. `runs`: any at all. */
-function rawJs(html) {
+export function rawJs(html) {
   const parts = [...String(html ?? '').replace(HTML_COMMENT, ' ').matchAll(JS_REGIONS)].map((m) => {
     const k = m.findIndex((x, n) => n > 0 && x != null);
     return k === 1 ? m[1] : decodeEntities(m[k]); // attribute values are HTML-encoded, a script body is not
@@ -104,7 +105,7 @@ function rawJs(html) {
 }
 
 /** fox.navigation calls in Raw JS: {kind: 'next'|'back'|'id'|'index'|'computed', ref?, index?}. */
-function rawNavigation(js) {
+export function rawNavigation(js) {
   const matches = [...js.matchAll(FOX_NAV)];
   const calls = matches.map(([, m, , ref, index]) => {
     if (m === 'goNext' || m === 'navigateToNext') return { kind: 'next' };
@@ -237,13 +238,16 @@ export function indexText(doc, { max = Infinity, more = '' } = {}) {
 
 // ---------- one screen ----------
 
+/** The names a Raw element's code reads or writes through fox.inputs; '?' for a computed name. */
+export const rawInputs = (html) => [...new Set([...rawJs(html).js.matchAll(FOX_INPUT)].map(([, , name]) => (computed(name) ? '?' : name)))];
+
 /** Raw: size, script flag, visible text, fox.navigation targets, fox.inputs names, {{variables}}. */
 function rawPreview(html, screens) {
   const code = String(html ?? '');
   const text = plain(code.replace(HTML_COMMENT, ' ').replace(/<(script|style)\b[\s\S]*?<\/\1\s*>/gi, ' '));
   const { runs, js } = rawJs(code);
   const nav = rawNavigation(js).map((c) => `→ ${rawLabel(screens, c, true)}`);
-  const inputs = [...new Set([...js.matchAll(FOX_INPUT)].map(([, , name]) => (computed(name) ? '?' : name)))];
+  const inputs = rawInputs(code);
   const vars = [...new Set([...code.matchAll(/\{\{\s*([^{}]+?)\s*\}\}/g)].map((m) => m[1]))];
   return [
     `[custom html ${code.length} chars${runs ? ', script' : ''}]`,
@@ -311,7 +315,7 @@ export function screenText(doc, sel) {
   const screens = arr(doc.screens);
   const i = screenIndex(screens, sel);
   const s = screens[i];
-  if (!s) throw new Error(`no screen ${sel} (give a screen id or a 1-based position like #3)`);
+  if (!s) throw new Error(`no screen ${sel} (give a screen id or a 1-based position like 3)`);
   const pos = new Map(screens.map((x, k) => [x?.id, k + 1]));
   const byId = new Map(arr(s.elements).map((e) => [e?.id, e]));
   const lines = [screenHeader(s, i)];
@@ -338,14 +342,14 @@ export function screenText(doc, sel) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const [file, flag, sel] = process.argv.slice(2);
-  if (!file || (flag && flag !== '--screen') || (flag && !sel)) {
-    console.error('usage: node index.mjs <design.json> [--screen <id|#n>]');
+  const [file, flag, ...sels] = process.argv.slice(2);
+  if (!file || (flag && flag !== '--screen') || (flag && !sels.length)) {
+    console.error('usage: node index.mjs <design.json> [--screen <id|n> [<id|n> ...]]');
     process.exit(2);
   }
   try {
     const doc = JSON.parse(readFileSync(file, 'utf8'));
-    console.log(flag ? screenText(doc, sel) : indexText(doc));
+    console.log(flag ? sels.map((sel) => screenText(doc, sel)).join('\n\n') : indexText(doc));
   } catch (e) {
     console.error(e.message);
     process.exit(1);

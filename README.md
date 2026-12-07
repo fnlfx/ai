@@ -20,7 +20,7 @@ the FunnelFox editor's own validator and saves it as an unpublished draft for yo
 2. Sign in: run `/mcp`, choose `plugin:funnelfox:funnelfox`, then **Authenticate**. Your browser
    opens FunnelFox; pick the permissions and select **Approve**.
 3. Run `/funnelfox:start`. Pick a funnel and get a conversion review, a copy rewrite in a new tone
-   or a rebrand to your colors, with screenshots of the result.
+   or a rebrand to your colors, checked on the FunnelFox server with pictures of the result.
 
 ## What you can ask
 
@@ -31,7 +31,8 @@ Name the funnel and say what you want, the way you'd brief a colleague:
 - "Review the paywall of *Keto 30* and tell me what would hurt conversion. Don't change anything yet."
 - "Make a copy of *Keto 30* in our brand colors, #0B1F3A and #FF6B35, with the Inter font."
 - "Rewrite the copy of *Sleep quiz* in a calmer, more premium tone."
-- "Make every Continue button purple and show me screenshots."
+- "Make every Continue button purple."
+- "Check *Sleep quiz* and tell me what keeps it from going live."
 - "Which plans and prices does the *Keto 30* paywall offer?"
 
 Claude tells you which screens changed, by their titles, and links the funnel in the FunnelFox
@@ -45,7 +46,17 @@ editor. Preview it there and publish when you're happy.
 - **Checked twice.** Claude validates every design locally with the editor's validator before
   uploading, and the FunnelFox server validates it again, so an invalid design is never saved.
 - **You pick the permissions.** At sign-in you choose what Claude may see and do. A sign-in with
-  only `funnel:view` can read but never save.
+  only **View funnels** can read but never save.
+- **Checked before it's called ready.** After Claude builds a funnel, or makes a change that can
+  break a path through it (navigation, a branch, a condition, the screens or their order), a
+  check runs on the saved version: FunnelFox's own funnel diagnostics, a walk of one path to the
+  paywall, and a look at a picture of every screen by a reviewer that never edits. A funnel with
+  an open problem is never called ready. After a rebrand or a copy change across screens, the
+  changed screens are looked at; after a change of one screen, Claude offers the check. Ask for a
+  check any time. The check needs no browser on your computer and uses none of your
+  organization's AI usage. One check runs at a time in an organization: a check that follows
+  Claude's own work waits up to 8 minutes for a running one; a check you ask for while another
+  runs is refused, and Claude asks you to try again when it ends.
 
 ## Reference
 
@@ -53,16 +64,14 @@ editor. Preview it there and publish when you're happy.
 
 | Part | What it does |
 |---|---|
-| FunnelFox MCP server (`.mcp.json`) | Connects Claude Code to `https://mcp.funnelfox.com/mcp` with your FunnelFox sign-in. Lists funnels, reads and saves designs, copies funnels; with the matching permissions, reads products, customer profiles, sessions and transactions. |
+| FunnelFox MCP server | Connects Claude Code to `https://mcp.funnelfox.com/mcp` with your FunnelFox sign-in. Lists funnels, reads and saves designs, copies funnels; checks a saved funnel (the product's funnel diagnostics, and a walk of one path to the paywall on the FunnelFox server with a picture of every screen); reads the project's themes and custom elements, points a funnel at one of its themes, creates and updates custom elements, and generates images into a funnel's image slots (image generation counts against your organization's AI usage); with the matching permissions, reads products, customer profiles, sessions and transactions. |
 | `/funnelfox:start` | A guided first run: checks your sign-in, lists your funnels, and runs a review, tone rewrite or rebrand on the one you pick. |
-| `editing-funnels` skill | How to change a design safely: work on a local copy, touch only what the goal needs, keep ids, navigation, prices and legal copy intact, validate before saving. Bundles a structure-index script and the editor's validator. |
+| `editing-funnels` skill | How to change a design safely: work on a local copy, touch only what the goal needs, keep the links between screens and answers, navigation, prices and legal copy intact, validate before saving. Bundles a structure-overview script and the editor's validator. |
 | `designing-funnels` skill | What makes a funnel convert without hurting trust: screen order, quiz questions, paywalls, honest urgency and pricing. Loads for "improve / design / review this funnel" requests, not for plain edits. |
-| `funnel-strategy` skill | Before a new funnel or a restructure, studies competitors with the `researcher` subagent, writes a short strategy for your product (who it is for, the questions that matter, how each answer is used, what not to ask), asks you to approve it, then builds the funnel from it and checks the result against it. |
-| `screenshot-funnel` skill | Lets Claude see a saved funnel as a phone shows it: screenshots of chosen screens, taken on your computer with a headless Google Chrome. Needs Chrome installed; without it Claude says so and works without screenshots. |
-| `walk-funnel` skill | Tests a saved funnel end to end: headless Google Chrome on your computer walks one path from the first screen to the paywall, answering every screen (at random, or as you ask) and never paying, and reports where it gets stuck, with a screenshot per step. |
-| `designer` subagent (`funnelfox:designer`) | Does the funnel work in its own context, so large designs stay out of your conversation, and returns a short report of what changed. Uses the same model as your session. |
-| `researcher` subagent (`funnelfox:researcher`) | Before a new funnel or a restructure, studies your niche and top competitors in FunnelFox Radar in its own context and returns a short list of funnel patterns for the strategy. Reads only; never edits funnels. Uses the same model as your session. |
-| Hooks | After `funnel_design_get`, save the design to `funnelfox/<funnel_id>/design.json` and its structure overview to `index.txt`. Let the screenshot and walk scripts run without a permission prompt. |
+| `funnel-strategy` skill | Before a new funnel or a restructure, checks that the project context names your product, audience and brand, asks for your plans and prices when no product has a price (or plans placeholder prices, flagged for you to set up in billing before going live), reads the market brief of your niche from FunnelFox Radar when your organization has one, and writes a strategy and a screen list for your product (who it is for, the questions that matter, how each answer is used, what not to ask, the offer, how far the funnel follows the compliance rules). Follows your team's standing instructions from the project context. Always asks you to approve or edit the list, then builds the funnel from it and checks the result against it. |
+| `designer` subagent | Does the funnel work in its own context, so large designs stay out of your conversation, and returns a short report of what changed. Uses the same model as your session. |
+| `reviewer` subagent | Checks a saved funnel and never changes it: runs the diagnostics, walks it, looks at the picture of every screen and returns the problems that keep it from being ready. A new one runs for each check, with the same model as your session. |
+| Hooks | After Claude reads a funnel's design, save it and a structure overview to your project folder. After a check, save its pictures there. Let the check's waits and its save checks run without a permission prompt. |
 
 ### Install and sign-in details
 
@@ -77,17 +86,18 @@ keeps the credential in your system's secure credential store (the macOS Keychai
 
 ### Permissions
 
-Grant only what you need. For editing funnels, `funnel:view` plus `funnel:edit` is enough.
+Grant only what you need. For editing funnels, **View funnels** plus **Edit funnels** is enough.
 
-| Permission | Tools | Allows |
-|---|---|---|
-| (always) | `project_info`, `project_list` | `project_info`: the organization, permissions and how many projects the sign-in reaches. `project_list`: find projects by name (paged). |
-| `funnel:view` | `funnel_list`, `funnel_get`, `funnel_design_get`, `template_list`, `screen_template_list`, `screen_template_get`, `project_context_get`, `funnel_plan_generate` | List funnels, read their metadata, locales and designs, list FunnelFox templates, read ready-made screen templates, read the project context (product, audience, brand, voice), get a recommended screen plan for a new funnel. |
-| `funnel:edit` | `funnel_design_update`, `funnel_create`, `locale_create` | Save a design as a new unpublished version; create a new draft funnel from a template or as a copy of another; add a locale to a funnel. These are the only tools that write. |
-| `product:view` | `product_list`, `product_get` | Read products and their price lists. Read-only. |
-| `customer:view` | `profile_list`, `profile_get`, `session_list`, `transaction_list` | Read end-user profiles (email, identifiers, country, the funnel they came from), their funnel sessions, and purchases, renewals and refunds. Read-only. |
-| `analytics:view` | `funnel_list`, `transaction_list` | List funnels and read transactions. Read-only. |
-| `experiment:view` | `funnel_list` | List funnels. Read-only. |
+| Permission at sign-in | Allows |
+|---|---|
+| (always) | See the organization, your permissions and how many projects the sign-in reaches; find projects by name. |
+| **View funnels** | List funnels, read their details, languages and designs, check a saved funnel (diagnostics, pictures and a walk), list FunnelFox templates and ready-made screens, read the project context (product, audience, brand, voice, your team's standing instructions and links), the project's themes and its custom elements. |
+| **Edit funnels** | Save a design as a new unpublished version; create a new draft funnel from a template or as a copy of another; add a language to a funnel; point a funnel at one of the project's themes; create custom elements, save new versions of them and hide or show them in the palette; generate an image into a funnel's image slot, which counts against your organization's AI usage. Each change to a funnel is a new unpublished version. This is the only permission that writes. |
+| **View products** | Read products and their prices. Read-only. |
+| **View Market Radar** | For organizations with FunnelFox Radar: read market data. The funnel strategy uses the market brief of your niche (what competitor funnels in the niche do) and the list of niches. Read-only. |
+| **View customers** | Read end-user profiles (email, identifiers, country, the funnel they came from), their funnel sessions, and purchases, renewals and refunds. Read-only. |
+| **View analytics** | List funnels and read transactions. Read-only. |
+| **View experiments** | List funnels. Read-only. |
 
 The sign-in never does more than you can do yourself in FunnelFox. It shows up in your project's
 **Settings → API keys → MCP tokens**; revoke it there at any time. To sign out on your machine, use
@@ -99,39 +109,41 @@ So you can review it before installing:
 
 - **Network**: the MCP connection goes to `https://mcp.funnelfox.com/mcp`, with the credential Claude Code stores. Designs are downloaded from, and
   uploaded to, short-lived signed URLs that the FunnelFox server returns in its tool
-  results (FunnelFox file storage). For screenshots, a headless Chrome opens the saved version's
-  FunnelFox preview page, which loads what the funnel loads for any visitor; the funnel walk does the same and
-  clicks through it, with analytics and tracking requests blocked. The plugin sends data
-  nowhere else and collects no telemetry.
-- **Files**: the download hook and the screenshot and walk scripts write under `funnelfox/` in your project directory:
-  - `funnelfox/.gitignore` containing `*`, written once when `funnelfox/` is created, so git
-    ignores everything in it;
-  - per funnel, in `funnelfox/<funnel_id>/`: `design.json` (the copy Claude edits),
-    `design.orig.json` (the untouched download, for diffs), `index.txt` (the structure overview),
-    and `design.edited.json` or `design.edited-<time>.json` when the funnel changed on the server
-    while you had unsaved edits (your edits are moved there, never overwritten);
-  - screenshots, as `funnelfox/<funnel_id>/shots/<version>/<screen_id>.png`;
-  - funnel walks, as `funnelfox/<funnel_id>/walks/<version>-<seed>/` (`walk.json` and a screenshot per step; the last 5 walks per funnel are kept).
+  results (FunnelFox file storage). The pictures of a check are downloaded from the short-lived
+  https addresses the FunnelFox server returns with them. The check itself runs on the FunnelFox
+  server: no browser is needed on your computer, and the walk never pays and blocks analytics and
+  tracking requests. The plugin sends data nowhere else and collects no telemetry.
+- **Files**: the plugin saves its files in a `funnelfox` folder in your project directory, and so
+  does Claude when it writes a funnel strategy:
+  - a `.gitignore` file, written once when the folder is created, so git ignores everything in it;
+  - per funnel: the copy Claude edits, the untouched download (for diffs) and the structure
+    overview. When the funnel changed on the server while you had unsaved edits, your edits are
+    moved to a separate file, never overwritten;
+  - the pictures of each check, per funnel and saved version; the last 3 versions per funnel are
+    kept;
+  - funnel strategies, one file per strategy: the strategy, the screen list, the facts it uses, the
+    market evidence, the compliance level, and whether you approved it.
 
   Delete the folder whenever you like.
-- **Hooks**: two Node.js scripts. `hooks/design-get.mjs` runs after `funnel_design_get` returns; it
-  fails open: if anything goes wrong it steps aside and Claude downloads the files itself.
-  `hooks/approve-shot.mjs` runs before Bash commands and approves exactly two: `node` running this
-  plugin's screenshot or walk script with plain arguments. Everything else gets your normal permission rules.
-- **Scripts**: `skills/editing-funnels/scripts/index.mjs` (structure index),
-  `skills/editing-funnels/scripts/upload.mjs` (validates the design, then uploads it to the
-  signed URL) and `skills/editing-funnels/kit/validate.cjs` (the FunnelFox editor's validator,
-  generated from the editor's source) run locally with `node` on the design file.
-  `skills/screenshot-funnel/scripts/shot.mjs` starts Google Chrome headless with a throwaway
-  profile, shoots the requested screens and closes it. `skills/walk-funnel/scripts/walk.mjs` does the same
-  for one walk through the funnel; both share `skills/screenshot-funnel/scripts/chrome.mjs`.
+- **Hooks**: four Node.js scripts. One runs after Claude reads a funnel's design and saves the
+  files above. It fails open: if anything goes wrong it steps aside and Claude downloads the files
+  itself. The second runs after Claude creates a funnel from a template and marks it, so its first
+  save is checked whole. The third runs after Claude reads the result of a check and saves its
+  pictures: only https answers that are PNG images, under plain file names. The fourth runs before
+  shell commands and approves exactly three: `sleep` for 1 to 60 seconds, the wait between a
+  check's retries, and `node` running this plugin's save checks or its view of a screen on a design
+  in the `funnelfox` folder. Everything else gets your normal permission rules.
+- **Scripts**: run locally with `node` on the design file: the structure overview, the save checks,
+  the upload (it validates the design, then uploads it to the signed address) and the FunnelFox
+  editor's validator, generated from the editor's source. All scripts ship in the plugin, so you
+  can read them before you install it.
 
 ### Privacy
 
 The plugin runs locally and talks only to FunnelFox. Whatever the FunnelFox tools return enters
 the model's context and goes to the model provider you use with Claude Code, like any other tool
 result: funnel designs and, if you granted it, product data, customer profiles (including email
-addresses), sessions and transactions. Leave `product:view` and `customer:view` unchecked at
+addresses), sessions and transactions. Leave **View products** and **View customers** unchecked at
 sign-in if Claude should not see that data.
 
 What FunnelFox does with your data is covered by the
@@ -159,8 +171,8 @@ then `/mcp` → `funnelfox` → **Authenticate**.
 - **`/mcp` shows the server as needing authentication, or tools answer 401**: you haven't signed
   in yet, or the sign-in was revoked. In `/mcp`, select `plugin:funnelfox:funnelfox` and choose
   **Authenticate**.
-- **Saves are refused with a permission error**: the sign-in lacks `funnel:edit`. In `/mcp`, choose
-  **Clear authentication**, then **Authenticate** again and grant `funnel:edit`.
+- **Saves are refused with a permission error**: the sign-in lacks **Edit funnels**. In `/mcp`,
+  choose **Clear authentication**, then **Authenticate** again and grant **Edit funnels**.
 - **A funnel is in an older design format**: open it once in the FunnelFox editor. That upgrades
   it; no edit or publish needed.
 - **The hooks do nothing**: check that `node --version` prints 20 or later in the shell Claude Code

@@ -43,6 +43,10 @@ Nothing was saved. `details.errors` lists each problem: schema errors with a pat
 3. Upload again (`upload.mjs`) to the **same** `upload_url` and retry `funnel_design_update` with the **same** `upload_id`.
    If the URL expired, call `funnel_design_get` again and use the new values.
 
+To drop a refused change instead of fixing it, run `cp design.orig.json design.json` before the
+next edit, then re-apply only the edits you keep. The hook keeps unsaved edits while the version
+is the same, so the refused change would otherwise stay in the file.
+
 **Damage that predates your edit.** Older funnels often carry their own errors, such as a
 navigate target pointing at a deleted screen, or an outdated style shape. The save is refused
 until they are fixed too. To check, run `node <skill dir>/kit/validate.cjs design.orig.json`; for
@@ -58,7 +62,8 @@ instead (`theme.md`). If the project theme itself changed since your read, get t
 
 ## precondition_failed
 
-- **Stale version** (the funnel was saved by someone else after your read): call
+- **Stale version** (the funnel was saved after your read: in the editor, or by your own
+  `funnel_image_generate` or `funnel_theme_update`, so do not call it someone else's edit): call
   `funnel_design_get` again. With the plugin's hook, your edited file is moved to
   `design.edited.json`, the fresh version lands in `design.json`, and the note lists the screens you
   had changed. Re-apply your edit to the fresh `design.json` (re-run your script), upload,
@@ -66,6 +71,7 @@ instead (`theme.md`). If the project theme itself changed since your read, get t
 - **Scheme too old or too new** ("open it in the FunnelFox editor", "newer than the editor this
   server knows"): do not retry and do not edit `schemeVersion`. Tell the user. An old funnel is
   upgraded by opening it once in the FunnelFox editor. A too-new one needs the server to catch up.
+  After the user saves it in the editor, call `funnel_design_get` before any other write.
 
 ## Other failures
 

@@ -71,7 +71,9 @@ inaccurate. These rules override any "replace the copy" instruction:
 
 1. **Never delete a legal element or drop its disclosures as a side effect** of restyling,
    shortening, rewriting a screen, or any bulk edit. When new copy lands on a legal element, merge
-   it so the disclosure survives inside the new wording.
+   it so the disclosure survives inside the new wording. A rule the user asked to set aside is not
+   a side effect: when the user asks to drop the first screen's subscription line, remove it and
+   report the rule as set aside at their request (designing-funnels, Compliance).
 2. **Meaning-preserving rewording is fine.** Every disclosure must survive: that it is a paid
    subscription, that it auto-renews, the renewal price and period, how to cancel, and every policy
    the original names.
@@ -98,10 +100,12 @@ currencies are yours to keep right.
   `{ "type": "none" }`). Never put a leading emoji inside the option text. On one screen, either all
   options get icons or none do. When tapping an option already navigates (the Options element has a
   navigate action), do not add a Continue button.
-- **Image:** set a descriptive `alt`. Never print or copy a `url` that starts with `data:`; it can
-  be megabytes.
+- **Image:** set a descriptive `alt`, also on option pictures. A list's image marker has no `alt`:
+  use a text marker ("✓") where the icon carries meaning. Never print or copy a `url` that starts
+  with `data:`; it can be megabytes.
 - **Raw:** custom HTML/JS. Existing Raw code is the author's: do not edit it unless asked. New
   Raw elements you add are yours. How it works: `raw.md`.
-- **Chart:** data visualisations are the Chart element, never an image.
+- **Chart:** a data visualisation is the Chart element where it can draw it, else a custom element
+  (`custom-elements.md`); never an image.
 - **Links:** use URLs already in the funnel or given by the user. Never invent or guess a URL, email
   or store link; leave it unset and tell the user what is missing.

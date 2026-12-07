@@ -1,7 +1,7 @@
 // Shared by the hooks. They lean on the editing-funnels skill's scripts (index, kit scheme); a hook
 // that cannot load them fails open, and the model follows the skill's manual steps instead.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { kitMismatch } from '../skills/editing-funnels/scripts/kit.mjs';
 
@@ -32,11 +32,25 @@ export function findResult(v, is, depth = 0) {
 export const SAFE_ID = /^[0-9A-Za-z_-]+$/;
 
 /**
+ * The project dir: CLAUDE_PROJECT_DIR, else the nearest folder at or above cwd that already holds
+ * funnelfox/<funnel_id>/, else cwd. So a script run after `cd funnelfox/<id>` writes into the
+ * existing folder, not a nested funnelfox/<id>/funnelfox/<id>/. Only this funnel's own folder
+ * counts: any other funnelfox/ above cwd may belong to another project.
+ */
+function projectDir(cwd, funnelId) {
+  if (process.env.CLAUDE_PROJECT_DIR) return process.env.CLAUDE_PROJECT_DIR;
+  for (let d = resolve(cwd), up; ; d = up) {
+    if (existsSync(join(d, 'funnelfox', funnelId))) return d;
+    if ((up = dirname(d)) === d) return resolve(cwd);
+  }
+}
+
+/**
  * funnelfox/<funnel_id>/ under the project dir, created if needed. The first time it creates
- * funnelfox/, it adds funnelfox/.gitignore (`*`) so no design or screenshot gets committed.
+ * funnelfox/, it adds funnelfox/.gitignore (`*`) so no design or picture gets committed.
  */
 export function funnelDir(input, funnelId) {
-  const root = join(process.env.CLAUDE_PROJECT_DIR || input.cwd || process.cwd(), 'funnelfox');
+  const root = join(projectDir(input.cwd || process.cwd(), funnelId), 'funnelfox');
   const dir = join(root, funnelId);
   const firstUse = !existsSync(root);
   mkdirSync(dir, { recursive: true });

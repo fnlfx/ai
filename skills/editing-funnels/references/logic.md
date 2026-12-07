@@ -11,13 +11,38 @@ nest more actions under provider configs, such as `successAction` or `failAction
 - `navigate`: go to another screen.
   - `value: null` goes to the **next screen in `screens[]` order**.
   - `value: "<screen id>"` jumps to that screen, which must exist.
-- `link`: open an external URL. Never invent one.
+- `link`: open an external URL. Never invent one. Its value is an object:
+  `{ "type": "link", "payload": { "type": "const", "value": { "href": "https://…", "target": "_blank" } } }`
+  (`target` `_blank` or `_self`, optional).
 - `checkout`: start a payment with the configured provider.
 - `visibility` / `scroll`: show, hide or scroll to another element on the same screen, for example
   to reveal a Popup.
 
 To find where a screen leads, use the index (`→ next,#12`; `raw →` is navigation in a Raw element's
 code, see `raw.md`) or `--screen` mode. Do not grep raw JSON.
+
+### Checkout outcomes
+
+A Checkout element holds one config per payment provider in `props.providers.<provider>.config`
+(a WalletButton in `props.paymentConfig`). Its outcomes are actions:
+
+```json
+{ "successAction": { "type": "navigate", "payload": { "type": "const", "value": "<screen id>" } },
+  "cancelAction": null,
+  "failActions": [
+    { "reason": "generic",
+      "action": { "type": "navigate", "payload": { "type": "const", "value": "<screen id>" } } } ] }
+```
+
+- Give `successAction` a destination, and `failActions` wherever the payment form reports a
+  decline: every provider but `fastspring`, and Stripe Checkout (`uiMode` or `managedPayments` set)
+  only with `uiMode` `form`. `upload.mjs` refuses a provider without them. `cancelAction` may be
+  `null`.
+- Each `failActions` entry has exactly `reason` and `action`. `reason` is one of `generic`,
+  `cancelled_by_user`, `insufficient_funds`, `invalid_card_details`, `do_not_honor`,
+  `transaction_not_allowed`, `fraud`. A failure takes the entry of its reason, else the `generic`
+  one.
+- Change only these three keys; keep the provider's other config fields.
 
 ## Branching
 

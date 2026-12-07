@@ -1,16 +1,27 @@
 {
-  "description": "FunnelFox: save each design and its structure index after funnel_design_get; run the screenshot and walk scripts without a permission prompt.",
+  "description": "FunnelFox: save each design and its structure index after funnel_design_get; save the pictures of a funnel check after task_get; let the check's waits, save checks and screen views run without a permission prompt.",
   "hooks": {
     "PreToolUse": [
       {
         "matcher": "^Bash$",
-        "hooks": [{ "type": "command", "if": "Bash(node *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/approve-shot.mjs\"", "timeout": 10 }]
+        "hooks": [
+          { "type": "command", "if": "Bash(node *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/approve-check.mjs\"", "timeout": 10 },
+          { "type": "command", "if": "Bash(sleep *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/approve-check.mjs\"", "timeout": 10 }
+        ]
       }
     ],
     "PostToolUse": [
       {
         "matcher": "^mcp__.*__funnel_design_get$",
         "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/design-get.mjs\"", "timeout": 60 }]
+      },
+      {
+        "matcher": "^mcp__.*__funnel_create$",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/trust-funnel.mjs\"", "timeout": 10 }]
+      },
+      {
+        "matcher": "^mcp__.*funnelfox.*__task_get$",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/check-shots.mjs\"", "timeout": 120 }]
       }
     ]
   }

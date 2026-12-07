@@ -233,9 +233,9 @@ var require_util = __commonJS({
       return valInt % stepInt / 10 ** decCount;
     }
     var EVALUATING = Symbol("evaluating");
-    function defineLazy(object2, key, getter) {
+    function defineLazy(object3, key, getter) {
       let value = void 0;
-      Object.defineProperty(object2, key, {
+      Object.defineProperty(object3, key, {
         get() {
           if (value === EVALUATING) {
             return void 0;
@@ -247,7 +247,7 @@ var require_util = __commonJS({
           return value;
         },
         set(v) {
-          Object.defineProperty(object2, key, {
+          Object.defineProperty(object3, key, {
             value: v
             // configurable: true,
           });
@@ -1135,7 +1135,7 @@ var require_regexes = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.sha384_hex = exports2.sha256_base64url = exports2.sha256_base64 = exports2.sha256_hex = exports2.sha1_base64url = exports2.sha1_base64 = exports2.sha1_hex = exports2.md5_base64url = exports2.md5_base64 = exports2.md5_hex = exports2.hex = exports2.uppercase = exports2.lowercase = exports2.undefined = exports2.null = exports2.boolean = exports2.number = exports2.integer = exports2.bigint = exports2.string = exports2.date = exports2.e164 = exports2.domain = exports2.hostname = exports2.base64url = exports2.base64 = exports2.cidrv6 = exports2.cidrv4 = exports2.mac = exports2.ipv6 = exports2.ipv4 = exports2.browserEmail = exports2.idnEmail = exports2.unicodeEmail = exports2.rfc5322Email = exports2.html5Email = exports2.email = exports2.uuid7 = exports2.uuid6 = exports2.uuid4 = exports2.uuid = exports2.guid = exports2.extendedDuration = exports2.duration = exports2.nanoid = exports2.ksuid = exports2.xid = exports2.ulid = exports2.cuid2 = exports2.cuid = void 0;
     exports2.sha512_base64url = exports2.sha512_base64 = exports2.sha512_hex = exports2.sha384_base64url = exports2.sha384_base64 = void 0;
-    exports2.emoji = emoji;
+    exports2.emoji = emoji2;
     exports2.time = time;
     exports2.datetime = datetime;
     var util = __importStar(require_util());
@@ -1164,7 +1164,7 @@ var require_regexes = __commonJS({
     exports2.idnEmail = exports2.unicodeEmail;
     exports2.browserEmail = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$/;
     var _emoji = `^(\\p{Extended_Pictographic}|\\p{Emoji_Component})+$`;
-    function emoji() {
+    function emoji2() {
       return new RegExp(_emoji, "u");
     }
     exports2.ipv4 = /^(?:(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9][0-9]|[1-9][0-9]|[0-9])$/;
@@ -2720,46 +2720,46 @@ var require_schemas = __commonJS({
         }
         doc.write(`const newResult = {};`);
         for (const key of normalized.keys) {
-          const id = ids[key];
+          const id2 = ids[key];
           const k = util.esc(key);
           const schema = shape[key];
           const isOptionalOut = schema?._zod?.optout === "optional";
-          doc.write(`const ${id} = ${parseStr(key)};`);
+          doc.write(`const ${id2} = ${parseStr(key)};`);
           if (isOptionalOut) {
             doc.write(`
-        if (${id}.issues.length) {
+        if (${id2}.issues.length) {
           if (${k} in input) {
-            payload.issues = payload.issues.concat(${id}.issues.map(iss => ({
+            payload.issues = payload.issues.concat(${id2}.issues.map(iss => ({
               ...iss,
               path: iss.path ? [${k}, ...iss.path] : [${k}]
             })));
           }
         }
         
-        if (${id}.value === undefined) {
+        if (${id2}.value === undefined) {
           if (${k} in input) {
             newResult[${k}] = undefined;
           }
         } else {
-          newResult[${k}] = ${id}.value;
+          newResult[${k}] = ${id2}.value;
         }
         
       `);
           } else {
             doc.write(`
-        if (${id}.issues.length) {
-          payload.issues = payload.issues.concat(${id}.issues.map(iss => ({
+        if (${id2}.issues.length) {
+          payload.issues = payload.issues.concat(${id2}.issues.map(iss => ({
             ...iss,
             path: iss.path ? [${k}, ...iss.path] : [${k}]
           })));
         }
         
-        if (${id}.value === undefined) {
+        if (${id2}.value === undefined) {
           if (${k} in input) {
             newResult[${k}] = undefined;
           }
         } else {
-          newResult[${k}] = ${id}.value;
+          newResult[${k}] = ${id2}.value;
         }
         
       `);
@@ -7811,8 +7811,8 @@ var require_lt = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = default_1;
     var util = __importStar(require_util());
-    var capitalizeFirstCharacter = (text) => {
-      return text.charAt(0).toUpperCase() + text.slice(1);
+    var capitalizeFirstCharacter = (text2) => {
+      return text2.charAt(0).toUpperCase() + text2.slice(1);
     };
     function getUnitTypeFromNumber(number2) {
       const abs = Math.abs(number2);
@@ -12254,10 +12254,10 @@ var require_api = __commonJS({
       return /* @__PURE__ */ _overwrite((input) => util.slugify(input));
     }
     // @__NO_SIDE_EFFECTS__
-    function _array(Class, element, params) {
+    function _array(Class, element2, params) {
       return new Class({
         type: "array",
-        element,
+        element: element2,
         // get element() {
         //   return element;
         // },
@@ -12699,26 +12699,26 @@ var require_to_json_schema = __commonJS({
         throw new Error("Unprocessed schema. This is a bug in Zod.");
       const idToSchema = /* @__PURE__ */ new Map();
       for (const entry of ctx.seen.entries()) {
-        const id = ctx.metadataRegistry.get(entry[0])?.id;
-        if (id) {
-          const existing = idToSchema.get(id);
+        const id2 = ctx.metadataRegistry.get(entry[0])?.id;
+        if (id2) {
+          const existing = idToSchema.get(id2);
           if (existing && existing !== entry[0]) {
-            throw new Error(`Duplicate schema id "${id}" detected during JSON Schema conversion. Two different schemas cannot share the same id when converted together.`);
+            throw new Error(`Duplicate schema id "${id2}" detected during JSON Schema conversion. Two different schemas cannot share the same id when converted together.`);
           }
-          idToSchema.set(id, entry[0]);
+          idToSchema.set(id2, entry[0]);
         }
       }
       const makeURI = (entry) => {
         const defsSegment = ctx.target === "draft-2020-12" ? "$defs" : "definitions";
         if (ctx.external) {
           const externalId = ctx.external.registry.get(entry[0])?.id;
-          const uriGenerator = ctx.external.uri ?? ((id2) => id2);
+          const uriGenerator = ctx.external.uri ?? ((id3) => id3);
           if (externalId) {
             return { ref: uriGenerator(externalId) };
           }
-          const id = entry[1].defId ?? entry[1].schema.id ?? `schema${ctx.counter++}`;
-          entry[1].defId = id;
-          return { defId: id, ref: `${uriGenerator("__shared")}#/${defsSegment}/${id}` };
+          const id2 = entry[1].defId ?? entry[1].schema.id ?? `schema${ctx.counter++}`;
+          entry[1].defId = id2;
+          return { defId: id2, ref: `${uriGenerator("__shared")}#/${defsSegment}/${id2}` };
         }
         if (entry[1] === root) {
           return { ref: "#" };
@@ -12766,8 +12766,8 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
             continue;
           }
         }
-        const id = ctx.metadataRegistry.get(entry[0])?.id;
-        if (id) {
+        const id2 = ctx.metadataRegistry.get(entry[0])?.id;
+        if (id2) {
           extractToDef(entry);
           continue;
         }
@@ -12863,10 +12863,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       } else {
       }
       if (ctx.external?.uri) {
-        const id = ctx.external.registry.get(schema)?.id;
-        if (!id)
+        const id2 = ctx.external.registry.get(schema)?.id;
+        if (!id2)
           throw new Error("Schema is missing an `id` property");
-        result2.$id = ctx.external.uri(id);
+        result2.$id = ctx.external.uri(id2);
       }
       Object.assign(result2, root.def ?? root.schema);
       const defs = ctx.external?.defs ?? {};
@@ -12991,29 +12991,29 @@ var require_json_schema_processors = __commonJS({
       // do not set
     };
     var stringProcessor = (schema, ctx, _json, _params) => {
-      const json = _json;
-      json.type = "string";
+      const json2 = _json;
+      json2.type = "string";
       const { minimum, maximum, format, patterns, contentEncoding } = schema._zod.bag;
       if (typeof minimum === "number")
-        json.minLength = minimum;
+        json2.minLength = minimum;
       if (typeof maximum === "number")
-        json.maxLength = maximum;
+        json2.maxLength = maximum;
       if (format) {
-        json.format = formatMap[format] ?? format;
-        if (json.format === "")
-          delete json.format;
+        json2.format = formatMap[format] ?? format;
+        if (json2.format === "")
+          delete json2.format;
         if (format === "time") {
-          delete json.format;
+          delete json2.format;
         }
       }
       if (contentEncoding)
-        json.contentEncoding = contentEncoding;
+        json2.contentEncoding = contentEncoding;
       if (patterns && patterns.size > 0) {
         const regexes = [...patterns];
         if (regexes.length === 1)
-          json.pattern = regexes[0].source;
+          json2.pattern = regexes[0].source;
         else if (regexes.length > 1) {
-          json.allOf = [
+          json2.allOf = [
             ...regexes.map((regex) => ({
               ...ctx.target === "draft-07" || ctx.target === "draft-04" || ctx.target === "openapi-3.0" ? { type: "string" } : {},
               pattern: regex.source
@@ -13024,52 +13024,52 @@ var require_json_schema_processors = __commonJS({
     };
     exports2.stringProcessor = stringProcessor;
     var numberProcessor = (schema, ctx, _json, _params) => {
-      const json = _json;
+      const json2 = _json;
       const { minimum, maximum, format, multipleOf, exclusiveMaximum, exclusiveMinimum } = schema._zod.bag;
       if (typeof format === "string" && format.includes("int"))
-        json.type = "integer";
+        json2.type = "integer";
       else
-        json.type = "number";
+        json2.type = "number";
       if (typeof exclusiveMinimum === "number") {
         if (ctx.target === "draft-04" || ctx.target === "openapi-3.0") {
-          json.minimum = exclusiveMinimum;
-          json.exclusiveMinimum = true;
+          json2.minimum = exclusiveMinimum;
+          json2.exclusiveMinimum = true;
         } else {
-          json.exclusiveMinimum = exclusiveMinimum;
+          json2.exclusiveMinimum = exclusiveMinimum;
         }
       }
       if (typeof minimum === "number") {
-        json.minimum = minimum;
+        json2.minimum = minimum;
         if (typeof exclusiveMinimum === "number" && ctx.target !== "draft-04") {
           if (exclusiveMinimum >= minimum)
-            delete json.minimum;
+            delete json2.minimum;
           else
-            delete json.exclusiveMinimum;
+            delete json2.exclusiveMinimum;
         }
       }
       if (typeof exclusiveMaximum === "number") {
         if (ctx.target === "draft-04" || ctx.target === "openapi-3.0") {
-          json.maximum = exclusiveMaximum;
-          json.exclusiveMaximum = true;
+          json2.maximum = exclusiveMaximum;
+          json2.exclusiveMaximum = true;
         } else {
-          json.exclusiveMaximum = exclusiveMaximum;
+          json2.exclusiveMaximum = exclusiveMaximum;
         }
       }
       if (typeof maximum === "number") {
-        json.maximum = maximum;
+        json2.maximum = maximum;
         if (typeof exclusiveMaximum === "number" && ctx.target !== "draft-04") {
           if (exclusiveMaximum <= maximum)
-            delete json.maximum;
+            delete json2.maximum;
           else
-            delete json.exclusiveMaximum;
+            delete json2.exclusiveMaximum;
         }
       }
       if (typeof multipleOf === "number")
-        json.multipleOf = multipleOf;
+        json2.multipleOf = multipleOf;
     };
     exports2.numberProcessor = numberProcessor;
-    var booleanProcessor = (_schema, _ctx, json, _params) => {
-      json.type = "boolean";
+    var booleanProcessor = (_schema, _ctx, json2, _params) => {
+      json2.type = "boolean";
     };
     exports2.booleanProcessor = booleanProcessor;
     var bigintProcessor = (_schema, ctx, _json, _params) => {
@@ -13084,13 +13084,13 @@ var require_json_schema_processors = __commonJS({
       }
     };
     exports2.symbolProcessor = symbolProcessor;
-    var nullProcessor = (_schema, ctx, json, _params) => {
+    var nullProcessor = (_schema, ctx, json2, _params) => {
       if (ctx.target === "openapi-3.0") {
-        json.type = "string";
-        json.nullable = true;
-        json.enum = [null];
+        json2.type = "string";
+        json2.nullable = true;
+        json2.enum = [null];
       } else {
-        json.type = "null";
+        json2.type = "null";
       }
     };
     exports2.nullProcessor = nullProcessor;
@@ -13106,8 +13106,8 @@ var require_json_schema_processors = __commonJS({
       }
     };
     exports2.voidProcessor = voidProcessor;
-    var neverProcessor = (_schema, _ctx, json, _params) => {
-      json.not = {};
+    var neverProcessor = (_schema, _ctx, json2, _params) => {
+      json2.not = {};
     };
     exports2.neverProcessor = neverProcessor;
     var anyProcessor = (_schema, _ctx, _json, _params) => {
@@ -13122,17 +13122,17 @@ var require_json_schema_processors = __commonJS({
       }
     };
     exports2.dateProcessor = dateProcessor;
-    var enumProcessor = (schema, _ctx, json, _params) => {
+    var enumProcessor = (schema, _ctx, json2, _params) => {
       const def = schema._zod.def;
       const values = (0, util_js_1.getEnumValues)(def.entries);
       if (values.every((v) => typeof v === "number"))
-        json.type = "number";
+        json2.type = "number";
       if (values.every((v) => typeof v === "string"))
-        json.type = "string";
-      json.enum = values;
+        json2.type = "string";
+      json2.enum = values;
     };
     exports2.enumProcessor = enumProcessor;
-    var literalProcessor = (schema, ctx, json, _params) => {
+    var literalProcessor = (schema, ctx, json2, _params) => {
       const def = schema._zod.def;
       const vals = [];
       for (const val of def.values) {
@@ -13154,22 +13154,22 @@ var require_json_schema_processors = __commonJS({
       if (vals.length === 0) {
       } else if (vals.length === 1) {
         const val = vals[0];
-        json.type = val === null ? "null" : typeof val;
+        json2.type = val === null ? "null" : typeof val;
         if (ctx.target === "draft-04" || ctx.target === "openapi-3.0") {
-          json.enum = [val];
+          json2.enum = [val];
         } else {
-          json.const = val;
+          json2.const = val;
         }
       } else {
         if (vals.every((v) => typeof v === "number"))
-          json.type = "number";
+          json2.type = "number";
         if (vals.every((v) => typeof v === "string"))
-          json.type = "string";
+          json2.type = "string";
         if (vals.every((v) => typeof v === "boolean"))
-          json.type = "boolean";
+          json2.type = "boolean";
         if (vals.every((v) => v === null))
-          json.type = "null";
-        json.enum = vals;
+          json2.type = "null";
+        json2.enum = vals;
       }
     };
     exports2.literalProcessor = literalProcessor;
@@ -13179,8 +13179,8 @@ var require_json_schema_processors = __commonJS({
       }
     };
     exports2.nanProcessor = nanProcessor;
-    var templateLiteralProcessor = (schema, _ctx, json, _params) => {
-      const _json = json;
+    var templateLiteralProcessor = (schema, _ctx, json2, _params) => {
+      const _json = json2;
       const pattern = schema._zod.pattern;
       if (!pattern)
         throw new Error("Pattern not found in template literal");
@@ -13188,8 +13188,8 @@ var require_json_schema_processors = __commonJS({
       _json.pattern = pattern.source;
     };
     exports2.templateLiteralProcessor = templateLiteralProcessor;
-    var fileProcessor = (schema, _ctx, json, _params) => {
-      const _json = json;
+    var fileProcessor = (schema, _ctx, json2, _params) => {
+      const _json = json2;
       const file2 = {
         type: "string",
         format: "binary",
@@ -13213,8 +13213,8 @@ var require_json_schema_processors = __commonJS({
       }
     };
     exports2.fileProcessor = fileProcessor;
-    var successProcessor = (_schema, _ctx, json, _params) => {
-      json.type = "boolean";
+    var successProcessor = (_schema, _ctx, json2, _params) => {
+      json2.type = "boolean";
     };
     exports2.successProcessor = successProcessor;
     var customProcessor = (_schema, ctx, _json, _params) => {
@@ -13248,25 +13248,25 @@ var require_json_schema_processors = __commonJS({
     };
     exports2.setProcessor = setProcessor;
     var arrayProcessor = (schema, ctx, _json, params) => {
-      const json = _json;
+      const json2 = _json;
       const def = schema._zod.def;
       const { minimum, maximum } = schema._zod.bag;
       if (typeof minimum === "number")
-        json.minItems = minimum;
+        json2.minItems = minimum;
       if (typeof maximum === "number")
-        json.maxItems = maximum;
-      json.type = "array";
-      json.items = (0, to_json_schema_js_1.process)(def.element, ctx, { ...params, path: [...params.path, "items"] });
+        json2.maxItems = maximum;
+      json2.type = "array";
+      json2.items = (0, to_json_schema_js_1.process)(def.element, ctx, { ...params, path: [...params.path, "items"] });
     };
     exports2.arrayProcessor = arrayProcessor;
     var objectProcessor = (schema, ctx, _json, params) => {
-      const json = _json;
+      const json2 = _json;
       const def = schema._zod.def;
-      json.type = "object";
-      json.properties = {};
+      json2.type = "object";
+      json2.properties = {};
       const shape = def.shape;
       for (const key in shape) {
-        json.properties[key] = (0, to_json_schema_js_1.process)(shape[key], ctx, {
+        json2.properties[key] = (0, to_json_schema_js_1.process)(shape[key], ctx, {
           ...params,
           path: [...params.path, "properties", key]
         });
@@ -13281,22 +13281,22 @@ var require_json_schema_processors = __commonJS({
         }
       }));
       if (requiredKeys.size > 0) {
-        json.required = Array.from(requiredKeys);
+        json2.required = Array.from(requiredKeys);
       }
       if (def.catchall?._zod.def.type === "never") {
-        json.additionalProperties = false;
+        json2.additionalProperties = false;
       } else if (!def.catchall) {
         if (ctx.io === "output")
-          json.additionalProperties = false;
+          json2.additionalProperties = false;
       } else if (def.catchall) {
-        json.additionalProperties = (0, to_json_schema_js_1.process)(def.catchall, ctx, {
+        json2.additionalProperties = (0, to_json_schema_js_1.process)(def.catchall, ctx, {
           ...params,
           path: [...params.path, "additionalProperties"]
         });
       }
     };
     exports2.objectProcessor = objectProcessor;
-    var unionProcessor = (schema, ctx, json, params) => {
+    var unionProcessor = (schema, ctx, json2, params) => {
       const def = schema._zod.def;
       const isExclusive = def.inclusive === false;
       const options = def.options.map((x, i) => (0, to_json_schema_js_1.process)(x, ctx, {
@@ -13304,13 +13304,13 @@ var require_json_schema_processors = __commonJS({
         path: [...params.path, isExclusive ? "oneOf" : "anyOf", i]
       }));
       if (isExclusive) {
-        json.oneOf = options;
+        json2.oneOf = options;
       } else {
-        json.anyOf = options;
+        json2.anyOf = options;
       }
     };
     exports2.unionProcessor = unionProcessor;
-    var intersectionProcessor = (schema, ctx, json, params) => {
+    var intersectionProcessor = (schema, ctx, json2, params) => {
       const def = schema._zod.def;
       const a = (0, to_json_schema_js_1.process)(def.left, ctx, {
         ...params,
@@ -13325,13 +13325,13 @@ var require_json_schema_processors = __commonJS({
         ...isSimpleIntersection(a) ? a.allOf : [a],
         ...isSimpleIntersection(b) ? b.allOf : [b]
       ];
-      json.allOf = allOf;
+      json2.allOf = allOf;
     };
     exports2.intersectionProcessor = intersectionProcessor;
     var tupleProcessor = (schema, ctx, _json, params) => {
-      const json = _json;
+      const json2 = _json;
       const def = schema._zod.def;
-      json.type = "array";
+      json2.type = "array";
       const prefixPath = ctx.target === "draft-2020-12" ? "prefixItems" : "items";
       const restPath = ctx.target === "draft-2020-12" ? "items" : ctx.target === "openapi-3.0" ? "items" : "additionalItems";
       const prefixItems = def.items.map((x, i) => (0, to_json_schema_js_1.process)(x, ctx, {
@@ -13343,38 +13343,38 @@ var require_json_schema_processors = __commonJS({
         path: [...params.path, restPath, ...ctx.target === "openapi-3.0" ? [def.items.length] : []]
       }) : null;
       if (ctx.target === "draft-2020-12") {
-        json.prefixItems = prefixItems;
+        json2.prefixItems = prefixItems;
         if (rest) {
-          json.items = rest;
+          json2.items = rest;
         }
       } else if (ctx.target === "openapi-3.0") {
-        json.items = {
+        json2.items = {
           anyOf: prefixItems
         };
         if (rest) {
-          json.items.anyOf.push(rest);
+          json2.items.anyOf.push(rest);
         }
-        json.minItems = prefixItems.length;
+        json2.minItems = prefixItems.length;
         if (!rest) {
-          json.maxItems = prefixItems.length;
+          json2.maxItems = prefixItems.length;
         }
       } else {
-        json.items = prefixItems;
+        json2.items = prefixItems;
         if (rest) {
-          json.additionalItems = rest;
+          json2.additionalItems = rest;
         }
       }
       const { minimum, maximum } = schema._zod.bag;
       if (typeof minimum === "number")
-        json.minItems = minimum;
+        json2.minItems = minimum;
       if (typeof maximum === "number")
-        json.maxItems = maximum;
+        json2.maxItems = maximum;
     };
     exports2.tupleProcessor = tupleProcessor;
     var recordProcessor = (schema, ctx, _json, params) => {
-      const json = _json;
+      const json2 = _json;
       const def = schema._zod.def;
-      json.type = "object";
+      json2.type = "object";
       const keyType = def.keyType;
       const keyBag = keyType._zod.bag;
       const patterns = keyBag?.patterns;
@@ -13383,18 +13383,18 @@ var require_json_schema_processors = __commonJS({
           ...params,
           path: [...params.path, "patternProperties", "*"]
         });
-        json.patternProperties = {};
+        json2.patternProperties = {};
         for (const pattern of patterns) {
-          json.patternProperties[pattern.source] = valueSchema;
+          json2.patternProperties[pattern.source] = valueSchema;
         }
       } else {
         if (ctx.target === "draft-07" || ctx.target === "draft-2020-12") {
-          json.propertyNames = (0, to_json_schema_js_1.process)(def.keyType, ctx, {
+          json2.propertyNames = (0, to_json_schema_js_1.process)(def.keyType, ctx, {
             ...params,
             path: [...params.path, "propertyNames"]
           });
         }
-        json.additionalProperties = (0, to_json_schema_js_1.process)(def.valueType, ctx, {
+        json2.additionalProperties = (0, to_json_schema_js_1.process)(def.valueType, ctx, {
           ...params,
           path: [...params.path, "additionalProperties"]
         });
@@ -13403,20 +13403,20 @@ var require_json_schema_processors = __commonJS({
       if (keyValues) {
         const validKeyValues = [...keyValues].filter((v) => typeof v === "string" || typeof v === "number");
         if (validKeyValues.length > 0) {
-          json.required = validKeyValues;
+          json2.required = validKeyValues;
         }
       }
     };
     exports2.recordProcessor = recordProcessor;
-    var nullableProcessor = (schema, ctx, json, params) => {
+    var nullableProcessor = (schema, ctx, json2, params) => {
       const def = schema._zod.def;
       const inner = (0, to_json_schema_js_1.process)(def.innerType, ctx, params);
       const seen = ctx.seen.get(schema);
       if (ctx.target === "openapi-3.0") {
         seen.ref = def.innerType;
-        json.nullable = true;
+        json2.nullable = true;
       } else {
-        json.anyOf = [inner, { type: "null" }];
+        json2.anyOf = [inner, { type: "null" }];
       }
     };
     exports2.nullableProcessor = nullableProcessor;
@@ -13427,24 +13427,24 @@ var require_json_schema_processors = __commonJS({
       seen.ref = def.innerType;
     };
     exports2.nonoptionalProcessor = nonoptionalProcessor;
-    var defaultProcessor = (schema, ctx, json, params) => {
+    var defaultProcessor = (schema, ctx, json2, params) => {
       const def = schema._zod.def;
       (0, to_json_schema_js_1.process)(def.innerType, ctx, params);
       const seen = ctx.seen.get(schema);
       seen.ref = def.innerType;
-      json.default = JSON.parse(JSON.stringify(def.defaultValue));
+      json2.default = JSON.parse(JSON.stringify(def.defaultValue));
     };
     exports2.defaultProcessor = defaultProcessor;
-    var prefaultProcessor = (schema, ctx, json, params) => {
+    var prefaultProcessor = (schema, ctx, json2, params) => {
       const def = schema._zod.def;
       (0, to_json_schema_js_1.process)(def.innerType, ctx, params);
       const seen = ctx.seen.get(schema);
       seen.ref = def.innerType;
       if (ctx.io === "input")
-        json._prefault = JSON.parse(JSON.stringify(def.defaultValue));
+        json2._prefault = JSON.parse(JSON.stringify(def.defaultValue));
     };
     exports2.prefaultProcessor = prefaultProcessor;
-    var catchProcessor = (schema, ctx, json, params) => {
+    var catchProcessor = (schema, ctx, json2, params) => {
       const def = schema._zod.def;
       (0, to_json_schema_js_1.process)(def.innerType, ctx, params);
       const seen = ctx.seen.get(schema);
@@ -13455,7 +13455,7 @@ var require_json_schema_processors = __commonJS({
       } catch {
         throw new Error("Dynamic catch values are not supported in JSON Schema");
       }
-      json.default = catchValue;
+      json2.default = catchValue;
     };
     exports2.catchProcessor = catchProcessor;
     var pipeProcessor = (schema, ctx, _json, params) => {
@@ -13466,12 +13466,12 @@ var require_json_schema_processors = __commonJS({
       seen.ref = innerType;
     };
     exports2.pipeProcessor = pipeProcessor;
-    var readonlyProcessor = (schema, ctx, json, params) => {
+    var readonlyProcessor = (schema, ctx, json2, params) => {
       const def = schema._zod.def;
       (0, to_json_schema_js_1.process)(def.innerType, ctx, params);
       const seen = ctx.seen.get(schema);
       seen.ref = def.innerType;
-      json.readOnly = true;
+      json2.readOnly = true;
     };
     exports2.readonlyProcessor = readonlyProcessor;
     var promiseProcessor = (schema, ctx, _json, params) => {
@@ -13860,7 +13860,7 @@ var require_iso = __commonJS({
     exports2.datetime = datetime;
     exports2.date = date;
     exports2.time = time;
-    exports2.duration = duration;
+    exports2.duration = duration2;
     var core = __importStar(require_core2());
     var schemas = __importStar(require_schemas2());
     exports2.ZodISODateTime = core.$constructor("ZodISODateTime", (inst, def) => {
@@ -13888,7 +13888,7 @@ var require_iso = __commonJS({
       core.$ZodISODuration.init(inst, def);
       schemas.ZodStringFormat.init(inst, def);
     });
-    function duration(params) {
+    function duration2(params) {
       return core._isoDuration(exports2.ZodISODuration, params);
     }
   }
@@ -14064,7 +14064,7 @@ var require_schemas2 = __commonJS({
     exports2.uuidv7 = uuidv7;
     exports2.url = url;
     exports2.httpUrl = httpUrl;
-    exports2.emoji = emoji;
+    exports2.emoji = emoji2;
     exports2.nanoid = nanoid;
     exports2.cuid = cuid;
     exports2.cuid2 = cuid2;
@@ -14099,12 +14099,12 @@ var require_schemas2 = __commonJS({
     exports2.null = _null;
     exports2.any = any;
     exports2.unknown = unknown2;
-    exports2.never = never;
+    exports2.never = never2;
     exports2.void = _void;
     exports2.date = date;
     exports2.array = array2;
     exports2.keyof = keyof;
-    exports2.object = object2;
+    exports2.object = object3;
     exports2.strictObject = strictObject;
     exports2.looseObject = looseObject;
     exports2.union = union2;
@@ -14124,7 +14124,7 @@ var require_schemas2 = __commonJS({
     exports2.transform = transform;
     exports2.optional = optional;
     exports2.exactOptional = exactOptional;
-    exports2.nullable = nullable;
+    exports2.nullable = nullable2;
     exports2.nullish = nullish2;
     exports2._default = _default;
     exports2.prefault = prefault;
@@ -14147,7 +14147,7 @@ var require_schemas2 = __commonJS({
     exports2.refine = refine;
     exports2.superRefine = superRefine;
     exports2.instanceof = _instanceof;
-    exports2.json = json;
+    exports2.json = json2;
     exports2.preprocess = preprocess;
     var core = __importStar(require_core2());
     var index_js_1 = require_core2();
@@ -14203,8 +14203,8 @@ var require_schemas2 = __commonJS({
       inst.overwrite = (fn) => inst.check(checks.overwrite(fn));
       inst.optional = () => optional(inst);
       inst.exactOptional = () => exactOptional(inst);
-      inst.nullable = () => nullable(inst);
-      inst.nullish = () => optional(nullable(inst));
+      inst.nullable = () => nullable2(inst);
+      inst.nullish = () => optional(nullable2(inst));
       inst.nonoptional = (params) => nonoptional(inst, params);
       inst.array = () => array2(inst);
       inst.or = (arg) => union2([inst, arg]);
@@ -14242,7 +14242,7 @@ var require_schemas2 = __commonJS({
     exports2._ZodString = core.$constructor("_ZodString", (inst, def) => {
       core.$ZodString.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.stringProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.stringProcessor(inst, ctx, json3, params);
       const bag = inst._zod.bag;
       inst.format = bag.format ?? null;
       inst.minLength = bag.minimum ?? null;
@@ -14349,7 +14349,7 @@ var require_schemas2 = __commonJS({
       core.$ZodEmoji.init(inst, def);
       exports2.ZodStringFormat.init(inst, def);
     });
-    function emoji(params) {
+    function emoji2(params) {
       return core._emoji(exports2.ZodEmoji, params);
     }
     exports2.ZodNanoID = core.$constructor("ZodNanoID", (inst, def) => {
@@ -14481,7 +14481,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodNumber = core.$constructor("ZodNumber", (inst, def) => {
       core.$ZodNumber.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.numberProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.numberProcessor(inst, ctx, json3, params);
       inst.gt = (value, params) => inst.check(checks.gt(value, params));
       inst.gte = (value, params) => inst.check(checks.gte(value, params));
       inst.min = (value, params) => inst.check(checks.gte(value, params));
@@ -14529,7 +14529,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodBoolean = core.$constructor("ZodBoolean", (inst, def) => {
       core.$ZodBoolean.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.booleanProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.booleanProcessor(inst, ctx, json3, params);
     });
     function boolean2(params) {
       return core._boolean(exports2.ZodBoolean, params);
@@ -14537,7 +14537,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodBigInt = core.$constructor("ZodBigInt", (inst, def) => {
       core.$ZodBigInt.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.bigintProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.bigintProcessor(inst, ctx, json3, params);
       inst.gte = (value, params) => inst.check(checks.gte(value, params));
       inst.min = (value, params) => inst.check(checks.gte(value, params));
       inst.gt = (value, params) => inst.check(checks.gt(value, params));
@@ -14572,7 +14572,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodSymbol = core.$constructor("ZodSymbol", (inst, def) => {
       core.$ZodSymbol.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.symbolProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.symbolProcessor(inst, ctx, json3, params);
     });
     function symbol(params) {
       return core._symbol(exports2.ZodSymbol, params);
@@ -14580,7 +14580,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodUndefined = core.$constructor("ZodUndefined", (inst, def) => {
       core.$ZodUndefined.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.undefinedProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.undefinedProcessor(inst, ctx, json3, params);
     });
     function _undefined(params) {
       return core._undefined(exports2.ZodUndefined, params);
@@ -14588,7 +14588,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodNull = core.$constructor("ZodNull", (inst, def) => {
       core.$ZodNull.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.nullProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.nullProcessor(inst, ctx, json3, params);
     });
     function _null(params) {
       return core._null(exports2.ZodNull, params);
@@ -14596,7 +14596,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodAny = core.$constructor("ZodAny", (inst, def) => {
       core.$ZodAny.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.anyProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.anyProcessor(inst, ctx, json3, params);
     });
     function any() {
       return core._any(exports2.ZodAny);
@@ -14604,7 +14604,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodUnknown = core.$constructor("ZodUnknown", (inst, def) => {
       core.$ZodUnknown.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.unknownProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.unknownProcessor(inst, ctx, json3, params);
     });
     function unknown2() {
       return core._unknown(exports2.ZodUnknown);
@@ -14612,15 +14612,15 @@ var require_schemas2 = __commonJS({
     exports2.ZodNever = core.$constructor("ZodNever", (inst, def) => {
       core.$ZodNever.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.neverProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.neverProcessor(inst, ctx, json3, params);
     });
-    function never(params) {
+    function never2(params) {
       return core._never(exports2.ZodNever, params);
     }
     exports2.ZodVoid = core.$constructor("ZodVoid", (inst, def) => {
       core.$ZodVoid.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.voidProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.voidProcessor(inst, ctx, json3, params);
     });
     function _void(params) {
       return core._void(exports2.ZodVoid, params);
@@ -14628,7 +14628,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodDate = core.$constructor("ZodDate", (inst, def) => {
       core.$ZodDate.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.dateProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.dateProcessor(inst, ctx, json3, params);
       inst.min = (value, params) => inst.check(checks.gte(value, params));
       inst.max = (value, params) => inst.check(checks.lte(value, params));
       const c = inst._zod.bag;
@@ -14641,7 +14641,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodArray = core.$constructor("ZodArray", (inst, def) => {
       core.$ZodArray.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.arrayProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.arrayProcessor(inst, ctx, json3, params);
       inst.element = def.element;
       inst.min = (minLength, params) => inst.check(checks.minLength(minLength, params));
       inst.nonempty = (params) => inst.check(checks.minLength(1, params));
@@ -14649,8 +14649,8 @@ var require_schemas2 = __commonJS({
       inst.length = (len, params) => inst.check(checks.length(len, params));
       inst.unwrap = () => inst.element;
     });
-    function array2(element, params) {
-      return core._array(exports2.ZodArray, element, params);
+    function array2(element2, params) {
+      return core._array(exports2.ZodArray, element2, params);
     }
     function keyof(schema) {
       const shape = schema._zod.def.shape;
@@ -14659,7 +14659,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodObject = core.$constructor("ZodObject", (inst, def) => {
       core.$ZodObjectJIT.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.objectProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.objectProcessor(inst, ctx, json3, params);
       index_js_1.util.defineLazy(inst, "shape", () => {
         return def.shape;
       });
@@ -14667,7 +14667,7 @@ var require_schemas2 = __commonJS({
       inst.catchall = (catchall) => inst.clone({ ...inst._zod.def, catchall });
       inst.passthrough = () => inst.clone({ ...inst._zod.def, catchall: unknown2() });
       inst.loose = () => inst.clone({ ...inst._zod.def, catchall: unknown2() });
-      inst.strict = () => inst.clone({ ...inst._zod.def, catchall: never() });
+      inst.strict = () => inst.clone({ ...inst._zod.def, catchall: never2() });
       inst.strip = () => inst.clone({ ...inst._zod.def, catchall: void 0 });
       inst.extend = (incoming) => {
         return index_js_1.util.extend(inst, incoming);
@@ -14681,7 +14681,7 @@ var require_schemas2 = __commonJS({
       inst.partial = (...args) => index_js_1.util.partial(exports2.ZodOptional, inst, args[0]);
       inst.required = (...args) => index_js_1.util.required(exports2.ZodNonOptional, inst, args[0]);
     });
-    function object2(shape, params) {
+    function object3(shape, params) {
       const def = {
         type: "object",
         shape: shape ?? {},
@@ -14693,7 +14693,7 @@ var require_schemas2 = __commonJS({
       return new exports2.ZodObject({
         type: "object",
         shape,
-        catchall: never(),
+        catchall: never2(),
         ...index_js_1.util.normalizeParams(params)
       });
     }
@@ -14708,7 +14708,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodUnion = core.$constructor("ZodUnion", (inst, def) => {
       core.$ZodUnion.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.unionProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.unionProcessor(inst, ctx, json3, params);
       inst.options = def.options;
     });
     function union2(options, params) {
@@ -14721,7 +14721,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodXor = core.$constructor("ZodXor", (inst, def) => {
       exports2.ZodUnion.init(inst, def);
       core.$ZodXor.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.unionProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.unionProcessor(inst, ctx, json3, params);
       inst.options = def.options;
     });
     function xor(options, params) {
@@ -14747,7 +14747,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodIntersection = core.$constructor("ZodIntersection", (inst, def) => {
       core.$ZodIntersection.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.intersectionProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.intersectionProcessor(inst, ctx, json3, params);
     });
     function intersection(left, right) {
       return new exports2.ZodIntersection({
@@ -14759,7 +14759,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodTuple = core.$constructor("ZodTuple", (inst, def) => {
       core.$ZodTuple.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.tupleProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.tupleProcessor(inst, ctx, json3, params);
       inst.rest = (rest) => inst.clone({
         ...inst._zod.def,
         rest
@@ -14779,7 +14779,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodRecord = core.$constructor("ZodRecord", (inst, def) => {
       core.$ZodRecord.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.recordProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.recordProcessor(inst, ctx, json3, params);
       inst.keyType = def.keyType;
       inst.valueType = def.valueType;
     });
@@ -14813,7 +14813,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodMap = core.$constructor("ZodMap", (inst, def) => {
       core.$ZodMap.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.mapProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.mapProcessor(inst, ctx, json3, params);
       inst.keyType = def.keyType;
       inst.valueType = def.valueType;
       inst.min = (...args) => inst.check(core._minSize(...args));
@@ -14832,7 +14832,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodSet = core.$constructor("ZodSet", (inst, def) => {
       core.$ZodSet.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.setProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.setProcessor(inst, ctx, json3, params);
       inst.min = (...args) => inst.check(core._minSize(...args));
       inst.nonempty = (params) => inst.check(core._minSize(1, params));
       inst.max = (...args) => inst.check(core._maxSize(...args));
@@ -14848,7 +14848,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodEnum = core.$constructor("ZodEnum", (inst, def) => {
       core.$ZodEnum.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.enumProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.enumProcessor(inst, ctx, json3, params);
       inst.enum = def.entries;
       inst.options = Object.values(def.entries);
       const keys = new Set(Object.keys(def.entries));
@@ -14901,7 +14901,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodLiteral = core.$constructor("ZodLiteral", (inst, def) => {
       core.$ZodLiteral.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.literalProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.literalProcessor(inst, ctx, json3, params);
       inst.values = new Set(def.values);
       Object.defineProperty(inst, "value", {
         get() {
@@ -14922,7 +14922,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodFile = core.$constructor("ZodFile", (inst, def) => {
       core.$ZodFile.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.fileProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.fileProcessor(inst, ctx, json3, params);
       inst.min = (size, params) => inst.check(core._minSize(size, params));
       inst.max = (size, params) => inst.check(core._maxSize(size, params));
       inst.mime = (types, params) => inst.check(core._mime(Array.isArray(types) ? types : [types], params));
@@ -14933,7 +14933,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodTransform = core.$constructor("ZodTransform", (inst, def) => {
       core.$ZodTransform.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.transformProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.transformProcessor(inst, ctx, json3, params);
       inst._zod.parse = (payload, _ctx) => {
         if (_ctx.direction === "backward") {
           throw new core.$ZodEncodeError(inst.constructor.name);
@@ -14971,7 +14971,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodOptional = core.$constructor("ZodOptional", (inst, def) => {
       core.$ZodOptional.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.optionalProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.optionalProcessor(inst, ctx, json3, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     function optional(innerType) {
@@ -14983,7 +14983,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodExactOptional = core.$constructor("ZodExactOptional", (inst, def) => {
       core.$ZodExactOptional.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.optionalProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.optionalProcessor(inst, ctx, json3, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     function exactOptional(innerType) {
@@ -14995,22 +14995,22 @@ var require_schemas2 = __commonJS({
     exports2.ZodNullable = core.$constructor("ZodNullable", (inst, def) => {
       core.$ZodNullable.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.nullableProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.nullableProcessor(inst, ctx, json3, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
-    function nullable(innerType) {
+    function nullable2(innerType) {
       return new exports2.ZodNullable({
         type: "nullable",
         innerType
       });
     }
     function nullish2(innerType) {
-      return optional(nullable(innerType));
+      return optional(nullable2(innerType));
     }
     exports2.ZodDefault = core.$constructor("ZodDefault", (inst, def) => {
       core.$ZodDefault.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.defaultProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.defaultProcessor(inst, ctx, json3, params);
       inst.unwrap = () => inst._zod.def.innerType;
       inst.removeDefault = inst.unwrap;
     });
@@ -15026,7 +15026,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodPrefault = core.$constructor("ZodPrefault", (inst, def) => {
       core.$ZodPrefault.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.prefaultProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.prefaultProcessor(inst, ctx, json3, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     function prefault(innerType, defaultValue) {
@@ -15041,7 +15041,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodNonOptional = core.$constructor("ZodNonOptional", (inst, def) => {
       core.$ZodNonOptional.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.nonoptionalProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.nonoptionalProcessor(inst, ctx, json3, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     function nonoptional(innerType, params) {
@@ -15054,7 +15054,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodSuccess = core.$constructor("ZodSuccess", (inst, def) => {
       core.$ZodSuccess.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.successProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.successProcessor(inst, ctx, json3, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     function success(innerType) {
@@ -15066,7 +15066,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodCatch = core.$constructor("ZodCatch", (inst, def) => {
       core.$ZodCatch.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.catchProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.catchProcessor(inst, ctx, json3, params);
       inst.unwrap = () => inst._zod.def.innerType;
       inst.removeCatch = inst.unwrap;
     });
@@ -15080,7 +15080,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodNaN = core.$constructor("ZodNaN", (inst, def) => {
       core.$ZodNaN.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.nanProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.nanProcessor(inst, ctx, json3, params);
     });
     function nan(params) {
       return core._nan(exports2.ZodNaN, params);
@@ -15088,7 +15088,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodPipe = core.$constructor("ZodPipe", (inst, def) => {
       core.$ZodPipe.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.pipeProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.pipeProcessor(inst, ctx, json3, params);
       inst.in = def.in;
       inst.out = def.out;
     });
@@ -15116,7 +15116,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodReadonly = core.$constructor("ZodReadonly", (inst, def) => {
       core.$ZodReadonly.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.readonlyProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.readonlyProcessor(inst, ctx, json3, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     function readonly(innerType) {
@@ -15128,7 +15128,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodTemplateLiteral = core.$constructor("ZodTemplateLiteral", (inst, def) => {
       core.$ZodTemplateLiteral.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.templateLiteralProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.templateLiteralProcessor(inst, ctx, json3, params);
     });
     function templateLiteral(parts, params) {
       return new exports2.ZodTemplateLiteral({
@@ -15140,7 +15140,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodLazy = core.$constructor("ZodLazy", (inst, def) => {
       core.$ZodLazy.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.lazyProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.lazyProcessor(inst, ctx, json3, params);
       inst.unwrap = () => inst._zod.def.getter();
     });
     function lazy2(getter) {
@@ -15152,7 +15152,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodPromise = core.$constructor("ZodPromise", (inst, def) => {
       core.$ZodPromise.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.promiseProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.promiseProcessor(inst, ctx, json3, params);
       inst.unwrap = () => inst._zod.def.innerType;
     });
     function promise(innerType) {
@@ -15164,7 +15164,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodFunction = core.$constructor("ZodFunction", (inst, def) => {
       core.$ZodFunction.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.functionProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.functionProcessor(inst, ctx, json3, params);
     });
     function _function(params) {
       return new exports2.ZodFunction({
@@ -15176,7 +15176,7 @@ var require_schemas2 = __commonJS({
     exports2.ZodCustom = core.$constructor("ZodCustom", (inst, def) => {
       core.$ZodCustom.init(inst, def);
       exports2.ZodType.init(inst, def);
-      inst._zod.processJSONSchema = (ctx, json2, params) => processors.customProcessor(inst, ctx, json2, params);
+      inst._zod.processJSONSchema = (ctx, json3, params) => processors.customProcessor(inst, ctx, json3, params);
     });
     function check(fn) {
       const ch = new core.$ZodCheck({
@@ -15225,7 +15225,7 @@ var require_schemas2 = __commonJS({
       String: exports2.ZodString
     }, ...args);
     exports2.stringbool = stringbool;
-    function json(params) {
+    function json2(params) {
       const jsonSchema = lazy2(() => {
         return union2([string2(params), number2(), boolean2(), _null(), array2(jsonSchema), record2(string2(), jsonSchema)]);
       });
@@ -15344,7 +15344,7 @@ var require_from_json_schema = __commonJS({
     var _checks = __importStar(require_checks2());
     var _iso = __importStar(require_iso());
     var _schemas = __importStar(require_schemas2());
-    var z2 = {
+    var z3 = {
       ..._schemas,
       ..._checks,
       iso: _iso
@@ -15454,7 +15454,7 @@ var require_from_json_schema = __commonJS({
     function convertBaseSchema(schema, ctx) {
       if (schema.not !== void 0) {
         if (typeof schema.not === "object" && Object.keys(schema.not).length === 0) {
-          return z2.never();
+          return z3.never();
         }
         throw new Error("not is not supported in Zod (except { not: {} } for never)");
       }
@@ -15476,7 +15476,7 @@ var require_from_json_schema = __commonJS({
           return ctx.refs.get(refPath);
         }
         if (ctx.processing.has(refPath)) {
-          return z2.lazy(() => {
+          return z3.lazy(() => {
             if (!ctx.refs.has(refPath)) {
               throw new Error(`Circular reference not resolved: ${refPath}`);
             }
@@ -15493,25 +15493,25 @@ var require_from_json_schema = __commonJS({
       if (schema.enum !== void 0) {
         const enumValues = schema.enum;
         if (ctx.version === "openapi-3.0" && schema.nullable === true && enumValues.length === 1 && enumValues[0] === null) {
-          return z2.null();
+          return z3.null();
         }
         if (enumValues.length === 0) {
-          return z2.never();
+          return z3.never();
         }
         if (enumValues.length === 1) {
-          return z2.literal(enumValues[0]);
+          return z3.literal(enumValues[0]);
         }
         if (enumValues.every((v) => typeof v === "string")) {
-          return z2.enum(enumValues);
+          return z3.enum(enumValues);
         }
-        const literalSchemas = enumValues.map((v) => z2.literal(v));
+        const literalSchemas = enumValues.map((v) => z3.literal(v));
         if (literalSchemas.length < 2) {
           return literalSchemas[0];
         }
-        return z2.union([literalSchemas[0], literalSchemas[1], ...literalSchemas.slice(2)]);
+        return z3.union([literalSchemas[0], literalSchemas[1], ...literalSchemas.slice(2)]);
       }
       if (schema.const !== void 0) {
-        return z2.literal(schema.const);
+        return z3.literal(schema.const);
       }
       const type = schema.type;
       if (Array.isArray(type)) {
@@ -15520,68 +15520,68 @@ var require_from_json_schema = __commonJS({
           return convertBaseSchema(typeSchema, ctx);
         });
         if (typeSchemas.length === 0) {
-          return z2.never();
+          return z3.never();
         }
         if (typeSchemas.length === 1) {
           return typeSchemas[0];
         }
-        return z2.union(typeSchemas);
+        return z3.union(typeSchemas);
       }
       if (!type) {
-        return z2.any();
+        return z3.any();
       }
       let zodSchema;
       switch (type) {
         case "string": {
-          let stringSchema = z2.string();
+          let stringSchema = z3.string();
           if (schema.format) {
             const format = schema.format;
             if (format === "email") {
-              stringSchema = stringSchema.check(z2.email());
+              stringSchema = stringSchema.check(z3.email());
             } else if (format === "uri" || format === "uri-reference") {
-              stringSchema = stringSchema.check(z2.url());
+              stringSchema = stringSchema.check(z3.url());
             } else if (format === "uuid" || format === "guid") {
-              stringSchema = stringSchema.check(z2.uuid());
+              stringSchema = stringSchema.check(z3.uuid());
             } else if (format === "date-time") {
-              stringSchema = stringSchema.check(z2.iso.datetime());
+              stringSchema = stringSchema.check(z3.iso.datetime());
             } else if (format === "date") {
-              stringSchema = stringSchema.check(z2.iso.date());
+              stringSchema = stringSchema.check(z3.iso.date());
             } else if (format === "time") {
-              stringSchema = stringSchema.check(z2.iso.time());
+              stringSchema = stringSchema.check(z3.iso.time());
             } else if (format === "duration") {
-              stringSchema = stringSchema.check(z2.iso.duration());
+              stringSchema = stringSchema.check(z3.iso.duration());
             } else if (format === "ipv4") {
-              stringSchema = stringSchema.check(z2.ipv4());
+              stringSchema = stringSchema.check(z3.ipv4());
             } else if (format === "ipv6") {
-              stringSchema = stringSchema.check(z2.ipv6());
+              stringSchema = stringSchema.check(z3.ipv6());
             } else if (format === "mac") {
-              stringSchema = stringSchema.check(z2.mac());
+              stringSchema = stringSchema.check(z3.mac());
             } else if (format === "cidr") {
-              stringSchema = stringSchema.check(z2.cidrv4());
+              stringSchema = stringSchema.check(z3.cidrv4());
             } else if (format === "cidr-v6") {
-              stringSchema = stringSchema.check(z2.cidrv6());
+              stringSchema = stringSchema.check(z3.cidrv6());
             } else if (format === "base64") {
-              stringSchema = stringSchema.check(z2.base64());
+              stringSchema = stringSchema.check(z3.base64());
             } else if (format === "base64url") {
-              stringSchema = stringSchema.check(z2.base64url());
+              stringSchema = stringSchema.check(z3.base64url());
             } else if (format === "e164") {
-              stringSchema = stringSchema.check(z2.e164());
+              stringSchema = stringSchema.check(z3.e164());
             } else if (format === "jwt") {
-              stringSchema = stringSchema.check(z2.jwt());
+              stringSchema = stringSchema.check(z3.jwt());
             } else if (format === "emoji") {
-              stringSchema = stringSchema.check(z2.emoji());
+              stringSchema = stringSchema.check(z3.emoji());
             } else if (format === "nanoid") {
-              stringSchema = stringSchema.check(z2.nanoid());
+              stringSchema = stringSchema.check(z3.nanoid());
             } else if (format === "cuid") {
-              stringSchema = stringSchema.check(z2.cuid());
+              stringSchema = stringSchema.check(z3.cuid());
             } else if (format === "cuid2") {
-              stringSchema = stringSchema.check(z2.cuid2());
+              stringSchema = stringSchema.check(z3.cuid2());
             } else if (format === "ulid") {
-              stringSchema = stringSchema.check(z2.ulid());
+              stringSchema = stringSchema.check(z3.ulid());
             } else if (format === "xid") {
-              stringSchema = stringSchema.check(z2.xid());
+              stringSchema = stringSchema.check(z3.xid());
             } else if (format === "ksuid") {
-              stringSchema = stringSchema.check(z2.ksuid());
+              stringSchema = stringSchema.check(z3.ksuid());
             }
           }
           if (typeof schema.minLength === "number") {
@@ -15598,7 +15598,7 @@ var require_from_json_schema = __commonJS({
         }
         case "number":
         case "integer": {
-          let numberSchema = type === "integer" ? z2.number().int() : z2.number();
+          let numberSchema = type === "integer" ? z3.number().int() : z3.number();
           if (typeof schema.minimum === "number") {
             numberSchema = numberSchema.min(schema.minimum);
           }
@@ -15622,11 +15622,11 @@ var require_from_json_schema = __commonJS({
           break;
         }
         case "boolean": {
-          zodSchema = z2.boolean();
+          zodSchema = z3.boolean();
           break;
         }
         case "null": {
-          zodSchema = z2.null();
+          zodSchema = z3.null();
           break;
         }
         case "object": {
@@ -15639,14 +15639,14 @@ var require_from_json_schema = __commonJS({
           }
           if (schema.propertyNames) {
             const keySchema = convertSchema(schema.propertyNames, ctx);
-            const valueSchema = schema.additionalProperties && typeof schema.additionalProperties === "object" ? convertSchema(schema.additionalProperties, ctx) : z2.any();
+            const valueSchema = schema.additionalProperties && typeof schema.additionalProperties === "object" ? convertSchema(schema.additionalProperties, ctx) : z3.any();
             if (Object.keys(shape).length === 0) {
-              zodSchema = z2.record(keySchema, valueSchema);
+              zodSchema = z3.record(keySchema, valueSchema);
               break;
             }
-            const objectSchema2 = z2.object(shape).passthrough();
-            const recordSchema = z2.looseRecord(keySchema, valueSchema);
-            zodSchema = z2.intersection(objectSchema2, recordSchema);
+            const objectSchema2 = z3.object(shape).passthrough();
+            const recordSchema = z3.looseRecord(keySchema, valueSchema);
+            zodSchema = z3.intersection(objectSchema2, recordSchema);
             break;
           }
           if (schema.patternProperties) {
@@ -15655,28 +15655,28 @@ var require_from_json_schema = __commonJS({
             const looseRecords = [];
             for (const pattern of patternKeys) {
               const patternValue = convertSchema(patternProps[pattern], ctx);
-              const keySchema = z2.string().regex(new RegExp(pattern));
-              looseRecords.push(z2.looseRecord(keySchema, patternValue));
+              const keySchema = z3.string().regex(new RegExp(pattern));
+              looseRecords.push(z3.looseRecord(keySchema, patternValue));
             }
             const schemasToIntersect = [];
             if (Object.keys(shape).length > 0) {
-              schemasToIntersect.push(z2.object(shape).passthrough());
+              schemasToIntersect.push(z3.object(shape).passthrough());
             }
             schemasToIntersect.push(...looseRecords);
             if (schemasToIntersect.length === 0) {
-              zodSchema = z2.object({}).passthrough();
+              zodSchema = z3.object({}).passthrough();
             } else if (schemasToIntersect.length === 1) {
               zodSchema = schemasToIntersect[0];
             } else {
-              let result2 = z2.intersection(schemasToIntersect[0], schemasToIntersect[1]);
+              let result2 = z3.intersection(schemasToIntersect[0], schemasToIntersect[1]);
               for (let i = 2; i < schemasToIntersect.length; i++) {
-                result2 = z2.intersection(result2, schemasToIntersect[i]);
+                result2 = z3.intersection(result2, schemasToIntersect[i]);
               }
               zodSchema = result2;
             }
             break;
           }
-          const objectSchema = z2.object(shape);
+          const objectSchema = z3.object(shape);
           if (schema.additionalProperties === false) {
             zodSchema = objectSchema.strict();
           } else if (typeof schema.additionalProperties === "object") {
@@ -15693,33 +15693,33 @@ var require_from_json_schema = __commonJS({
             const tupleItems = prefixItems.map((item) => convertSchema(item, ctx));
             const rest = items && typeof items === "object" && !Array.isArray(items) ? convertSchema(items, ctx) : void 0;
             if (rest) {
-              zodSchema = z2.tuple(tupleItems).rest(rest);
+              zodSchema = z3.tuple(tupleItems).rest(rest);
             } else {
-              zodSchema = z2.tuple(tupleItems);
+              zodSchema = z3.tuple(tupleItems);
             }
             if (typeof schema.minItems === "number") {
-              zodSchema = zodSchema.check(z2.minLength(schema.minItems));
+              zodSchema = zodSchema.check(z3.minLength(schema.minItems));
             }
             if (typeof schema.maxItems === "number") {
-              zodSchema = zodSchema.check(z2.maxLength(schema.maxItems));
+              zodSchema = zodSchema.check(z3.maxLength(schema.maxItems));
             }
           } else if (Array.isArray(items)) {
             const tupleItems = items.map((item) => convertSchema(item, ctx));
             const rest = schema.additionalItems && typeof schema.additionalItems === "object" ? convertSchema(schema.additionalItems, ctx) : void 0;
             if (rest) {
-              zodSchema = z2.tuple(tupleItems).rest(rest);
+              zodSchema = z3.tuple(tupleItems).rest(rest);
             } else {
-              zodSchema = z2.tuple(tupleItems);
+              zodSchema = z3.tuple(tupleItems);
             }
             if (typeof schema.minItems === "number") {
-              zodSchema = zodSchema.check(z2.minLength(schema.minItems));
+              zodSchema = zodSchema.check(z3.minLength(schema.minItems));
             }
             if (typeof schema.maxItems === "number") {
-              zodSchema = zodSchema.check(z2.maxLength(schema.maxItems));
+              zodSchema = zodSchema.check(z3.maxLength(schema.maxItems));
             }
           } else if (items !== void 0) {
-            const element = convertSchema(items, ctx);
-            let arraySchema = z2.array(element);
+            const element2 = convertSchema(items, ctx);
+            let arraySchema = z3.array(element2);
             if (typeof schema.minItems === "number") {
               arraySchema = arraySchema.min(schema.minItems);
             }
@@ -15728,7 +15728,7 @@ var require_from_json_schema = __commonJS({
             }
             zodSchema = arraySchema;
           } else {
-            zodSchema = z2.array(z2.any());
+            zodSchema = z3.array(z3.any());
           }
           break;
         }
@@ -15745,37 +15745,37 @@ var require_from_json_schema = __commonJS({
     }
     function convertSchema(schema, ctx) {
       if (typeof schema === "boolean") {
-        return schema ? z2.any() : z2.never();
+        return schema ? z3.any() : z3.never();
       }
       let baseSchema = convertBaseSchema(schema, ctx);
       const hasExplicitType = schema.type || schema.enum !== void 0 || schema.const !== void 0;
       if (schema.anyOf && Array.isArray(schema.anyOf)) {
         const options = schema.anyOf.map((s) => convertSchema(s, ctx));
-        const anyOfUnion = z2.union(options);
-        baseSchema = hasExplicitType ? z2.intersection(baseSchema, anyOfUnion) : anyOfUnion;
+        const anyOfUnion = z3.union(options);
+        baseSchema = hasExplicitType ? z3.intersection(baseSchema, anyOfUnion) : anyOfUnion;
       }
       if (schema.oneOf && Array.isArray(schema.oneOf)) {
         const options = schema.oneOf.map((s) => convertSchema(s, ctx));
-        const oneOfUnion = z2.xor(options);
-        baseSchema = hasExplicitType ? z2.intersection(baseSchema, oneOfUnion) : oneOfUnion;
+        const oneOfUnion = z3.xor(options);
+        baseSchema = hasExplicitType ? z3.intersection(baseSchema, oneOfUnion) : oneOfUnion;
       }
       if (schema.allOf && Array.isArray(schema.allOf)) {
         if (schema.allOf.length === 0) {
-          baseSchema = hasExplicitType ? baseSchema : z2.any();
+          baseSchema = hasExplicitType ? baseSchema : z3.any();
         } else {
           let result2 = hasExplicitType ? baseSchema : convertSchema(schema.allOf[0], ctx);
           const startIdx = hasExplicitType ? 0 : 1;
           for (let i = startIdx; i < schema.allOf.length; i++) {
-            result2 = z2.intersection(result2, convertSchema(schema.allOf[i], ctx));
+            result2 = z3.intersection(result2, convertSchema(schema.allOf[i], ctx));
           }
           baseSchema = result2;
         }
       }
       if (schema.nullable === true && ctx.version === "openapi-3.0") {
-        baseSchema = z2.nullable(baseSchema);
+        baseSchema = z3.nullable(baseSchema);
       }
       if (schema.readOnly === true) {
-        baseSchema = z2.readonly(baseSchema);
+        baseSchema = z3.readonly(baseSchema);
       }
       const extraMeta = {};
       const coreMetadataKeys = ["$id", "id", "$comment", "$anchor", "$vocabulary", "$dynamicRef", "$dynamicAnchor"];
@@ -15802,7 +15802,7 @@ var require_from_json_schema = __commonJS({
     }
     function fromJSONSchema(schema, params) {
       if (typeof schema === "boolean") {
-        return schema ? z2.any() : z2.never();
+        return schema ? z3.any() : z3.never();
       }
       const version = detectVersion(schema, params?.defaultTarget);
       const defs = schema.$defs || schema.definitions || {};
@@ -16033,41 +16033,3921 @@ var require_zod = __commonJS({
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.z = void 0;
-    var z2 = __importStar(require_external());
-    exports2.z = z2;
+    var z3 = __importStar(require_external());
+    exports2.z = z3;
     __exportStar(require_external(), exports2);
-    exports2.default = z2;
+    exports2.default = z3;
   }
 });
 
 // src/lib/server/modules/agent/validation/validate-cli.ts
 var import_node_fs = __toESM(require("node:fs"), 1);
 
-// ../../packages/common/src/types/actions.ts
-var PAYMENT_FAILURE_REASONS = [
-  "generic",
-  "cancelled_by_user",
-  "insufficient_funds",
-  "invalid_card_details",
-  "do_not_honor",
-  "transaction_not_allowed",
-  "fraud"
-];
-
-// ../../packages/common/src/types/prototype.ts
-var PROGRESS_BAR_TYPES = ["segments", "line", "groups"];
-
 // ../../packages/common/src/types/prototype.schema.ts
-var z = __toESM(require_zod(), 1);
+var z2 = __toESM(require_zod(), 1);
+
+// ../../packages/common/src/constants/mixpanel.ts
+var MIXPANEL_REGIONS = ["US", "EU"];
+
+// ../../packages/common/src/elements/manifests/core.ts
+var NATIVE = { schema: 1, api: 1, version: 53, engine: { type: "native" } };
+var LOTTIE_WASM = "https://cdn.fnlfx.com/vendor-libs/dotlottie-player@0.74.0.wasm";
+var NATIVE_CORE_MANIFESTS = [
+  { ...NATIVE, id: "Button" /* Button */, ssr: "hydrate", capabilities: { formGate: true } },
+  {
+    ...NATIVE,
+    id: "Timer" /* Timer */,
+    ssr: "hydrate",
+    capabilities: { storage: true, reads: ["countdown"], formGate: true }
+  },
+  {
+    ...NATIVE,
+    id: "Input" /* Input */,
+    ssr: "hydrate",
+    capabilities: { writable: { value: "text" } }
+  },
+  {
+    ...NATIVE,
+    id: "Options" /* Options */,
+    ssr: "hydrate",
+    capabilities: { writable: { value: "options" } }
+  },
+  { ...NATIVE, id: "Container" /* Container */, ssr: "hydrate", capabilities: { children: "any" } },
+  {
+    ...NATIVE,
+    id: "Plan" /* Plan */,
+    ssr: "hydrate",
+    capabilities: { children: "any", parentOnly: ["Plans" /* PlanPicker */], privileged: ["offers"] }
+  },
+  {
+    ...NATIVE,
+    id: "Plans" /* PlanPicker */,
+    ssr: "hydrate",
+    capabilities: {
+      writable: { value: "plan" },
+      children: ["Plan" /* Plan */],
+      privileged: ["offers"]
+    }
+  },
+  {
+    ...NATIVE,
+    id: "Checkout" /* Checkout */,
+    ssr: "client",
+    capabilities: { writable: { value: "json", internal: true }, privileged: ["payments"] }
+  },
+  { ...NATIVE, id: "Text" /* Text */, ssr: "hydrate" },
+  { ...NATIVE, id: "Image" /* Image */, ssr: "hydrate" },
+  { ...NATIVE, id: "Video" /* Video */, ssr: "hydrate" },
+  { ...NATIVE, id: "Lottie" /* Lottie */, ssr: "hydrate", assets: [LOTTIE_WASM] },
+  { ...NATIVE, id: "Raw" /* Html */, ssr: "static" },
+  { ...NATIVE, id: "Spinner" /* Spinner */, ssr: "hydrate" },
+  { ...NATIVE, id: "Loader" /* Loader */, ssr: "hydrate" },
+  { ...NATIVE, id: "List" /* List */, ssr: "hydrate" },
+  { ...NATIVE, id: "FAQ" /* Faq */, ssr: "hydrate" },
+  { ...NATIVE, id: "Reviews" /* Reviews */, ssr: "hydrate" },
+  {
+    ...NATIVE,
+    id: "Popup" /* Popup */,
+    ssr: "hydrate",
+    presentation: "overlay",
+    capabilities: { children: "any" }
+  },
+  { ...NATIVE, id: "Carousel" /* Carousel */, ssr: "hydrate", capabilities: { children: "any" } },
+  { ...NATIVE, id: "Processing" /* Processing */, ssr: "hydrate" },
+  {
+    ...NATIVE,
+    id: "DatePicker" /* DatePicker */,
+    ssr: "hydrate",
+    capabilities: { writable: { value: "date" } }
+  },
+  {
+    ...NATIVE,
+    id: "PriceOptions" /* PricePicker */,
+    ssr: "hydrate",
+    capabilities: { writable: { value: "price" } }
+  },
+  {
+    ...NATIVE,
+    id: "WalletButton" /* WalletButton */,
+    ssr: "client",
+    capabilities: { privileged: ["payments"] }
+  },
+  {
+    ...NATIVE,
+    id: "OAuthButton" /* OAuthButton */,
+    ssr: "hydrate",
+    capabilities: { privileged: ["auth"] }
+  },
+  {
+    ...NATIVE,
+    id: "CookieConsent" /* CookieConsent */,
+    ssr: "hydrate",
+    capabilities: { privileged: ["consent"] }
+  },
+  {
+    ...NATIVE,
+    id: "Authorization" /* Authorization */,
+    ssr: "hydrate",
+    capabilities: { writable: { value: "auth" }, privileged: ["auth"], formGate: true }
+  },
+  { ...NATIVE, id: "CustomerCarousel" /* CustomerCarousel */, ssr: "hydrate" },
+  { ...NATIVE, id: "Scratch" /* Scratch */, ssr: "client" },
+  { ...NATIVE, id: "Totals" /* Totals */, ssr: "hydrate", capabilities: { privileged: ["offers"] } },
+  { ...NATIVE, id: "Chart" /* Chart */, ssr: "hydrate" }
+];
+var BY_ID = new Map(NATIVE_CORE_MANIFESTS.map((m) => [m.id, m]));
+
+// ../../packages/common/src/elements/manifest/derive.ts
+function answerKind(manifest) {
+  const writable = manifest?.capabilities?.writable;
+  return writable && !writable.internal ? writable.value : void 0;
+}
+function deriveWritable(manifests) {
+  return manifests.filter((m) => answerKind(m) !== void 0).map((m) => m.id);
+}
+function deriveContainers(manifests) {
+  return manifests.filter((m) => m.capabilities?.children && m.capabilities.children !== "none" && !m.capabilities.parentOnly?.length).map((m) => m.id);
+}
 
 // ../../packages/common/src/elements/constants.ts
-var CONTAINER_ELEMENT_TYPES = [
-  "Container" /* Container */,
-  "Carousel" /* Carousel */,
-  "Popup" /* Popup */,
-  "Plans" /* PlanPicker */
+var WRITABLE_ELEMENT_TYPES = deriveWritable(NATIVE_CORE_MANIFESTS);
+var CONTAINER_ELEMENT_TYPES = deriveContainers(NATIVE_CORE_MANIFESTS);
+
+// ../../packages/common/src/elements/custom/type.ts
+var SLUG = "[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?";
+var CUSTOM_TYPE_PATTERN = new RegExp(`^prj_([A-Za-z0-9]+)/(${SLUG})$`);
+
+// ../../packages/common/src/elements/manifest/to-zod.ts
+var import_zod = __toESM(require_zod(), 1);
+
+// ../../packages/common/src/elements/manifest/stored.ts
+function styleStored(field) {
+  if (field.stored) return field.stored;
+  switch (field.type) {
+    case "number":
+    case "color":
+      return "value-unit";
+    case "enum":
+      return "value";
+    case "asset":
+      return field.kind === "font" ? "value-unit" : "plain";
+    default:
+      return "plain";
+  }
+}
+
+// ../../packages/common/src/elements/manifest/to-zod.ts
+var interners = /* @__PURE__ */ new WeakMap();
+function manifestToZod(manifest, options) {
+  const ctx = {
+    id: String(manifest.id),
+    p: options.primitives,
+    interner: internerFor(options.primitives),
+    attached: options.attached ?? {},
+    used: /* @__PURE__ */ new Set()
+  };
+  const props = object(ctx, propEntries(ctx, manifest.props, ""));
+  for (const path of Object.keys(ctx.attached)) {
+    if (!ctx.used.has(path))
+      throw fail(ctx, "props", `attached schema path "${path}" reaches no generated field`);
+  }
+  const styles = stylesObject(
+    { ...ctx, attached: {}, openStyleUnits: options.openStyleUnits },
+    manifest.styles ?? {}
+  );
+  return { props: props.schema, styles: styles.schema };
+}
+function internerFor(primitives) {
+  let interner = interners.get(primitives);
+  if (!interner) {
+    interner = { ids: /* @__PURE__ */ new WeakMap(), composites: /* @__PURE__ */ new Map(), next: 0 };
+    interners.set(primitives, interner);
+  }
+  return interner;
+}
+function fail(ctx, path, message) {
+  return new Error(`manifestToZod(${ctx.id}) ${path}: ${message}`);
+}
+function own(ctx, schema) {
+  let n = ctx.interner.ids.get(schema);
+  if (n === void 0) {
+    n = ctx.interner.next++;
+    ctx.interner.ids.set(schema, n);
+  }
+  return { schema, sig: ["own", n] };
+}
+function intern(ctx, key, build) {
+  const k = JSON.stringify(key);
+  let schema = ctx.interner.composites.get(k);
+  if (!schema) {
+    schema = build();
+    ctx.interner.composites.set(k, schema);
+  }
+  return own(ctx, schema);
+}
+function object(ctx, entries) {
+  const build = () => import_zod.z.object(Object.fromEntries(entries.map(([key, node]) => [key, node.schema])));
+  if (!entries.length) return { schema: build(), sig: ["object", []] };
+  return intern(
+    ctx,
+    ["object", entries.map(([key, node]) => [key, node.sig])],
+    build
+  );
+}
+function wrap(ctx, node, { optional, nullable: nullable2, description }) {
+  const form = nullable2 ? optional ? "nullish" : "nullable" : optional ? "optional" : "plain";
+  let schema = node.schema;
+  if (!description) {
+    if (form === "nullish") schema = ctx.p.nullish(schema);
+    else if (form === "nullable") schema = ctx.p.nullable(schema);
+    else if (form === "optional") schema = schema.optional();
+    else return node;
+    return { schema, sig: ["wrap", node.sig, form] };
+  }
+  if (form === "nullish") schema = ctx.p.nullish(schema).optional();
+  else if (form === "nullable") schema = schema.nullable();
+  else if (form === "optional") schema = schema.optional();
+  return { schema: schema.describe(description), sig: ["wrap", node.sig, form, description] };
+}
+var isEnvelope = (stored) => stored !== "plain";
+function propEntries(ctx, fields, prefix) {
+  return Object.entries(fields).map(([key, field]) => {
+    const path = prefix ? `${prefix}.${key}` : key;
+    const flags = {
+      optional: field.required !== true,
+      nullable: field.nullable === true,
+      description: field.description
+    };
+    return [key, wrap(ctx, propValue(ctx, field, path), flags)];
+  });
+}
+function propValue(ctx, field, path) {
+  if (Object.hasOwn(ctx.attached, path)) {
+    ctx.used.add(path);
+    return own(ctx, ctx.attached[path]);
+  }
+  const stored = field.stored ?? "plain";
+  switch (field.type) {
+    case "text":
+    case "number":
+    case "boolean":
+    case "enum":
+    case "color":
+    case "asset":
+    case "ref":
+      return primitive(ctx, field, stored, path);
+    case "action":
+      plainOnly(ctx, field, stored, path);
+      return own(ctx, ctx.p.action);
+    case "expression":
+      plainOnly(ctx, field, stored, path);
+      return own(ctx, ctx.p.visibility);
+    case "json":
+      plainOnly(ctx, field, stored, path);
+      return { schema: import_zod.z.unknown(), sig: "unknown" };
+    case "list":
+      plainOnly(ctx, field, stored, path);
+      return listValue(ctx, field, path);
+    case "group":
+      plainOnly(ctx, field, stored, path);
+      return object(ctx, propEntries(ctx, field.fields, path));
+    case "variant":
+      plainOnly(ctx, field, stored, path);
+      return variantValue(ctx, field, path);
+  }
+}
+function plainOnly(ctx, field, stored, path) {
+  if (stored !== "plain")
+    throw fail(ctx, path, `no zod mapping for a ${field.type} field stored '${stored}'`);
+}
+function listValue(ctx, field, path) {
+  const itemPath = `${path}.*`;
+  let item;
+  if (field.of) {
+    item = object(ctx, propEntries(ctx, field.of, itemPath));
+  } else if (field.item) {
+    const flags = {
+      optional: false,
+      nullable: field.item.nullable === true,
+      description: field.item.description
+    };
+    item = wrap(ctx, propValue(ctx, field.item, itemPath), flags);
+  } else {
+    throw fail(ctx, path, "a list needs `of` (object items) or `item` (scalar items)");
+  }
+  return { schema: import_zod.z.array(item.schema), sig: ["array", item.sig] };
+}
+function variantValue(ctx, field, path) {
+  const { discriminator } = field;
+  const members = Object.entries(field.variants).map(([tag, variant2]) => {
+    if (Object.hasOwn(variant2.fields, discriminator)) {
+      throw fail(
+        ctx,
+        path,
+        `variant "${tag}" declares a field named like its discriminator "${discriminator}"`
+      );
+    }
+    const tagNode = { schema: import_zod.z.literal(tag), sig: ["const", tag] };
+    return object(ctx, [[discriminator, tagNode], ...propEntries(ctx, variant2.fields, path)]);
+  });
+  if (!members.length) throw fail(ctx, path, "a variant with no variants accepts nothing");
+  return intern(
+    ctx,
+    ["union", discriminator, members.map((member) => member.sig)],
+    () => import_zod.z.discriminatedUnion(
+      discriminator,
+      members.map((member) => member.schema)
+    )
+  );
+}
+function primitive(ctx, field, stored, path) {
+  switch (field.type) {
+    case "text":
+    case "ref":
+      if (stored === "plain") return { schema: import_zod.z.string(), sig: "string" };
+      break;
+    case "boolean":
+      if (stored === "plain") return { schema: import_zod.z.boolean(), sig: "boolean" };
+      break;
+    case "number":
+      if (stored === "plain") return { schema: import_zod.z.number(), sig: "number" };
+      if (stored === "value") return own(ctx, ctx.p.unitNumberUnique);
+      if (!field.units?.length) return own(ctx, ctx.p.unitNumber);
+      return own(ctx, unitEnvelope(ctx, field.units, path));
+    case "color":
+      if (stored === "plain") return { schema: import_zod.z.string(), sig: "string" };
+      if (stored === "value-unit") return own(ctx, ctx.p.unitColor);
+      break;
+    case "asset":
+      if (stored === "plain") return { schema: import_zod.z.string(), sig: "string" };
+      if (stored === "value-unit" && field.kind === "font") return own(ctx, ctx.p.unitFontFamily);
+      break;
+    case "enum":
+      if (stored === "plain") return enumDomain(ctx, field, path);
+      if (stored === "value") return enumUnique(ctx, field, path);
+      break;
+  }
+  throw fail(ctx, path, `no zod mapping for a ${field.type} field stored '${stored}'`);
+}
+function listedValues(ctx, field, path) {
+  const values = field.values.map((value) => typeof value === "object" ? value.value : value);
+  if (!values.length) throw fail(ctx, path, "an enum with no values and no source accepts nothing");
+  return values;
+}
+function enumDomain(ctx, field, path) {
+  if (field.source) return own(ctx, ctx.p.enumSources[field.source]);
+  const values = listedValues(ctx, field, path);
+  if (values.every((value) => typeof value === "string")) {
+    return { schema: import_zod.z.enum(values), sig: ["enum", values] };
+  }
+  return { schema: import_zod.z.literal(values), sig: ["literal", values] };
+}
+function enumUnique(ctx, field, path) {
+  if (!field.source) {
+    const values = listedValues(ctx, field, path);
+    const named = covering(
+      ctx,
+      path,
+      ctx.p.unitUniqueEnvelopes,
+      values.map((value) => ({ value })),
+      `values ${JSON.stringify(values)}`
+    );
+    if (named) return own(ctx, named);
+  }
+  const domain = enumDomain(ctx, field, path);
+  return { schema: ctx.p.unitUnique(domain.schema), sig: ["unitUnique", domain.sig] };
+}
+function unitEnvelope(ctx, units, path) {
+  const what = `units ${JSON.stringify(units)}`;
+  const envelope = covering(
+    ctx,
+    path,
+    ctx.p.unitEnvelopes,
+    units.map((unit) => ({ value: 0, unit })),
+    what
+  );
+  if (envelope) return envelope;
+  if (ctx.openStyleUnits) return ctx.p.unitNumber;
+  throw fail(ctx, path, `no injected { value, unit } envelope accepts ${what}`);
+}
+function covering(ctx, path, candidates, probes, what) {
+  const matches = candidates.filter(
+    (candidate) => probes.every((probe) => candidate.safeParse(probe).success)
+  );
+  if (matches.length > 1) throw fail(ctx, path, `more than one injected envelope accepts ${what}`);
+  return matches[0];
+}
+function stylesObject(ctx, styles) {
+  const entries = [];
+  for (const [key, entry] of Object.entries(styles)) {
+    if (entry === false || entry === void 0) continue;
+    const path = `styles.${key}`;
+    if ("type" in entry) {
+      entries.push([key, styleField(ctx, entry, path)]);
+      continue;
+    }
+    const value = entry.kind === "group" ? object(ctx, styleEntries(ctx, entry.fields, path)) : containerValue(ctx, entry, path);
+    entries.push([key, wrap(ctx, value, { optional: entry.optional === true, nullable: false })]);
+  }
+  return object(ctx, entries);
+}
+function styleEntries(ctx, fields, prefix) {
+  return Object.entries(fields).map(
+    ([key, field]) => [key, styleField(ctx, field, `${prefix}.${key}`)]
+  );
+}
+function styleField(ctx, field, path) {
+  const stored = styleStored(field);
+  const envelope = isEnvelope(stored);
+  let value;
+  if (field.type === "list") {
+    plainOnly(ctx, field, stored, path);
+    value = listValue(ctx, field, path);
+  } else {
+    value = primitive(ctx, field, stored, path);
+  }
+  const flags = {
+    optional: field.required !== true,
+    nullable: field.nullable ?? (field.required !== true && envelope),
+    description: field.description
+  };
+  return wrap(ctx, value, flags);
+}
+function containerValue(ctx, group2, path) {
+  const base2 = own(ctx, ctx.p.containerStyles);
+  const extra = styleEntries(ctx, group2.extra ?? {}, path);
+  if (!extra.length) return base2;
+  return intern(
+    ctx,
+    ["extend", base2.sig, extra.map(([key, node]) => [key, node.sig])],
+    () => ctx.p.containerStyles.extend(
+      Object.fromEntries(extra.map(([key, node]) => [key, node.schema]))
+    )
+  );
+}
+
+// ../../packages/common/src/elements/manifests/_helpers.ts
+var base = { schema: 1, api: 1, version: 53, engine: { type: "native" } };
+var NAV_ACTIONS = ["navigate", "link", "scroll", "visibility"];
+var ALL_ACTIONS = [
+  ...NAV_ACTIONS,
+  "checkout",
+  "cancelSubscription",
+  "pauseAndRetention",
+  "pauseSubscription",
+  "resumeSubscription",
+  "swapSubscription"
 ];
-var NESTED_ELEMENT_TYPES = [...CONTAINER_ELEMENT_TYPES, "Plan" /* Plan */];
+function text(label, o = {}) {
+  return { type: "text", label, ...o };
+}
+function richtext(label, o = {}) {
+  return { type: "text", format: "rich", label, ...o };
+}
+function html(label, o = {}) {
+  return { type: "text", format: "html", label, ...o };
+}
+function id(label, o = {}) {
+  return { type: "text", format: "id", label, ...o };
+}
+function emoji(label, o = {}) {
+  return { type: "text", format: "emoji", label, ...o };
+}
+function multiline(label, o = {}) {
+  return { type: "text", format: "multiline", label, ...o };
+}
+function bool(label, o = {}) {
+  return { type: "boolean", label, ...o };
+}
+function num(label, o = {}) {
+  return { type: "number", label, ...o };
+}
+function duration(label, o = {}) {
+  return { type: "number", label, units: ["s", "m", "h"], stored: "value-unit", ...o };
+}
+function select(label, values, o = {}) {
+  return { type: "enum", label, values, ...o };
+}
+function dynamicSelect(label, source, o = {}) {
+  return { type: "enum", label, values: [], source, ...o };
+}
+function image(label, o = {}) {
+  return { type: "asset", kind: "image", label, ...o };
+}
+function video(label, o = {}) {
+  return { type: "asset", kind: "video", label, ...o };
+}
+function lottieFile(label, o = {}) {
+  return { type: "asset", kind: "lottie", label, ...o };
+}
+function action(label, actions, o = {}) {
+  return { type: "action", label, actions, ...o };
+}
+function element(label, of, o = {}) {
+  return { type: "ref", to: "element", label, of, ...o };
+}
+function expression(label, o = {}) {
+  return { type: "expression", kind: "visibility", label, ...o };
+}
+function list(label, of, o = {}) {
+  return { type: "list", label, of, itemId: "id", ...o };
+}
+function scalarList(label, item, o = {}) {
+  return { type: "list", label, item, ...o };
+}
+function group(label, fields, o = {}) {
+  return { type: "group", label, fields, ...o };
+}
+function variant(label, discriminator, variants, o = {}) {
+  return { type: "variant", label, discriminator, variants, ...o };
+}
+function json(label, o = {}) {
+  return { type: "json", label, ...o };
+}
+var S = {
+  num: (o = {}) => ({ type: "number", label: "", stored: "value-unit", ...o }),
+  unum: (o = {}) => ({ type: "number", label: "", min: 0, stored: "value-unit", ...o }),
+  color: (themeDefault) => ({ type: "color", label: "", stored: "value-unit", ...themeDefault ? { themeDefault } : {} }),
+  fontFamily: () => ({ type: "asset", kind: "font", label: "", stored: "value-unit" }),
+  fontSize: () => ({ type: "number", label: "", units: ["px", "em"], stored: "value-unit" }),
+  fontWeight: () => ({ type: "enum", label: "", values: [300, 400, 500, 600, 700, 800, 900], stored: "value" }),
+  textAlign: () => ({ type: "enum", label: "", values: ["left", "center", "right"], stored: "value" }),
+  enum: (values) => ({ type: "enum", label: "", values, stored: "value" }),
+  plainEnum: (values) => ({ type: "enum", label: "", values, stored: "plain" }),
+  bool: () => ({ type: "boolean", label: "", stored: "plain" }),
+  text: () => ({ type: "text", label: "", stored: "plain" })
+};
+function textBlock() {
+  return {
+    color: S.color(),
+    fontFamily: S.fontFamily(),
+    fontSize: S.fontSize(),
+    fontWeight: S.fontWeight(),
+    lineHeight: S.num(),
+    textAlign: S.textAlign()
+  };
+}
+function inputFieldStyle() {
+  return {
+    width: S.num(),
+    height: S.num(),
+    paddingHorizontal: S.num(),
+    paddingVertical: S.num(),
+    backgroundColor: S.color(),
+    borderColor: S.color(),
+    borderRadius: S.num(),
+    borderWidth: S.num(),
+    invalidColor: S.color(),
+    invalidBorderColor: S.color(),
+    invalidBackgroundColor: S.color(),
+    focusBorderColor: S.color(),
+    focusBackgroundColor: S.color(),
+    color: S.color(),
+    fontFamily: S.fontFamily(),
+    fontSize: S.fontSize(),
+    fontWeight: S.fontWeight(),
+    lineHeight: S.num(),
+    textAlign: S.textAlign()
+  };
+}
+function styleGroup(fields, options = {}) {
+  const hasFontTriple = "fontFamily" in fields && "fontSize" in fields && "fontWeight" in fields;
+  const controls = options.controls ?? (hasFontTriple ? [{ type: "font", family: "fontFamily", size: "fontSize", weight: "fontWeight", ..."color" in fields ? { color: "color" } : {} }] : void 0);
+  return { kind: "group", fields, ...options, ...controls ? { controls } : {} };
+}
+var BUTTON_ANIMATION_EASING = {
+  ...S.text(),
+  description: "CSS easing: linear, ease, ease-in, ease-out or ease-in-out, or any other CSS easing function such as cubic-bezier(0.75, 0, 0, 1)."
+};
+var BUTTON_FIELDS = {
+  width: S.num(),
+  backgroundColor: S.color(),
+  borderColor: S.color(),
+  borderRadius: S.num(),
+  borderWidth: S.num(),
+  paddingHorizontal: S.num(),
+  paddingVertical: S.num(),
+  color: S.color(),
+  fontSize: S.fontSize(),
+  fontFamily: S.fontFamily(),
+  fontWeight: S.fontWeight(),
+  lineHeight: S.num(),
+  textAlign: S.textAlign(),
+  effect: S.plainEnum(["none", "pulse"]),
+  animationDuration: S.num(),
+  animationEasing: BUTTON_ANIMATION_EASING,
+  pulseShadowColor: S.color(),
+  pulseShadowSize: S.num(),
+  pulseButtonGrow: S.num()
+};
+function buttonGroup(extra = {}) {
+  return styleGroup(
+    { ...BUTTON_FIELDS, ...extra },
+    {
+      base: "button",
+      controls: [
+        { type: "font", family: "fontFamily", size: "fontSize", weight: "fontWeight", color: "color" },
+        {
+          type: "buttonEffects",
+          effect: "effect",
+          duration: "animationDuration",
+          easing: "animationEasing",
+          shadowColor: "pulseShadowColor",
+          shadowSize: "pulseShadowSize",
+          grow: "pulseButtonGrow"
+        }
+      ]
+    }
+  );
+}
+function container(deviations = {}) {
+  return { kind: "container", ...deviations };
+}
+
+// ../../packages/common/src/elements/manifests/button.ts
+var buttonManifest = {
+  ...base,
+  id: "Button" /* Button */,
+  name: "Button",
+  category: "buttons",
+  searchText: "button, cta, next, continue",
+  props: {
+    text: richtext("Text", {
+      hidden: true,
+      summary: true,
+      default: "Button",
+      rich: { marks: [] },
+      // the renderer's RichText uses allowedTags={[]}
+      required: true
+    }),
+    action: action("On press", ALL_ACTIONS, { default: "navigate", nullable: true }),
+    fixed: bool("Fixed (legacy)", { deprecated: true, hidden: true })
+  },
+  styles: {
+    container: container({ position: ["static", "fixed", "sticky"] }),
+    button: buttonGroup()
+  },
+  capabilities: { formGate: true },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "button-default",
+      label: "Button",
+      searchText: "button, btn",
+      props: { action: null, text: "Button" },
+      styles: {
+        container: {},
+        button: {}
+      },
+      preview: {
+        styles: {
+          container: {},
+          button: {
+            backgroundColor: { unit: "hex", value: "#eee" },
+            color: { value: "#111", unit: "hex" },
+            paddingVertical: { value: 12, unit: "px" },
+            borderRadius: { value: 12, unit: "px" }
+          }
+        }
+      }
+    },
+    {
+      id: "button-pulse",
+      label: "Pulse Button",
+      description: "Button with pulsing animation effect",
+      searchText: "button, animation, pulse, btn",
+      props: { action: null, text: "Button" },
+      styles: {
+        container: {},
+        button: { effect: "pulse" }
+      },
+      preview: {
+        styles: {
+          container: {},
+          button: {
+            backgroundColor: { unit: "hex", value: "#eee" },
+            color: { value: "#111", unit: "hex" },
+            paddingVertical: { value: 12, unit: "px" },
+            borderRadius: { value: 12, unit: "px" },
+            effect: "pulse"
+          }
+        }
+      }
+    }
+  ],
+  inspector: {
+    props: "generic",
+    styles: "normalized",
+    reason: "position change migrates spacing/top/bottom; pulse effect seeds five values"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/timer.ts
+var TIMER_BUTTON = { prop: "type", in: ["button", "composite"] };
+var TIMER_TEXT = { prop: "type", in: ["text", "composite"] };
+var timerManifest = {
+  ...base,
+  id: "Timer" /* Timer */,
+  name: "Timer",
+  description: "Countdown timer as text, button or text + button.",
+  category: "engagement",
+  searchText: "timer, countdown, urgency, offer",
+  props: {
+    type: select(
+      "Layout",
+      [
+        { value: "text", label: "Text" },
+        { value: "button", label: "Button" },
+        { value: "composite", label: "Text + button" }
+      ],
+      { ui: "segment", default: "composite", required: true }
+    ),
+    duration: duration("Duration", { units: ["s", "m"], required: true }),
+    persistent: bool("Persist across reloads", {
+      default: true,
+      required: true,
+      description: "Keep one countdown running across screens and reloads. Required true when expiry must redirect."
+    }),
+    skipWhilePaymentInFlight: bool("Skip if purchase in processing", {
+      default: false,
+      advanced: true,
+      description: "true: the On complete action is dropped if the visitor has a payment in progress, so an offer cannot open over a card being charged."
+    }),
+    synchronizedCountdown: bool("Synchronize across timers", {
+      default: true,
+      advanced: true,
+      description: "true: all timers share one clock; false: this timer counts independently."
+    }),
+    text: richtext("Text", {
+      when: TIMER_TEXT,
+      default: "Offer ends in\n{{countdown}}",
+      description: "May contain {{countdown}} for the remaining time."
+    }),
+    buttonText: richtext("Button text", {
+      when: TIMER_BUTTON,
+      default: "GET OFFER",
+      description: "May contain {{countdown}} for the remaining time."
+    }),
+    clickAction: action("On click", ALL_ACTIONS, { when: TIMER_BUTTON, nullable: true }),
+    completeAction: action("On complete", NAV_ACTIONS, {
+      nullable: true,
+      description: "Runs when the countdown reaches zero \u2014 e.g. navigate to a full-price twin screen."
+    })
+  },
+  styles: {
+    container: container(),
+    button: styleGroup(
+      {
+        backgroundColor: S.color(),
+        borderColor: S.color(),
+        borderRadius: S.num(),
+        borderWidth: S.num(),
+        width: S.num(),
+        height: S.num(),
+        paddingVertical: S.num(),
+        paddingHorizontal: S.num(),
+        textAlign: S.textAlign(),
+        fontSize: S.fontSize(),
+        fontFamily: S.fontFamily(),
+        fontWeight: S.fontWeight(),
+        lineHeight: S.num(),
+        color: S.color()
+      },
+      { base: "button", label: "Button", when: TIMER_BUTTON }
+    ),
+    text: styleGroup(textBlock(), { base: "paragraph", label: "Text", when: TIMER_TEXT }),
+    countdown: styleGroup(textBlock(), { base: "paragraph", label: "Countdown" })
+  },
+  capabilities: { storage: true, reads: ["countdown"], formGate: true },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "button-timer",
+      label: "Countdown Button",
+      description: 'Button with countdown timer (Timer element, type "button")',
+      searchText: "button, timer, btn",
+      props: {
+        text: "Button",
+        duration: { value: 600, unit: "s" },
+        persistent: false,
+        type: "button",
+        completeAction: null,
+        clickAction: null
+      },
+      preview: {
+        styles: {
+          container: {},
+          button: {
+            backgroundColor: { unit: "hex", value: "#eee" },
+            color: { value: "#111", unit: "hex" },
+            paddingVertical: { value: 12, unit: "px" },
+            borderRadius: { value: 12, unit: "px" }
+          },
+          text: {},
+          countdown: {}
+        }
+      }
+    },
+    {
+      id: "limited-offer",
+      label: "Limited Offer",
+      searchText: "button, timer, btn, limited, offer",
+      props: {
+        buttonText: "Offer ends in\n{{countdown}}",
+        duration: { value: 600, unit: "s" },
+        persistent: false,
+        type: "button",
+        completeAction: null,
+        clickAction: null
+      },
+      preview: {
+        styles: {
+          container: {},
+          button: {
+            backgroundColor: { unit: "hex", value: "#eee" },
+            color: { value: "#111", unit: "hex" },
+            paddingVertical: { value: 12, unit: "px" },
+            borderRadius: { value: 12, unit: "px" }
+          }
+        }
+      }
+    },
+    {
+      id: "timer-composite",
+      label: "Countdown Timer with Button",
+      description: 'Text label, large countdown display, and a button \u2014 all in one block (Timer element, type "composite")',
+      searchText: "timer, countdown, offer, deadline",
+      props: {
+        text: "Offer ends in {{countdown}}",
+        duration: { value: 600, unit: "s" },
+        persistent: false,
+        type: "composite",
+        completeAction: null,
+        clickAction: null
+      }
+    }
+  ],
+  inspector: {
+    props: "normalized",
+    styles: "generic",
+    reason: "switching to button appends {{countdown}} to buttonText"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/input.ts
+var EMAIL = { prop: "type", eq: "email" };
+var inputManifest = {
+  ...base,
+  id: "Input" /* Input */,
+  name: "Input",
+  description: "Single-line text, email, number, phone or password field with validation.",
+  category: "inputs",
+  searchText: "input, field, email, phone, number, password, text",
+  props: {
+    type: select("Type", ["text", "email", "number", "phone", "password"], {
+      default: "text",
+      summary: true,
+      required: true
+    }),
+    placeholder: text("Placeholder"),
+    // Described because the AI prompt's schema still shows this legacy field.
+    label: text("Label (legacy)", {
+      deprecated: true,
+      hidden: true,
+      description: "Legacy: kept for stored funnels only, not offered in the editor. Do not set it on new inputs."
+    }),
+    required: bool("Required"),
+    transform: select(
+      "Transform",
+      ["uppercase", "lowercase", "capitalize-words", "capitalize-sentences"],
+      { nullable: true, when: { prop: "type", neq: "password" } }
+    ),
+    validations: list(
+      "Validations",
+      { type: id("Rule"), options: group("Options", { errorMessage: text("Error message") }) },
+      { itemLabel: "Rule" }
+    ),
+    min: num("Min (legacy)", {
+      nullable: true,
+      deprecated: true,
+      when: { prop: "type", eq: "number" }
+    }),
+    max: num("Max (legacy)", {
+      nullable: true,
+      deprecated: true,
+      when: { prop: "type", eq: "number" }
+    }),
+    provider: dynamicSelect("Auth provider", "authProviders", { when: EMAIL, nullable: true }),
+    validate: bool("Validate email", { when: EMAIL }),
+    blockNavigateIfAuthFailed: bool("Block navigation if auth failed", {
+      when: EMAIL,
+      advanced: true
+    }),
+    emailAutocomplete: bool("Domain suggestions", { when: EMAIL }),
+    consent: group(
+      "Consent checkbox",
+      {
+        enabled: bool("Show consent checkbox", { required: true }),
+        value: bool("Checked by default", { required: true }),
+        text: richtext("Consent text", { required: true })
+      },
+      { when: EMAIL }
+    )
+  },
+  styles: {
+    container: container(),
+    input: styleGroup(inputFieldStyle(), { base: "input", label: "Input" }),
+    placeholder: styleGroup({ color: S.color("input.placeholderColor") }, { label: "Placeholder" }),
+    errorText: styleGroup(
+      {
+        color: S.color(),
+        fontFamily: S.fontFamily(),
+        fontSize: S.fontSize(),
+        fontWeight: S.fontWeight()
+      },
+      { base: "errorText", optional: true, label: "Error text" }
+    ),
+    consentCheckbox: styleGroup(
+      {
+        borderColor: S.color("input.borderColor"),
+        backgroundColor: S.color("input.backgroundColor"),
+        activeBorderColor: S.color("option.activeBorderColor"),
+        activeBackgroundColor: S.color("option.activeBgColor")
+      },
+      {
+        optional: true,
+        label: "Consent checkbox",
+        when: { prop: "consent.enabled", truthy: true }
+      }
+    ),
+    consentText: styleGroup(
+      {
+        color: S.color(),
+        fontFamily: S.fontFamily(),
+        fontSize: S.fontSize(),
+        fontWeight: S.fontWeight()
+      },
+      {
+        base: "input",
+        optional: true,
+        label: "Consent text",
+        when: { prop: "consent.enabled", truthy: true }
+      }
+    )
+  },
+  capabilities: { writable: { value: "text" } },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "input-text",
+      label: "Text Input",
+      searchText: "input, text",
+      props: { type: "text" },
+      preview: {
+        props: { type: "text", placeholder: "Text" },
+        styles: {
+          container: {},
+          placeholder: {
+            color: { value: "#000", unit: "hex" }
+          },
+          input: {
+            textAlign: { value: "left" },
+            backgroundColor: { unit: "hex", value: "#eee" },
+            paddingVertical: { value: 8, unit: "px" },
+            fontSize: { value: 18, unit: "px" },
+            fontWeight: { value: 500 }
+          }
+        }
+      }
+    },
+    {
+      id: "input-number",
+      label: "Number Input",
+      searchText: "input, number, numeric",
+      props: { type: "number" },
+      preview: {
+        props: { type: "number", placeholder: "12345" },
+        styles: {
+          container: {},
+          placeholder: {
+            color: { value: "#000", unit: "hex" }
+          },
+          input: {
+            textAlign: { value: "left" },
+            backgroundColor: { unit: "hex", value: "#eee" },
+            paddingVertical: { value: 8, unit: "px" },
+            fontSize: { value: 18, unit: "px" },
+            fontWeight: { value: 500 }
+          }
+        }
+      }
+    },
+    {
+      id: "input-phone",
+      label: "Phone Input",
+      searchText: "input, number, numeric, phone",
+      props: { type: "phone" },
+      preview: {
+        props: { type: "phone", placeholder: "+1 (234) 567 890" },
+        styles: {
+          container: {},
+          placeholder: {
+            color: { value: "#000", unit: "hex" }
+          },
+          input: {
+            textAlign: { value: "center" },
+            backgroundColor: { unit: "hex", value: "#eee" },
+            paddingVertical: { value: 8, unit: "px" },
+            fontSize: { value: 18, unit: "px" },
+            fontWeight: { value: 500 }
+          }
+        }
+      }
+    },
+    {
+      id: "input-email",
+      label: "Email Input",
+      searchText: "input, email",
+      props: { type: "email", transform: "lowercase" },
+      preview: {
+        props: { type: "email", placeholder: "john@gmail.com" },
+        styles: {
+          container: {},
+          placeholder: {
+            color: { value: "#000", unit: "hex" }
+          },
+          input: {
+            textAlign: { value: "center" },
+            backgroundColor: { unit: "hex", value: "#eee" },
+            paddingVertical: { value: 8, unit: "px" },
+            fontSize: { value: 18, unit: "px" },
+            fontWeight: { value: 500 }
+          }
+        }
+      }
+    },
+    {
+      id: "input-password",
+      label: "Password Input",
+      searchText: "input, password",
+      props: { type: "password", transform: null },
+      preview: {
+        props: { type: "password", placeholder: "*******" },
+        styles: {
+          container: {},
+          placeholder: {
+            color: { value: "#000", unit: "hex" }
+          },
+          input: {
+            textAlign: { value: "center" },
+            backgroundColor: { unit: "hex", value: "#eee" },
+            paddingVertical: { value: 8, unit: "px" },
+            fontSize: { value: 18, unit: "px" },
+            fontWeight: { value: 500 }
+          }
+        }
+      }
+    }
+  ],
+  inspector: {
+    props: "normalized",
+    styles: "generic",
+    reason: "type change resets dependent props; provider cleared when project has no auth providers"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/options.ts
+var optionImage = (label) => variant(label, "type", {
+  none: { label: "None", fields: {} },
+  file: {
+    label: "Image",
+    fields: {
+      url: image("Image"),
+      alt: text("Alt"),
+      width: num("Width", { hidden: true }),
+      height: num("Height", { hidden: true })
+    }
+  },
+  emoji: { label: "Emoji", fields: { emoji: emoji("Emoji") } }
+});
+var optionsManifest = {
+  ...base,
+  id: "Options" /* Options */,
+  name: "Options",
+  description: "Single or multiple choice question with text, image or emoji options.",
+  category: "quiz",
+  searchText: "options, choice, quiz, answers, radio, checkbox, tiles",
+  props: {
+    layout: select(
+      "Layout",
+      [
+        { value: "list", label: "List" },
+        { value: "image-tiles", label: "Image tiles" }
+      ],
+      { ui: "segment", default: "list" }
+    ),
+    columns: num("Columns", { min: 1, max: 5, step: 1, default: 1 }),
+    multi: bool("Multiple choice"),
+    checkboxes: bool("Show checkboxes", { when: { prop: "multi", truthy: true } }),
+    maxSelect: num("Max selected", { min: 1, when: { prop: "multi", truthy: true } }),
+    randomizeOrder: bool("Randomize order"),
+    required: bool("Required"),
+    defaultValue: id("Default option", { nullable: true, hidden: true }),
+    action: action("On select", NAV_ACTIONS, {
+      when: { prop: "multi", falsy: true },
+      nullable: true
+    }),
+    options: list(
+      "Options",
+      {
+        id: id("Id", { hidden: true, required: true }),
+        text: richtext("Label"),
+        description: text("Description"),
+        // The answer value (the runtime falls back to `id`); deliberately not localized.
+        value: id("Value", { advanced: true }),
+        image: optionImage("Image"),
+        rightImage: optionImage("Right image"),
+        deselectOthers: bool("Deselect others when chosen"),
+        selectAll: bool("Selects all"),
+        visible: expression("Visible when", { advanced: true })
+      },
+      {
+        itemLabel: "Option",
+        reorderable: true,
+        itemId: "id",
+        orderKey: "displayOrder",
+        required: true
+      }
+    ),
+    displayOrder: scalarList("Display order", id("Option id"), { hidden: true })
+  },
+  styles: {
+    container: container({ extra: { verticalGap: S.num(), horizontalGap: S.num() } }),
+    option: styleGroup(
+      {
+        height: S.num(),
+        backgroundColor: S.color(),
+        borderColor: S.color(),
+        borderRadius: S.num(),
+        borderWidth: S.num(),
+        align: S.textAlign(),
+        paddingVertical: S.num(),
+        paddingHorizontal: S.num(),
+        color: S.color(),
+        fontFamily: S.fontFamily(),
+        fontSize: S.fontSize(),
+        fontWeight: S.fontWeight(),
+        activeBgColor: S.color(),
+        activeBorderColor: S.color(),
+        activeTextColor: S.color()
+      },
+      { base: "option", label: "Option" }
+    ),
+    // `height` is set by the styles panel only while `cover` is off; `ElementOptionsStyles['image']` omits it.
+    image: styleGroup(
+      { borderRadius: S.num(), cover: S.bool(), height: S.num() },
+      { base: "image", optional: true, label: "Images" }
+    )
+  },
+  capabilities: { writable: { value: "options" } },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "options-single",
+      label: "Simple",
+      searchText: "options, single, choice, question",
+      customId: "",
+      props: {
+        multi: false,
+        action: null,
+        required: false,
+        options: [
+          {
+            id: "option-1",
+            text: "Option 1",
+            image: { type: "none" }
+          },
+          {
+            id: "option-2",
+            text: "Option 2",
+            image: { type: "none" }
+          },
+          {
+            id: "option-3",
+            text: "Option 3",
+            image: { type: "none" }
+          }
+        ],
+        layout: "list"
+      },
+      preview: {
+        styles: {
+          container: {},
+          option: {
+            borderWidth: { value: 0, unit: "px" },
+            borderColor: { unit: "hex", value: "#eee" },
+            borderRadius: { value: 8, unit: "px" },
+            backgroundColor: { unit: "hex", value: "#eee" },
+            height: { value: 40, unit: "px" },
+            color: { value: "#000", unit: "hex" },
+            fontSize: { value: 14, unit: "px" },
+            activeBgColor: { value: "#5985ff", unit: "hex" },
+            activeTextColor: { value: "#fff", unit: "hex" }
+          }
+        }
+      }
+    },
+    {
+      id: "options-multi",
+      label: "Multiple Choice",
+      searchText: "options, multiple, choice, question",
+      props: {
+        multi: true,
+        action: null,
+        required: false,
+        defaultValue: "option-2",
+        options: [
+          {
+            id: "option-1",
+            text: "Option 1",
+            image: { type: "none" }
+          },
+          {
+            id: "option-2",
+            text: "Option 2",
+            image: { type: "none" }
+          },
+          {
+            id: "option-3",
+            text: "Option 3",
+            image: { type: "none" }
+          }
+        ],
+        layout: "list"
+      },
+      preview: {
+        styles: {
+          container: {},
+          option: {
+            borderWidth: { value: 0, unit: "px" },
+            borderColor: { unit: "hex", value: "#eee" },
+            borderRadius: { value: 8, unit: "px" },
+            backgroundColor: { unit: "hex", value: "#eee" },
+            height: { value: 40, unit: "px" },
+            color: { value: "#000", unit: "hex" },
+            fontSize: { value: 14, unit: "px" },
+            activeBgColor: { value: "#5985ff", unit: "hex" },
+            activeTextColor: { value: "#fff", unit: "hex" }
+          }
+        }
+      }
+    },
+    {
+      id: "emoji-options",
+      label: "Emoji",
+      description: "Single-select options list with emoji icons",
+      searchText: "options, emojis, choice, question",
+      customId: "",
+      props: {
+        multi: false,
+        action: null,
+        required: false,
+        defaultValue: "option-2",
+        options: [
+          {
+            id: "option-1",
+            text: "Option 1",
+            image: { type: "emoji", emoji: "\u{1F525}" }
+          },
+          {
+            id: "option-2",
+            text: "Option 2",
+            image: { type: "emoji", emoji: "\u2764\uFE0F" }
+          },
+          {
+            id: "option-3",
+            text: "Option 3",
+            image: { type: "emoji", emoji: "\u{1F381}" }
+          }
+        ],
+        layout: "list"
+      },
+      preview: {
+        styles: {
+          container: {},
+          option: {
+            borderWidth: { value: 0, unit: "px" },
+            borderColor: { unit: "hex", value: "#eee" },
+            borderRadius: { value: 8, unit: "px" },
+            backgroundColor: { unit: "hex", value: "#eee" },
+            height: { value: 40, unit: "px" },
+            color: { value: "#000", unit: "hex" },
+            fontSize: { value: 14, unit: "px" },
+            activeBgColor: { value: "#5985ff", unit: "hex" },
+            activeTextColor: { value: "#fff", unit: "hex" }
+          }
+        }
+      }
+    },
+    {
+      id: "options-images",
+      label: "Image Picker",
+      description: "2x2 grid of image tile options for visual selection",
+      searchText: "options, images, choice, question",
+      props: {
+        multi: false,
+        action: null,
+        required: true,
+        options: [
+          {
+            id: "option-1",
+            text: "",
+            image: { type: "file", url: "" }
+          },
+          {
+            id: "option-2",
+            text: "",
+            image: { type: "file", url: "" }
+          },
+          {
+            id: "option-3",
+            text: "",
+            image: { type: "file", url: "" }
+          },
+          {
+            id: "option-4",
+            text: "",
+            image: { url: "", type: "file" }
+          }
+        ],
+        layout: "image-tiles"
+      },
+      styles: {
+        container: {
+          gap: { value: 8, unit: "px" },
+          columns: { value: 2 }
+        },
+        option: {}
+      },
+      preview: {
+        props: {
+          multi: false,
+          action: null,
+          required: true,
+          options: [
+            {
+              id: "option-5",
+              text: "",
+              image: {
+                type: "file",
+                url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/taWo0T.webp"
+              }
+            },
+            {
+              id: "option-6",
+              text: "",
+              image: {
+                type: "file",
+                url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/g7UtJ_.webp"
+              }
+            },
+            {
+              id: "option-7",
+              text: "",
+              image: {
+                type: "file",
+                url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/bWQpnr.webp"
+              }
+            },
+            {
+              id: "option-8",
+              text: "",
+              image: {
+                type: "file",
+                url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/RKBLpq.webp"
+              }
+            }
+          ],
+          layout: "image-tiles"
+        },
+        styles: {
+          container: {
+            columns: { value: 2 }
+          },
+          option: {
+            borderWidth: { value: 0, unit: "px" },
+            borderColor: { unit: "hex", value: "#eee" },
+            borderRadius: { value: 8, unit: "px" },
+            backgroundColor: { value: "#fff", unit: "hex" },
+            height: { value: 75, unit: "px" },
+            color: { value: "#000", unit: "hex" },
+            fontSize: { value: 14, unit: "px" },
+            activeBgColor: { value: "#5985ff", unit: "hex" },
+            activeTextColor: { value: "#fff", unit: "hex" }
+          }
+        }
+      }
+    },
+    {
+      id: "options-icon-images",
+      label: "Icons",
+      description: "Options list with small icon images on the right side",
+      searchText: "options, images, choice, question, quiz",
+      props: {
+        multi: false,
+        action: null,
+        required: true,
+        options: [
+          {
+            id: "option-1",
+            text: "Option 1",
+            rightImage: { type: "file", url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/e69muM.webp" }
+          },
+          {
+            id: "option-2",
+            text: "Option 2",
+            rightImage: { type: "file", url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/e69muM.webp" }
+          },
+          {
+            id: "option-3",
+            text: "Option 3",
+            rightImage: { type: "file", url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/e69muM.webp" }
+          },
+          {
+            id: "option-4",
+            text: "Option 4",
+            rightImage: { url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/e69muM.webp", type: "file" }
+          }
+        ]
+      },
+      styles: {
+        container: {
+          gap: { value: 8, unit: "px" }
+        },
+        option: {},
+        image: {
+          height: { value: 28, unit: "px" }
+        }
+      },
+      preview: {
+        props: {
+          multi: false,
+          action: null,
+          required: true,
+          options: [
+            {
+              id: "option-5",
+              text: "Option 1",
+              rightImage: {
+                type: "file",
+                url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/e69muM.webp"
+              }
+            },
+            {
+              id: "option-6",
+              text: "Option 2",
+              rightImage: {
+                type: "file",
+                url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/e69muM.webp"
+              }
+            },
+            {
+              id: "option-7",
+              text: "Option 3",
+              rightImage: {
+                type: "file",
+                url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/e69muM.webp"
+              }
+            }
+          ]
+        },
+        styles: {
+          container: {},
+          option: {
+            borderWidth: { value: 0, unit: "px" },
+            borderColor: { unit: "hex", value: "#eee" },
+            borderRadius: { value: 8, unit: "px" },
+            backgroundColor: { value: "#fff", unit: "hex" },
+            height: { value: 40, unit: "px" },
+            color: { value: "#000", unit: "hex" },
+            fontSize: { value: 14, unit: "px" },
+            activeBgColor: { value: "#5985ff", unit: "hex" },
+            activeTextColor: { value: "#fff", unit: "hex" }
+          },
+          image: {
+            height: { value: 20, unit: "px" }
+          }
+        }
+      }
+    },
+    {
+      id: "options-cover-images",
+      label: "Cover Images",
+      description: "Options list with full-width cover images",
+      searchText: "options, images, choice, question, quiz",
+      props: {
+        multi: false,
+        action: null,
+        required: true,
+        options: [
+          {
+            id: "option-1",
+            text: "Option 1",
+            rightImage: { type: "file", url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/6ySikw.webp" }
+          },
+          {
+            id: "option-2",
+            text: "Option 2",
+            rightImage: { type: "file", url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/6ySikw.webp" }
+          },
+          {
+            id: "option-3",
+            text: "Option 3",
+            rightImage: { type: "file", url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/6ySikw.webp" }
+          },
+          {
+            id: "option-4",
+            text: "Option 4",
+            rightImage: { url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/6ySikw.webp", type: "file" }
+          }
+        ]
+      },
+      styles: {
+        container: {
+          gap: { value: 8, unit: "px" }
+        },
+        option: {},
+        image: { cover: true }
+      },
+      preview: {
+        props: {
+          multi: false,
+          action: null,
+          required: true,
+          options: [
+            {
+              id: "option-5",
+              text: "Option 1",
+              rightImage: {
+                type: "file",
+                url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/6ySikw.webp"
+              }
+            },
+            {
+              id: "option-6",
+              text: "Option 2",
+              rightImage: {
+                type: "file",
+                url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/6ySikw.webp"
+              }
+            },
+            {
+              id: "option-7",
+              text: "Option 3",
+              rightImage: {
+                type: "file",
+                url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/6ySikw.webp"
+              }
+            }
+          ]
+        },
+        styles: {
+          container: {},
+          option: {
+            borderWidth: { value: 0, unit: "px" },
+            borderColor: { unit: "hex", value: "#eee" },
+            borderRadius: { value: 8, unit: "px" },
+            backgroundColor: { value: "#fff", unit: "hex" },
+            height: { value: 40, unit: "px" },
+            color: { value: "#000", unit: "hex" },
+            fontSize: { value: 14, unit: "px" },
+            activeBgColor: { value: "#5985ff", unit: "hex" },
+            activeTextColor: { value: "#fff", unit: "hex" }
+          },
+          image: { cover: true }
+        }
+      }
+    }
+  ],
+  inspector: {
+    props: "normalized",
+    styles: "generic",
+    reason: "layout change recomputes columns; add/remove recompute maxSelect + displayOrder; default toggle writes defaultValue"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/container.ts
+var ALIGN = ["start", "center", "end", "stretch"];
+var containerManifest = {
+  ...base,
+  id: "Container" /* Container */,
+  name: "Container",
+  description: "Rows or columns layout container.",
+  category: "containers",
+  searchText: "container, columns, rows, layout, group",
+  props: {
+    orientation: select(
+      "Orientation",
+      [
+        { value: "vertical", label: "Rows" },
+        { value: "horizontal", label: "Columns" }
+      ],
+      { ui: "segment", default: "vertical", summary: true, required: true }
+    )
+  },
+  capabilities: { children: "any" },
+  styles: {
+    container: container({
+      extra: {
+        gap: { ...S.num(), themeDefault: "element.spacingTop" },
+        columnSizes: {
+          type: "list",
+          item: { type: "number", label: "" },
+          label: "",
+          when: { prop: "orientation", eq: "horizontal" }
+        },
+        vAlign: { ...S.enum(ALIGN), when: { prop: "orientation", eq: "horizontal" } },
+        hAlign: { ...S.enum(ALIGN), when: { prop: "orientation", eq: "vertical" } }
+      },
+      controls: [{ type: "columnSizes", field: "columnSizes" }]
+    })
+  },
+  ssr: "hydrate",
+  /**
+   * Besides Columns and Rows, these are composites whose subject is another element (Rating is an
+   * Options row, Email Form an Input row). They live here because a preset belongs to the manifest of
+   * the node it inserts at the root, so the `Container#<id>` key matches the type dropped on the canvas.
+   * `PALETTE_TREE` places each composite by hand, never under "Containers".
+   */
+  presets: [
+    {
+      id: "columns",
+      label: "Columns",
+      icon: "columns",
+      props: { orientation: "horizontal" }
+    },
+    {
+      id: "rows",
+      label: "Rows",
+      icon: "rows",
+      props: { orientation: "vertical" }
+    },
+    {
+      id: "range",
+      label: "Rating",
+      description: '1-5 scale rating with labeled endpoints ("Not at all" / "Totally")',
+      searchText: "options, rating, choice, question",
+      props: { orientation: "vertical" },
+      styles: {
+        container: {
+          gap: { value: 4, unit: "px" }
+        }
+      },
+      children: [
+        {
+          id: "options-1",
+          type: "Options",
+          props: {
+            multi: false,
+            layout: "list",
+            columns: 5,
+            options: [
+              {
+                id: "option-1",
+                text: "1",
+                image: { type: "none" },
+                value: "1"
+              },
+              {
+                id: "option-2",
+                text: "2",
+                image: { type: "none" },
+                value: "2"
+              },
+              {
+                id: "option-3",
+                text: "3",
+                image: { type: "none" },
+                value: "3"
+              },
+              {
+                id: "option-4",
+                text: "4",
+                image: { type: "none" },
+                value: "4"
+              },
+              {
+                id: "option-5",
+                text: "5",
+                image: { type: "none" },
+                value: "5"
+              }
+            ]
+          },
+          styles: {
+            container: {},
+            option: {
+              align: { value: "center" }
+            }
+          }
+        },
+        {
+          id: "container-1",
+          type: "Container",
+          props: { orientation: "horizontal" },
+          styles: {
+            container: {
+              vAlign: { value: "stretch" },
+              hAlign: { value: "stretch" }
+            }
+          },
+          children: [
+            {
+              id: "text-1",
+              type: "Text",
+              props: { content: "Not at all", contentType: "text", type: "paragraph" },
+              styles: {
+                paragraph: {
+                  textAlign: { value: "left" },
+                  color: { value: "#666", unit: "hex" },
+                  fontSize: { value: 10, unit: "px" }
+                }
+              }
+            },
+            {
+              id: "text-2",
+              type: "Text",
+              props: { content: "Totally", contentType: "text", type: "paragraph" },
+              styles: {
+                paragraph: {
+                  textAlign: { value: "right" },
+                  color: { value: "#666", unit: "hex" },
+                  fontSize: { value: 10, unit: "px" }
+                }
+              },
+              customId: ""
+            }
+          ]
+        }
+      ],
+      preview: {
+        type: "Container",
+        props: { orientation: "vertical" },
+        children: [
+          {
+            id: "options-2",
+            type: "Options",
+            props: {
+              multi: false,
+              layout: "list",
+              columns: 5,
+              options: [
+                {
+                  id: "option-6",
+                  text: "1",
+                  image: { type: "none" },
+                  value: "1"
+                },
+                {
+                  id: "option-7",
+                  text: "2",
+                  image: { type: "none" },
+                  value: "2"
+                },
+                {
+                  id: "option-8",
+                  text: "3",
+                  image: { type: "none" },
+                  value: "3"
+                },
+                {
+                  id: "option-9",
+                  text: "4",
+                  image: { type: "none" },
+                  value: "4"
+                },
+                {
+                  id: "option-10",
+                  text: "5",
+                  image: { type: "none" },
+                  value: "5"
+                }
+              ]
+            },
+            styles: {
+              container: {
+                verticalGap: { value: 6, unit: "px" },
+                horizontalGap: { value: 6, unit: "px" }
+              },
+              option: {
+                borderWidth: { value: 0, unit: "px" },
+                borderColor: { unit: "hex", value: "#eee" },
+                borderRadius: { value: 8, unit: "px" },
+                backgroundColor: { unit: "hex", value: "#eee" },
+                height: { value: 35, unit: "px" },
+                color: { value: "#000", unit: "hex" },
+                fontSize: { value: 14, unit: "px" },
+                activeBgColor: { value: "#5985ff", unit: "hex" },
+                activeTextColor: { value: "#fff", unit: "hex" },
+                align: { value: "center" }
+              }
+            }
+          },
+          {
+            id: "container-2",
+            type: "Container",
+            props: { orientation: "horizontal" },
+            styles: {
+              container: {
+                vAlign: { value: "stretch" },
+                hAlign: { value: "stretch" }
+              }
+            },
+            children: [
+              {
+                id: "text-3",
+                type: "Text",
+                props: { content: "Not at all", contentType: "text", type: "paragraph" },
+                styles: {
+                  paragraph: {
+                    textAlign: { value: "left" },
+                    color: { value: "#888", unit: "hex" }
+                  }
+                }
+              },
+              {
+                id: "text-4",
+                type: "Text",
+                props: { content: "Totally", contentType: "text", type: "paragraph" },
+                styles: {
+                  paragraph: {
+                    textAlign: { value: "right" },
+                    color: { value: "#888", unit: "hex" }
+                  }
+                },
+                customId: ""
+              }
+            ]
+          }
+        ],
+        styles: {
+          container: {
+            gap: { value: 4, unit: "px" }
+          }
+        }
+      }
+    },
+    {
+      id: "email-form",
+      label: "Email Form",
+      description: "Signup form: title heading, description text, email input, submit button",
+      searchText: "email,auth,login,sign up,sign in,registration",
+      nodeId: "container-1",
+      props: { orientation: "vertical" },
+      styles: {
+        container: {
+          vAlign: { value: "stretch" },
+          hAlign: { value: "stretch" },
+          gap: { value: 0, unit: "px" }
+        }
+      },
+      children: [
+        {
+          id: "text-1",
+          type: "Text",
+          props: { content: "Create Account", contentType: "text", type: "h2" },
+          styles: {
+            container: {},
+            paragraph: {
+              fontSize: { value: 14, unit: "px" },
+              color: { value: "#444444", unit: "hex" }
+            },
+            h1: {},
+            h2: {},
+            h3: {},
+            link: {}
+          }
+        },
+        {
+          id: "text-2",
+          type: "Text",
+          props: {
+            content: "Please enter your details to create an account.",
+            contentType: "text",
+            type: "paragraph"
+          },
+          styles: {
+            container: {
+              spacingTop: { value: 8, unit: "px" }
+            },
+            paragraph: {
+              fontSize: { value: 14, unit: "px" },
+              color: { value: "#444444", unit: "hex" }
+            },
+            h1: {},
+            h2: {},
+            h3: {},
+            link: {}
+          }
+        },
+        {
+          id: "input-1",
+          type: "Input",
+          props: { type: "email", transform: "lowercase", placeholder: "Enter your Email", required: true },
+          styles: {
+            input: {
+              borderWidth: { unit: "px", value: 1.5 },
+              borderColor: { unit: "hex", value: "#e5e5e5" },
+              backgroundColor: { value: "#FFFFFF", unit: "hex" },
+              fontSize: { value: 15, unit: "px" },
+              height: { unit: "px", value: null }
+            },
+            placeholder: {
+              color: { value: "#AAA", unit: "hex" }
+            },
+            container: {
+              spacingTop: { value: 32, unit: "px" }
+            }
+          }
+        },
+        {
+          type: "Button",
+          id: "button-1",
+          props: {
+            text: "Continue",
+            action: {
+              type: "navigate",
+              payload: { type: "const", value: null }
+            }
+          },
+          styles: {
+            button: {
+              paddingVertical: { unit: "px", value: null },
+              fontSize: { value: 16, unit: "px" }
+            },
+            container: {
+              position: { value: "static" },
+              spacingBottom: { unit: "px", value: null },
+              spacingTop: { value: 8, unit: "px" }
+            }
+          }
+        }
+      ],
+      preview: {
+        type: "Container",
+        props: { orientation: "vertical" },
+        styles: {
+          container: {
+            vAlign: { value: "stretch" },
+            hAlign: { value: "stretch" },
+            gap: { value: 8, unit: "px" }
+          }
+        },
+        children: [
+          {
+            id: "input-2",
+            type: "Input",
+            props: { type: "email", transform: "lowercase", placeholder: "Email", required: true },
+            styles: {
+              container: {},
+              placeholder: {
+                color: { value: "#000", unit: "hex" }
+              },
+              input: {
+                container: {},
+                placeholder: {
+                  color: { value: "#000", unit: "hex" }
+                },
+                input: {
+                  textAlign: { value: "left" },
+                  backgroundColor: { unit: "hex", value: "#eee" },
+                  paddingVertical: { value: 8, unit: "px" },
+                  fontSize: { value: 18, unit: "px" },
+                  fontWeight: { value: 500 }
+                }
+              }
+            }
+          },
+          {
+            type: "Button",
+            id: "button-2",
+            props: {
+              text: "Continue",
+              action: {
+                type: "navigate",
+                payload: { type: "const", value: null }
+              }
+            },
+            styles: {
+              container: {},
+              button: {
+                backgroundColor: { value: "#000", unit: "hex" },
+                color: { value: "#fff", unit: "hex" },
+                paddingVertical: { value: 12, unit: "px" },
+                borderRadius: { value: 12, unit: "px" }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      id: "auth-form",
+      label: "Email + OAuth",
+      description: "Full auth form: email form + OR divider + Google/Apple/Facebook OAuth buttons",
+      searchText: "email,auth,login,sign up,sign in,registration",
+      nodeId: "container-3",
+      props: { orientation: "vertical" },
+      styles: {
+        container: {
+          vAlign: { value: "stretch" },
+          hAlign: { value: "stretch" },
+          gap: { value: 0, unit: "px" }
+        }
+      },
+      children: [
+        {
+          id: "container-1",
+          type: "Container",
+          props: { orientation: "vertical" },
+          styles: {
+            container: {
+              vAlign: { value: "stretch" },
+              hAlign: { value: "stretch" },
+              gap: { value: 0, unit: "px" }
+            }
+          },
+          children: [
+            {
+              id: "text-1",
+              type: "Text",
+              props: { content: "Create Account", contentType: "text", type: "h2" },
+              styles: {
+                container: {},
+                paragraph: {
+                  fontSize: { value: 14, unit: "px" },
+                  color: { value: "#444444", unit: "hex" }
+                },
+                h1: {},
+                h2: {},
+                h3: {},
+                link: {}
+              }
+            },
+            {
+              id: "text-2",
+              type: "Text",
+              props: {
+                content: "Please enter your details to create an account.",
+                contentType: "text",
+                type: "paragraph"
+              },
+              styles: {
+                container: {
+                  spacingTop: { value: 8, unit: "px" }
+                },
+                paragraph: {
+                  fontSize: { value: 14, unit: "px" },
+                  color: { value: "#444444", unit: "hex" }
+                },
+                h1: {},
+                h2: {},
+                h3: {},
+                link: {}
+              }
+            },
+            {
+              id: "input-1",
+              type: "Input",
+              props: {
+                type: "email",
+                transform: "lowercase",
+                placeholder: "Enter your Email",
+                required: true
+              },
+              styles: {
+                input: {
+                  borderWidth: { unit: "px", value: 1.5 },
+                  borderColor: { unit: "hex", value: "#e5e5e5" },
+                  backgroundColor: { value: "#FFFFFF", unit: "hex" },
+                  fontSize: { value: 15, unit: "px" },
+                  height: { unit: "px", value: null }
+                },
+                placeholder: {
+                  color: { value: "#AAA", unit: "hex" }
+                },
+                container: {
+                  spacingTop: { value: 32, unit: "px" }
+                }
+              }
+            },
+            {
+              type: "Button",
+              id: "button-1",
+              props: {
+                text: "Continue",
+                action: {
+                  type: "navigate",
+                  payload: { type: "const", value: null }
+                }
+              },
+              styles: {
+                button: {
+                  paddingVertical: { unit: "px", value: null },
+                  fontSize: { value: 16, unit: "px" }
+                },
+                container: {
+                  position: { value: "static" },
+                  spacingBottom: { unit: "px", value: null },
+                  spacingTop: { value: 8, unit: "px" }
+                }
+              }
+            }
+          ]
+        },
+        {
+          id: "raw-1",
+          type: "Raw",
+          props: {
+            __html: '<div style="color: #666; font-size: 12px; font-weight: semibold; display: flex; align-items: center; gap: 8px;">\n  <div style="height: 1px; width: 100%; background: #e5e5e5;"></div>\n  OR\n  <div style="height: 1px; width: 100%; background: #e5e5e5;"></div>\n</div>'
+          },
+          styles: {
+            container: {
+              spacingTop: { unit: "px", value: 24 },
+              spacingBottom: { value: 8, unit: "px" }
+            }
+          }
+        },
+        {
+          id: "container-2",
+          type: "Container",
+          props: { orientation: "vertical" },
+          styles: {
+            container: {
+              vAlign: { value: "stretch" },
+              hAlign: { value: "stretch" },
+              spacingTop: { unit: "px", value: null },
+              gap: { value: 8, unit: "px" }
+            }
+          },
+          children: [
+            {
+              id: "oauthbutton-1",
+              type: "OAuthButton",
+              props: {
+                actions: {
+                  successSignUp: {
+                    type: "navigate",
+                    payload: { type: "const", value: null }
+                  },
+                  successSignIn: {
+                    type: "navigate",
+                    payload: { type: "const", value: null }
+                  }
+                },
+                type: "google"
+              },
+              styles: {
+                container: {
+                  spacingTop: { unit: "px", value: null }
+                },
+                button: {
+                  color: { value: "#000000", unit: "hex" },
+                  paddingVertical: { value: 12, unit: "px" },
+                  backgroundColor: { value: "#FFFFFF00", unit: "hex" },
+                  borderColor: { value: "#e5e5e5", unit: "hex" },
+                  borderWidth: { value: 1.5, unit: "px" }
+                }
+              }
+            },
+            {
+              id: "oauthbutton-2",
+              type: "OAuthButton",
+              props: {
+                actions: {
+                  successSignUp: {
+                    type: "navigate",
+                    payload: { type: "const", value: null }
+                  },
+                  successSignIn: {
+                    type: "navigate",
+                    payload: { type: "const", value: null }
+                  }
+                },
+                type: "apple"
+              },
+              styles: {
+                container: {
+                  spacingTop: { unit: "px", value: null }
+                },
+                button: {
+                  color: { value: "#000000", unit: "hex" },
+                  paddingVertical: { value: 12, unit: "px" },
+                  backgroundColor: { value: "#FFFFFF00", unit: "hex" },
+                  borderColor: { value: "#e5e5e5", unit: "hex" },
+                  borderWidth: { value: 1.5, unit: "px" }
+                }
+              }
+            },
+            {
+              id: "oauthbutton-3",
+              type: "OAuthButton",
+              props: {
+                actions: {
+                  successSignUp: {
+                    type: "navigate",
+                    payload: { type: "const", value: null }
+                  },
+                  successSignIn: {
+                    type: "navigate",
+                    payload: { type: "const", value: null }
+                  }
+                },
+                type: "facebook"
+              },
+              styles: {
+                container: {
+                  spacingTop: { unit: "px", value: null }
+                },
+                button: {
+                  color: { value: "#000000", unit: "hex" },
+                  paddingVertical: { value: 12, unit: "px" },
+                  backgroundColor: { value: "#FFFFFF00", unit: "hex" },
+                  borderColor: { value: "#e5e5e5", unit: "hex" },
+                  borderWidth: { value: 1.5, unit: "px" }
+                }
+              }
+            }
+          ]
+        }
+      ],
+      preview: {
+        type: "Container",
+        props: { orientation: "vertical" },
+        styles: {
+          container: {
+            vAlign: { value: "stretch" },
+            hAlign: { value: "stretch" },
+            gap: { value: 8, unit: "px" }
+          }
+        },
+        children: [
+          {
+            id: "container-4",
+            type: "Container",
+            props: { orientation: "vertical" },
+            styles: {
+              container: {
+                vAlign: { value: "stretch" },
+                hAlign: { value: "stretch" },
+                gap: { value: 8, unit: "px" }
+              }
+            },
+            children: [
+              {
+                id: "input-2",
+                type: "Input",
+                props: { type: "email", transform: "lowercase", placeholder: "Email", required: true },
+                styles: {
+                  container: {},
+                  placeholder: {
+                    color: { value: "#000", unit: "hex" }
+                  },
+                  input: {
+                    container: {},
+                    placeholder: {
+                      color: { value: "#000", unit: "hex" }
+                    },
+                    input: {
+                      textAlign: { value: "left" },
+                      backgroundColor: { unit: "hex", value: "#eee" },
+                      paddingVertical: { value: 8, unit: "px" },
+                      fontSize: { value: 18, unit: "px" },
+                      fontWeight: { value: 500 }
+                    }
+                  }
+                }
+              },
+              {
+                type: "Button",
+                id: "button-2",
+                props: {
+                  text: "Continue",
+                  action: {
+                    type: "navigate",
+                    payload: { type: "const", value: null }
+                  }
+                },
+                styles: {
+                  container: {},
+                  button: {
+                    backgroundColor: { value: "#000", unit: "hex" },
+                    color: { value: "#fff", unit: "hex" },
+                    paddingVertical: { value: 12, unit: "px" },
+                    borderRadius: { value: 12, unit: "px" }
+                  }
+                }
+              }
+            ]
+          },
+          {
+            type: "Container",
+            props: { orientation: "vertical" },
+            styles: {
+              container: {
+                vAlign: { value: "stretch" },
+                hAlign: { value: "stretch" },
+                spacingTop: { unit: "px", value: 12 },
+                gap: { value: 8, unit: "px" }
+              }
+            },
+            children: [
+              {
+                id: "oauthbutton-4",
+                type: "OAuthButton",
+                props: {
+                  actions: {
+                    success: {
+                      type: "navigate",
+                      payload: { type: "const", value: null }
+                    }
+                  },
+                  text: "Google",
+                  type: "google"
+                },
+                styles: {
+                  container: {},
+                  button: {
+                    backgroundColor: { unit: "hex", value: "#eee" },
+                    color: { value: "#111", unit: "hex" },
+                    paddingVertical: { value: 8, unit: "px" },
+                    borderRadius: { value: 12, unit: "px" },
+                    fontWeight: { value: 500 },
+                    fontSize: { value: 16, unit: "px" }
+                  }
+                }
+              },
+              {
+                id: "oauthbutton-5",
+                type: "OAuthButton",
+                props: {
+                  actions: {
+                    success: {
+                      type: "navigate",
+                      payload: { type: "const", value: null }
+                    }
+                  },
+                  text: "Apple",
+                  type: "apple"
+                },
+                styles: {
+                  container: {},
+                  button: {
+                    backgroundColor: { unit: "hex", value: "#eee" },
+                    color: { value: "#111", unit: "hex" },
+                    paddingVertical: { value: 8, unit: "px" },
+                    borderRadius: { value: 12, unit: "px" },
+                    fontWeight: { value: 500 },
+                    fontSize: { value: 16, unit: "px" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      id: "oauth-buttons",
+      label: "OAuth Buttons",
+      description: "Vertical stack of Google, Apple, Facebook OAuth login buttons",
+      searchText: "auth,login,sign up,sign in,registration",
+      props: { orientation: "vertical" },
+      styles: {
+        container: {
+          vAlign: { value: "stretch" },
+          hAlign: { value: "stretch" },
+          spacingTop: { unit: "px", value: null },
+          gap: { value: 8, unit: "px" }
+        }
+      },
+      children: [
+        {
+          id: "oauthbutton-1",
+          type: "OAuthButton",
+          props: {
+            actions: {
+              successSignUp: {
+                type: "navigate",
+                payload: { type: "const", value: null }
+              },
+              successSignIn: {
+                type: "navigate",
+                payload: { type: "const", value: null }
+              }
+            },
+            type: "google"
+          },
+          styles: {
+            container: {
+              spacingTop: { unit: "px", value: null }
+            },
+            button: {
+              color: { value: "#000000", unit: "hex" },
+              paddingVertical: { value: 12, unit: "px" },
+              backgroundColor: { value: "#FFFFFF00", unit: "hex" },
+              borderColor: { value: "#e5e5e5", unit: "hex" },
+              borderWidth: { value: 1.5, unit: "px" }
+            }
+          }
+        },
+        {
+          id: "oauthbutton-2",
+          type: "OAuthButton",
+          props: {
+            actions: {
+              successSignUp: {
+                type: "navigate",
+                payload: { type: "const", value: null }
+              },
+              successSignIn: {
+                type: "navigate",
+                payload: { type: "const", value: null }
+              }
+            },
+            type: "apple"
+          },
+          styles: {
+            container: {
+              spacingTop: { unit: "px", value: null }
+            },
+            button: {
+              color: { value: "#000000", unit: "hex" },
+              paddingVertical: { value: 12, unit: "px" },
+              backgroundColor: { value: "#FFFFFF00", unit: "hex" },
+              borderColor: { value: "#e5e5e5", unit: "hex" },
+              borderWidth: { value: 1.5, unit: "px" }
+            }
+          }
+        },
+        {
+          id: "oauthbutton-3",
+          type: "OAuthButton",
+          props: {
+            actions: {
+              successSignUp: {
+                type: "navigate",
+                payload: { type: "const", value: null }
+              },
+              successSignIn: {
+                type: "navigate",
+                payload: { type: "const", value: null }
+              }
+            },
+            type: "facebook"
+          },
+          styles: {
+            container: {
+              spacingTop: { unit: "px", value: null }
+            },
+            button: {
+              color: { value: "#000000", unit: "hex" },
+              paddingVertical: { value: 12, unit: "px" },
+              backgroundColor: { value: "#FFFFFF00", unit: "hex" },
+              borderColor: { value: "#e5e5e5", unit: "hex" },
+              borderWidth: { value: 1.5, unit: "px" }
+            }
+          }
+        }
+      ],
+      preview: {
+        type: "Container",
+        props: { orientation: "vertical" },
+        styles: {
+          container: {
+            vAlign: { value: "stretch" },
+            hAlign: { value: "stretch" },
+            spacingTop: { unit: "px", value: 12 },
+            gap: { value: 8, unit: "px" }
+          }
+        },
+        children: [
+          {
+            id: "oauthbutton-4",
+            type: "OAuthButton",
+            props: {
+              actions: {
+                success: {
+                  type: "navigate",
+                  payload: { type: "const", value: null }
+                }
+              },
+              text: "Google",
+              type: "google"
+            },
+            styles: {
+              container: {},
+              button: {
+                backgroundColor: { unit: "hex", value: "#eee" },
+                color: { value: "#111", unit: "hex" },
+                paddingVertical: { value: 8, unit: "px" },
+                borderRadius: { value: 12, unit: "px" },
+                fontWeight: { value: 500 },
+                fontSize: { value: 16, unit: "px" }
+              }
+            }
+          },
+          {
+            id: "oauthbutton-5",
+            type: "OAuthButton",
+            props: {
+              actions: {
+                success: {
+                  type: "navigate",
+                  payload: { type: "const", value: null }
+                }
+              },
+              text: "Apple",
+              type: "apple"
+            },
+            styles: {
+              container: {},
+              button: {
+                backgroundColor: { unit: "hex", value: "#eee" },
+                color: { value: "#111", unit: "hex" },
+                paddingVertical: { value: 8, unit: "px" },
+                borderRadius: { value: 12, unit: "px" },
+                fontWeight: { value: 500 },
+                fontSize: { value: 16, unit: "px" }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      id: "LoadingText",
+      label: "Loading Text",
+      description: 'Horizontal row: "Loading..." text + spinner',
+      props: { orientation: "horizontal" },
+      styles: {
+        container: {
+          gap: { value: 8, unit: "px" },
+          hAlign: { value: "center" },
+          columnSizes: [
+            1,
+            99
+          ],
+          vAlign: { value: "center" }
+        }
+      },
+      children: [
+        {
+          id: "text-1",
+          type: "Text",
+          props: { content: "Loading...", contentType: "text", type: "paragraph" }
+        },
+        {
+          id: "spinner-1",
+          type: "Spinner",
+          styles: {
+            container: {},
+            spinner: {
+              size: { value: 16, unit: "px" },
+              align: { value: "left" }
+            }
+          }
+        }
+      ],
+      preview: {
+        styles: {
+          container: {
+            gap: { value: 4, unit: "px" },
+            hAlign: { value: "center" },
+            columnSizes: [
+              1,
+              99
+            ],
+            vAlign: { value: "center" },
+            width: { value: 80, unit: "px" },
+            align: { value: "center" }
+          }
+        },
+        type: "Container",
+        props: { orientation: "horizontal" },
+        children: [
+          {
+            id: "text-2",
+            type: "Text",
+            props: { content: "Loading...", contentType: "text", type: "paragraph" }
+          },
+          {
+            id: "spinner-2",
+            type: "Spinner",
+            styles: {
+              container: {},
+              spinner: {
+                size: { value: 16, unit: "px" },
+                align: { value: "left" },
+                color: { value: "#5985ff", unit: "hex" }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      // Same bare id as `Popup#options-popup`: the palette keys differ, but the AI template catalog
+      // dedups by bare id and keeps the Popup row, so the AI cannot insert this one.
+      id: "options-popup",
+      label: "Loaders + Popup",
+      description: "Multi-step processing loader with popup questions at each stage",
+      nodeId: "",
+      props: { orientation: "vertical" },
+      styles: {
+        container: {
+          vAlign: { value: "stretch" },
+          hAlign: { value: "stretch" }
+        }
+      },
+      children: [
+        {
+          id: "processing-1",
+          type: "Processing",
+          props: {
+            loaders: [
+              {
+                label: "Processing...",
+                doneText: "100% \u2705",
+                duration: { value: 1, unit: "s" },
+                progressAction: {
+                  type: "visibility",
+                  payload: {
+                    type: "const",
+                    value: { value: "visible", elementId: "popup-1" }
+                  }
+                }
+              },
+              {
+                label: "Processing...",
+                doneText: "100% \u2705",
+                duration: { value: 4, unit: "s" },
+                progressAction: {
+                  type: "visibility",
+                  payload: {
+                    type: "const",
+                    value: { value: "visible", elementId: "popup-2" }
+                  }
+                }
+              },
+              {
+                label: "Processing...",
+                doneText: "100% \u2705",
+                duration: { value: 7, unit: "s" },
+                progressAction: {
+                  type: "visibility",
+                  payload: {
+                    type: "const",
+                    value: { value: "visible", elementId: "popup-3" }
+                  }
+                }
+              },
+              {
+                label: "Processing...",
+                doneText: "100% \u2705",
+                duration: { value: 6, unit: "s" },
+                progressAction: {
+                  type: "visibility",
+                  payload: {
+                    type: "const",
+                    value: { value: "visible", elementId: "popup-4" }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          id: "popup-1",
+          type: "Popup",
+          visibility: { type: "const" /* Const */, value: false },
+          props: { modal: true, showClose: false, animation: "slide" },
+          children: [
+            {
+              id: "text-1",
+              type: "Text",
+              props: { content: "Question 1", contentType: "text", type: "h2" },
+              styles: {
+                container: {
+                  spacingTop: { value: 0, unit: "px" }
+                },
+                h1: {},
+                h2: {
+                  fontSize: { value: 18, unit: "px" }
+                },
+                h3: {}
+              },
+              customId: ""
+            },
+            {
+              type: "Options",
+              id: "options-1",
+              props: {
+                multi: false,
+                defaultValue: null,
+                action: {
+                  type: "visibility",
+                  payload: {
+                    type: "const",
+                    value: { value: "hidden", elementId: "popup-1" }
+                  }
+                },
+                required: false,
+                options: [
+                  {
+                    id: "option-1",
+                    text: "Yes",
+                    image: { type: "none" },
+                    value: "yes"
+                  },
+                  {
+                    id: "option-2",
+                    value: "no",
+                    text: "No",
+                    image: { type: "none" }
+                  }
+                ],
+                layout: "list",
+                columns: 2
+              },
+              styles: {
+                container: {
+                  verticalGap: { value: 8, unit: "px" },
+                  horizontalGap: { value: 8, unit: "px" }
+                },
+                option: {
+                  height: { unit: "px", value: 50 },
+                  align: { value: "center" }
+                }
+              },
+              customId: ""
+            }
+          ]
+        },
+        {
+          id: "popup-2",
+          type: "Popup",
+          visibility: { type: "const" /* Const */, value: false },
+          props: { modal: true, showClose: false, animation: "slide" },
+          children: [
+            {
+              id: "text-2",
+              type: "Text",
+              props: { content: "Question 2", contentType: "text", type: "h2" },
+              styles: {
+                container: {},
+                h1: {},
+                h2: {
+                  fontSize: { value: 18, unit: "px" }
+                },
+                h3: {}
+              },
+              customId: ""
+            },
+            {
+              type: "Options",
+              id: "options-2",
+              props: {
+                multi: false,
+                defaultValue: null,
+                action: {
+                  type: "visibility",
+                  payload: {
+                    type: "const",
+                    value: { value: "hidden", elementId: "popup-2" }
+                  }
+                },
+                required: false,
+                options: [
+                  {
+                    id: "option-3",
+                    text: "Yes",
+                    image: { type: "none" },
+                    value: "yes"
+                  },
+                  {
+                    id: "option-4",
+                    value: "no",
+                    text: "No",
+                    image: { type: "none" }
+                  }
+                ],
+                layout: "list",
+                columns: 2
+              },
+              styles: {
+                container: {
+                  verticalGap: { value: 8, unit: "px" },
+                  horizontalGap: { value: 8, unit: "px" }
+                },
+                option: {
+                  height: { unit: "px", value: 50 },
+                  align: { value: "center" }
+                }
+              },
+              customId: ""
+            }
+          ]
+        },
+        {
+          id: "popup-3",
+          type: "Popup",
+          visibility: { type: "const" /* Const */, value: false },
+          props: { modal: true, showClose: false, animation: "slide" },
+          children: [
+            {
+              id: "text-3",
+              type: "Text",
+              props: { content: "Question 3", contentType: "text", type: "h2" },
+              styles: {
+                container: {},
+                h1: {},
+                h2: {
+                  fontSize: { value: 18, unit: "px" }
+                },
+                h3: {}
+              },
+              customId: ""
+            },
+            {
+              type: "Options",
+              id: "options-3",
+              props: {
+                multi: false,
+                defaultValue: null,
+                action: {
+                  type: "visibility",
+                  payload: {
+                    type: "const",
+                    value: { value: "hidden", elementId: "popup-3" }
+                  }
+                },
+                required: false,
+                options: [
+                  {
+                    id: "option-5",
+                    text: "Yes",
+                    image: { type: "none" },
+                    value: "yes"
+                  },
+                  {
+                    id: "option-6",
+                    value: "no",
+                    text: "No",
+                    image: { type: "none" }
+                  }
+                ],
+                layout: "list",
+                columns: 2
+              },
+              styles: {
+                container: {
+                  verticalGap: { value: 8, unit: "px" },
+                  horizontalGap: { value: 8, unit: "px" }
+                },
+                option: {
+                  height: { unit: "px", value: 50 },
+                  align: { value: "center" }
+                }
+              },
+              customId: ""
+            }
+          ]
+        },
+        {
+          id: "popup-4",
+          type: "Popup",
+          visibility: { type: "const" /* Const */, value: false },
+          props: { modal: true, showClose: false, animation: "slide" },
+          children: [
+            {
+              id: "text-4",
+              type: "Text",
+              props: { content: "Question 4", contentType: "text", type: "h2" },
+              styles: {
+                container: {},
+                h1: {},
+                h2: {
+                  fontSize: { value: 18, unit: "px" }
+                },
+                h3: {}
+              },
+              customId: ""
+            },
+            {
+              type: "Options",
+              id: "options-4",
+              props: {
+                multi: false,
+                defaultValue: null,
+                action: {
+                  type: "visibility",
+                  payload: {
+                    type: "const",
+                    value: { value: "hidden", elementId: "popup-4" }
+                  }
+                },
+                required: false,
+                options: [
+                  {
+                    id: "option-7",
+                    text: "Yes",
+                    image: { type: "none" },
+                    value: "yes"
+                  },
+                  {
+                    id: "option-8",
+                    value: "no",
+                    text: "No",
+                    image: { type: "none" }
+                  }
+                ],
+                layout: "list",
+                columns: 2
+              },
+              styles: {
+                container: {
+                  verticalGap: { value: 8, unit: "px" },
+                  horizontalGap: { value: 8, unit: "px" }
+                },
+                option: {
+                  height: { unit: "px", value: 50 },
+                  align: { value: "center" }
+                }
+              },
+              customId: ""
+            }
+          ]
+        }
+      ],
+      preview: {
+        type: "Container",
+        props: { orientation: "vertical" },
+        styles: {
+          container: {
+            paddingVertical: { value: 16, unit: "px" },
+            paddingHorizontal: { value: 16, unit: "px" },
+            backgroundColor: { value: "#FFFFFF", unit: "hex" },
+            borderRadius: { value: 16, unit: "px" },
+            vAlign: { value: "center" },
+            hAlign: { value: "center" }
+          }
+        },
+        children: [
+          {
+            id: "processing-2",
+            type: "Processing",
+            props: {
+              loaders: [
+                {
+                  label: "...",
+                  doneText: "100%",
+                  duration: { value: 1, unit: "s" }
+                },
+                {
+                  label: "...",
+                  doneText: "100%",
+                  duration: { value: 4, unit: "s" }
+                }
+              ]
+            },
+            styles: {
+              container: {},
+              text: {
+                color: { value: "#000", unit: "hex" }
+              },
+              loaders: {
+                colorBg: { unit: "hex", value: "#eee" },
+                colorStart: { value: "#5985ff", unit: "hex" },
+                colorEnd: { value: "#5985ff", unit: "hex" }
+              }
+            }
+          },
+          {
+            type: "Popup",
+            props: {},
+            styles: {
+              container: {
+                backgroundColor: { value: "#fff", unit: "hex" },
+                paddingVertical: { value: 16, unit: "px" },
+                paddingHorizontal: { value: 16, unit: "px" },
+                borderRadius: { value: 16, unit: "px" },
+                placement: "bottom",
+                spacingTop: { value: 0, unit: "px" },
+                bottom: { value: 0, unit: "px" },
+                shadowBlurRadius: { value: 10, unit: "px" },
+                shadowSpreadRadius: { value: 0, unit: "px" },
+                shadowColor: { value: "#aaa", unit: "hex" }
+              }
+            },
+            children: [
+              {
+                id: "text-5",
+                type: "Text",
+                props: { content: "Question 1", contentType: "text", type: "h2" },
+                styles: {
+                  container: {},
+                  h1: {},
+                  h2: {
+                    fontSize: { value: 18, unit: "px" }
+                  },
+                  h3: {}
+                },
+                customId: ""
+              },
+              {
+                type: "Options",
+                id: "options-5",
+                props: {
+                  multi: false,
+                  action: {
+                    type: "visibility",
+                    payload: {
+                      type: "const",
+                      value: { value: "hidden", elementId: "popup-1" }
+                    }
+                  },
+                  required: false,
+                  options: [
+                    {
+                      id: "option-9",
+                      text: "Yes",
+                      image: { type: "none" },
+                      value: "yes"
+                    },
+                    {
+                      id: "option-10",
+                      value: "no",
+                      text: "No",
+                      image: { type: "none" }
+                    }
+                  ],
+                  layout: "list"
+                },
+                styles: {
+                  container: {
+                    gap: { value: 4, unit: "px" },
+                    columns: { value: 2 }
+                  },
+                  option: {
+                    height: { unit: "px", value: 40 },
+                    align: { value: "center" },
+                    color: { value: "#000", unit: "hex" },
+                    backgroundColor: { value: null, unit: "hex" },
+                    activeBgColor: { value: null, unit: "hex" },
+                    activeBorderColor: { value: null, unit: "hex" },
+                    borderRadius: { value: 12, unit: "px" }
+                  }
+                },
+                customId: ""
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  inspector: { props: "generic", styles: "generic" }
+};
+
+// ../../packages/common/src/elements/manifests/plan.ts
+var TEXT_DECORATION = ["none", "underline", "overline", "line-through", "inherit"];
+var PLAN_FIELDS = {
+  width: S.num(),
+  height: S.num(),
+  borderWidth: S.num(),
+  borderRadius: S.num(),
+  borderColor: S.color(),
+  paddingTop: S.num(),
+  paddingBottom: S.num(),
+  paddingHorizontal: S.num(),
+  paddingVertical: S.num(),
+  marginHorizontal: S.num(),
+  marginVertical: S.num(),
+  backgroundColor: S.color(),
+  shadowOffsetX: S.num(),
+  shadowOffsetY: S.num(),
+  shadowBlurRadius: S.num(),
+  shadowSpreadRadius: S.num(),
+  shadowColor: S.color(),
+  color: S.color(),
+  textAlign: S.textAlign(),
+  fontFamily: S.fontFamily(),
+  fontWeight: S.fontWeight(),
+  fontSize: S.fontSize(),
+  lineHeight: S.num(),
+  textDecoration: S.enum(TEXT_DECORATION),
+  primaryColor: S.color(),
+  textColor: S.color(),
+  numericFontFamily: S.fontFamily(),
+  titleFontSize: S.fontSize(),
+  titleFontWeight: S.fontWeight(),
+  titleFontFamily: S.fontFamily(),
+  priceFontSize: S.fontSize(),
+  priceFontWeight: S.fontWeight()
+};
+var ACTIVE_PLAN_FIELDS = {
+  backgroundColor: S.color(),
+  borderColor: S.color(),
+  textColor: S.color()
+};
+var BADGE_FIELDS = {
+  color: S.color(),
+  textAlign: S.textAlign(),
+  fontFamily: S.fontFamily(),
+  fontWeight: S.fontWeight(),
+  fontSize: S.fontSize(),
+  lineHeight: S.num(),
+  textDecoration: S.enum(TEXT_DECORATION),
+  fullWidth: S.bool(),
+  align: S.plainEnum(["left", "center", "right"]),
+  textColor: S.color(),
+  backgroundColor: S.color()
+};
+var PRICE_BLOCK_FIELDS = {
+  color: S.color(),
+  textAlign: S.textAlign(),
+  fontFamily: S.fontFamily(),
+  fontWeight: S.fontWeight(),
+  fontSize: S.fontSize(),
+  lineHeight: S.num(),
+  textDecoration: S.enum(TEXT_DECORATION),
+  smallFractions: S.bool(),
+  backgroundType: S.plainEnum(["shape", "none"]),
+  wrapOldPrice: S.bool(),
+  backgroundColor: S.color(),
+  digitsFontSize: S.fontSize(),
+  digitsFontWeight: S.fontWeight(),
+  oldPriceFontSize: S.fontSize(),
+  oldPriceFontWeight: S.fontWeight(),
+  labelFontSize: S.fontSize(),
+  labelFontWeight: S.fontWeight(),
+  labelFontFamily: S.fontFamily()
+};
+var ACTIVE_PRICE_BLOCK_FIELDS = {
+  color: S.color(),
+  textAlign: S.textAlign(),
+  fontFamily: S.fontFamily(),
+  fontWeight: S.fontWeight(),
+  fontSize: S.fontSize(),
+  lineHeight: S.num(),
+  textDecoration: S.enum(TEXT_DECORATION),
+  backgroundColor: S.color(),
+  labelFontSize: S.fontSize(),
+  labelFontWeight: S.fontWeight(),
+  labelFontFamily: S.fontFamily()
+};
+var RADIOBUTTON_FIELDS = { color: S.color(), activeColor: S.color(), size: S.num() };
+var planManifest = {
+  ...base,
+  id: "Plan" /* Plan */,
+  name: "Plan",
+  description: "One plan card inside a plan picker.",
+  category: "paywall",
+  availability: { hidden: true },
+  // inserted through the Plans presets, never from the palette
+  searchText: "plan, price, card, subscription",
+  props: {
+    title: richtext("Title", { summary: true, required: true }),
+    badge: text("Badge"),
+    offerBadge: text("Offer badge"),
+    price: text("Price", { i18n: "value" }),
+    oldPrice: text("Old price", {
+      i18n: "value",
+      description: "Struck-through pre-discount price. Present only on discounted offers."
+    }),
+    currency: text("Currency", { i18n: "value", advanced: true, required: true }),
+    priceBlock: group(
+      "Interval price",
+      {
+        price: text("Price", {
+          i18n: "value",
+          required: true,
+          description: "The price charged today, shown prominently."
+        }),
+        oldPrice: text("Old price", {
+          i18n: "value",
+          description: "Struck-through pre-discount price. Present only on discounted offers."
+        }),
+        label: text("Label", {
+          description: "Secondary price line \u2014 usually the renewal/full price or a per-period note."
+        }),
+        // An enum, yet localized as text (existing locales translate it); enums get no i18n by default.
+        period: select("Period", ["day", "week", "month", "year"], { i18n: "text" }),
+        oldPricePosition: select("Old price position", ["top", "left"])
+      },
+      { nullable: true }
+    ),
+    checkout: element("Checkout", ["Checkout" /* Checkout */], { scope: "prototype", advanced: true }),
+    billing: group(
+      "FunnelFox Billing",
+      {
+        pricePoint: text("Price point", {
+          i18n: false,
+          description: "FunnelFox Billing price point ident the card shows prices from."
+        }),
+        price: json("Price point snapshot", {
+          description: "Price point data saved when it was selected, rendered in the builder."
+        }),
+        mainPrice: select("Main price", ["full", "trial", "day", "week", "month"]),
+        label: text("Label", { i18n: "value" }),
+        oldPrice: group("Old price", {
+          mode: select("Mode", ["off", "formula", "text"]),
+          text: text("Text", { i18n: "value" }),
+          base: select("Base", ["full", "trial", "day", "week", "month"]),
+          operator: select("Operator", ["multiply", "add", "subtract", "percent_off"]),
+          value: num("Value"),
+          rounding: select("Rounding", ["none", "99", "49_99", "whole"])
+        })
+      },
+      { nullable: true, advanced: true }
+    ),
+    radiobutton: bool("Show radio button", { required: true }),
+    clickAction: action("On click", ALL_ACTIONS, { nullable: true })
+  },
+  styles: {
+    container: container(),
+    plan: styleGroup(PLAN_FIELDS, { label: "Plan" }),
+    activePlan: styleGroup(ACTIVE_PLAN_FIELDS, { label: "Active plan" }),
+    badge: styleGroup(BADGE_FIELDS, { optional: true, label: "Badge" }),
+    priceBlock: styleGroup(PRICE_BLOCK_FIELDS, { optional: true, label: "Interval price" }),
+    activePriceBlock: styleGroup(ACTIVE_PRICE_BLOCK_FIELDS, {
+      optional: true,
+      label: "Active interval price"
+    }),
+    radiobutton: styleGroup(RADIOBUTTON_FIELDS, { optional: true, label: "Radio button" }),
+    offerBadge: styleGroup(
+      {
+        width: S.num(),
+        height: S.num(),
+        borderWidth: S.num(),
+        borderRadius: S.num(),
+        borderColor: S.color(),
+        paddingTop: S.num(),
+        paddingBottom: S.num(),
+        paddingHorizontal: S.num(),
+        paddingVertical: S.num(),
+        marginHorizontal: S.num(),
+        marginVertical: S.num(),
+        backgroundColor: S.color(),
+        shadowOffsetX: S.num(),
+        shadowOffsetY: S.num(),
+        shadowBlurRadius: S.num(),
+        shadowSpreadRadius: S.num(),
+        shadowColor: S.color(),
+        textColor: S.color(),
+        activeTextColor: S.color(),
+        activeBackgroundColor: S.color(),
+        activeBorderColor: S.color(),
+        fontSize: S.fontSize(),
+        fontWeight: S.fontWeight()
+      },
+      { optional: true, label: "Offer badge" }
+    )
+  },
+  capabilities: { children: "any", parentOnly: ["Plans" /* PlanPicker */], privileged: ["offers"] },
+  ssr: "hydrate",
+  inspector: {
+    props: "override",
+    styles: "override",
+    reason: "edits parent picker (defaultPlan) and fans out priceBlock/radiobutton to sibling plans"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/plans.ts
+var TEXT_DECORATION2 = ["none", "underline", "overline", "line-through", "inherit"];
+var PLAN_FIELDS2 = {
+  width: S.num(),
+  height: S.num(),
+  borderWidth: S.num(),
+  borderRadius: S.num(),
+  borderColor: S.color(),
+  paddingTop: S.num(),
+  paddingBottom: S.num(),
+  paddingHorizontal: S.num(),
+  paddingVertical: S.num(),
+  marginHorizontal: S.num(),
+  marginVertical: S.num(),
+  backgroundColor: S.color(),
+  shadowOffsetX: S.num(),
+  shadowOffsetY: S.num(),
+  shadowBlurRadius: S.num(),
+  shadowSpreadRadius: S.num(),
+  shadowColor: S.color(),
+  color: S.color(),
+  textAlign: S.textAlign(),
+  fontFamily: S.fontFamily(),
+  fontWeight: S.fontWeight(),
+  fontSize: S.fontSize(),
+  lineHeight: S.num(),
+  textDecoration: S.enum(TEXT_DECORATION2),
+  primaryColor: S.color(),
+  textColor: S.color(),
+  numericFontFamily: S.fontFamily(),
+  titleFontSize: S.fontSize(),
+  titleFontWeight: S.fontWeight(),
+  titleFontFamily: S.fontFamily(),
+  priceFontSize: S.fontSize(),
+  priceFontWeight: S.fontWeight()
+};
+var ACTIVE_PLAN_FIELDS2 = {
+  backgroundColor: S.color(),
+  borderColor: S.color(),
+  textColor: S.color()
+};
+var BADGE_FIELDS2 = {
+  color: S.color(),
+  textAlign: S.textAlign(),
+  fontFamily: S.fontFamily(),
+  fontWeight: S.fontWeight(),
+  fontSize: S.fontSize(),
+  lineHeight: S.num(),
+  textDecoration: S.enum(TEXT_DECORATION2),
+  fullWidth: S.bool(),
+  align: S.plainEnum(["left", "center", "right"]),
+  textColor: S.color(),
+  backgroundColor: S.color()
+};
+var PRICE_BLOCK_FIELDS2 = {
+  color: S.color(),
+  textAlign: S.textAlign(),
+  fontFamily: S.fontFamily(),
+  fontWeight: S.fontWeight(),
+  fontSize: S.fontSize(),
+  lineHeight: S.num(),
+  textDecoration: S.enum(TEXT_DECORATION2),
+  smallFractions: S.bool(),
+  backgroundType: S.plainEnum(["shape", "none"]),
+  wrapOldPrice: S.bool(),
+  backgroundColor: S.color(),
+  digitsFontSize: S.fontSize(),
+  digitsFontWeight: S.fontWeight(),
+  oldPriceFontSize: S.fontSize(),
+  oldPriceFontWeight: S.fontWeight(),
+  labelFontSize: S.fontSize(),
+  labelFontWeight: S.fontWeight(),
+  labelFontFamily: S.fontFamily()
+};
+var ACTIVE_PRICE_BLOCK_FIELDS2 = {
+  color: S.color(),
+  textAlign: S.textAlign(),
+  fontFamily: S.fontFamily(),
+  fontWeight: S.fontWeight(),
+  fontSize: S.fontSize(),
+  lineHeight: S.num(),
+  textDecoration: S.enum(TEXT_DECORATION2),
+  backgroundColor: S.color(),
+  labelFontSize: S.fontSize(),
+  labelFontWeight: S.fontWeight(),
+  labelFontFamily: S.fontFamily()
+};
+var RADIOBUTTON_FIELDS2 = { color: S.color(), activeColor: S.color(), size: S.num() };
+var SIMPLE_PRESET_STYLES = {
+  container: {
+    spacingTop: { value: 16, unit: "px" },
+    gap: { value: 8, unit: "px" }
+  },
+  plan: {
+    borderColor: { value: "#11111114", unit: "hex" },
+    titleFontSize: { value: 18, unit: "px" },
+    titleFontFamily: { value: "inherit", unit: "inherit" },
+    titleFontWeight: { value: 500 },
+    fontFamily: { value: "inherit", unit: "inherit" },
+    numericFontFamily: { value: "inherit", unit: "inherit" },
+    paddingVertical: { value: 12, unit: "px" },
+    priceFontSize: { value: 14, unit: "px" }
+  },
+  activePlan: {},
+  badge: {
+    fontSize: { value: 16, unit: "px" },
+    textColor: { value: "#FFFFFF", unit: "hex" },
+    fullWidth: true,
+    align: "center",
+    borderRadius: { value: 8, unit: "px" }
+  },
+  priceBlock: {
+    backgroundColor: { value: "#aaaaaa66", unit: "hex" },
+    backgroundType: "none",
+    color: { value: "#757575", unit: "hex" },
+    smallFractions: false,
+    digitsFontSize: { value: 18, unit: "px" },
+    wrapOldPrice: false,
+    digitsFontWeight: { value: 400 },
+    labelFontSize: { value: 12, unit: "px" }
+  },
+  radiobutton: {
+    activeColor: { value: "#000000", unit: "hex" },
+    color: { value: "#aaaaaa66", unit: "hex" }
+  },
+  activePriceBlock: {
+    backgroundColor: { value: "#C9C9C9", unit: "hex" },
+    color: { value: "#000000", unit: "hex" }
+  },
+  offerBadge: {
+    backgroundColor: { value: "#DEDEDE", unit: "hex" },
+    borderColor: { value: "#DEDEDE", unit: "hex" }
+  }
+};
+var planPickerManifest = {
+  ...base,
+  id: "Plans" /* PlanPicker */,
+  name: "Plans",
+  description: "Plans container with plan cards",
+  category: "paywall",
+  searchText: "plans, plan picker, pricing, subscription",
+  props: {
+    defaultPlan: element("Default plan", ["Plan" /* Plan */], { scope: "children" }),
+    required: bool("Required"),
+    expandLabel: text("Expand label"),
+    billing: bool("FunnelFox Billing", {
+      advanced: true,
+      description: "Plans take their prices from FunnelFox Billing price points."
+    })
+  },
+  styles: {
+    container: container({ extra: { gap: { ...S.num(), themeDefault: "option.gap" } } }),
+    plan: styleGroup(PLAN_FIELDS2, { label: "Plan" }),
+    activePlan: styleGroup(ACTIVE_PLAN_FIELDS2, { label: "Active plan" }),
+    badge: styleGroup(BADGE_FIELDS2, { optional: true, label: "Badge" }),
+    priceBlock: styleGroup(PRICE_BLOCK_FIELDS2, { optional: true, label: "Interval price" }),
+    activePriceBlock: styleGroup(ACTIVE_PRICE_BLOCK_FIELDS2, {
+      optional: true,
+      label: "Active interval price"
+    }),
+    radiobutton: styleGroup(RADIOBUTTON_FIELDS2, { optional: true, label: "Radio button" })
+  },
+  capabilities: {
+    writable: { value: "plan" },
+    children: ["Plan" /* Plan */],
+    privileged: ["offers"]
+  },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "PlanPickerComposite",
+      label: "Subscription Plan Picker (composite)",
+      description: "Plans container with detailed plan cards (title, price, features)",
+      searchText: "plans, plan picker, subscription",
+      nodeId: "plans-1",
+      props: { defaultPlan: "plan-2", required: true },
+      styles: {
+        container: {
+          gap: { value: 12, unit: "px" }
+        },
+        plan: {
+          borderColor: { value: "#11111114", unit: "hex" }
+        },
+        activePlan: {},
+        badge: {
+          fontSize: { value: 16, unit: "px" }
+        },
+        priceBlock: {
+          backgroundColor: { value: "#aaaaaa66", unit: "hex" },
+          backgroundType: "none",
+          digitsFontSize: { value: 14, unit: "px" },
+          wrapOldPrice: true,
+          smallFractions: false
+        },
+        radiobutton: {
+          activeColor: { value: "#f8545d", unit: "hex" },
+          color: { value: "#aaaaaa66", unit: "hex" }
+        }
+      },
+      children: [
+        {
+          id: "plan-1",
+          type: "Plan",
+          customId: "plan-cid-1",
+          props: {
+            title: "1-Week plan",
+            currency: "USD",
+            price: "$5.53 billed weekly",
+            oldPrice: "",
+            priceBlock: { price: "$0.79", oldPrice: "", label: "per day", period: "day" },
+            radiobutton: false,
+            badge: ""
+          },
+          styles: {
+            plan: {},
+            activePlan: {},
+            container: {}
+          },
+          children: [
+            {
+              id: "list-1",
+              type: "List",
+              props: {
+                items: [
+                  {
+                    text: "24/7 customer support",
+                    marker: { type: "text", value: "\u{1F4AC}" }
+                  },
+                  {
+                    text: "Money-back guarantee",
+                    marker: { type: "text", value: "\u{1F4AF}" }
+                  },
+                  {
+                    text: "Cancel anytime",
+                    marker: { type: "text", value: "\u270B" }
+                  }
+                ]
+              },
+              styles: {
+                container: {
+                  rowGap: { value: 8, unit: "px" },
+                  columnGap: { value: 16, unit: "px" }
+                },
+                markerContainer: {
+                  verticalAlign: { value: "baseline" }
+                },
+                markerText: {
+                  fontSize: { value: 16, unit: "px" },
+                  fontWeight: { value: 400 }
+                },
+                markerImage: {
+                  objectFit: { value: "cover" },
+                  width: { value: 24, unit: "px" }
+                },
+                value: {
+                  fontSize: { value: 16, unit: "px" },
+                  fontWeight: { value: 400 },
+                  lineHeight: { value: 1.5, unit: "em" },
+                  textAlign: { value: "left" }
+                }
+              }
+            },
+            {
+              type: "Button",
+              id: "button-1",
+              props: {
+                text: "Get Your Plan",
+                action: {
+                  type: "navigate",
+                  payload: { type: "const", value: null }
+                }
+              },
+              styles: {
+                button: {},
+                container: {
+                  position: { value: "static" },
+                  spacingBottom: void 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          id: "plan-2",
+          type: "Plan",
+          customId: "plan-cid-2",
+          props: {
+            title: "1-Month plan",
+            currency: "USD",
+            price: "$17.99 billed monthly",
+            oldPrice: "",
+            priceBlock: { price: "$0.58", oldPrice: "", label: "per day", period: "day" },
+            radiobutton: false,
+            badge: "Great value"
+          },
+          styles: {
+            plan: {},
+            activePlan: {},
+            container: {}
+          },
+          children: [
+            {
+              id: "list-2",
+              type: "List",
+              props: {
+                items: [
+                  {
+                    text: "24/7 customer support",
+                    marker: { type: "text", value: "\u{1F4AC}" }
+                  },
+                  {
+                    text: "Money-back guarantee",
+                    marker: { type: "text", value: "\u{1F4AF}" }
+                  },
+                  {
+                    text: "Cancel anytime",
+                    marker: { type: "text", value: "\u270B" }
+                  }
+                ]
+              },
+              styles: {
+                container: {
+                  rowGap: { value: 8, unit: "px" },
+                  columnGap: { value: 16, unit: "px" }
+                },
+                markerContainer: {
+                  verticalAlign: { value: "baseline" }
+                },
+                markerText: {
+                  fontSize: { value: 16, unit: "px" },
+                  fontWeight: { value: 400 }
+                },
+                markerImage: {
+                  objectFit: { value: "cover" },
+                  width: { value: 24, unit: "px" }
+                },
+                value: {
+                  fontSize: { value: 16, unit: "px" },
+                  fontWeight: { value: 400 },
+                  lineHeight: { value: 1.5, unit: "em" },
+                  textAlign: { value: "left" }
+                }
+              }
+            },
+            {
+              type: "Button",
+              id: "button-2",
+              props: {
+                text: "Get Your Plan",
+                action: {
+                  type: "navigate",
+                  payload: { type: "const", value: null }
+                }
+              },
+              styles: {
+                button: {},
+                container: {
+                  position: { value: "static" },
+                  spacingBottom: void 0
+                }
+              }
+            }
+          ]
+        },
+        {
+          id: "plan-3",
+          type: "Plan",
+          customId: "plan-cid-3",
+          props: {
+            title: "Annual Plan",
+            currency: "USD",
+            price: "$29.99 billed annually",
+            oldPrice: "",
+            priceBlock: { price: "$0.33", oldPrice: "", label: "per day", period: "day" },
+            radiobutton: false
+          },
+          styles: {
+            plan: {},
+            activePlan: {},
+            container: {}
+          },
+          children: [
+            {
+              id: "list-3",
+              type: "List",
+              props: {
+                items: [
+                  {
+                    text: "24/7 customer support",
+                    marker: { type: "text", value: "\u{1F4AC}" }
+                  },
+                  {
+                    text: "Money-back guarantee",
+                    marker: { type: "text", value: "\u{1F4AF}" }
+                  },
+                  {
+                    text: "Cancel anytime",
+                    marker: { type: "text", value: "\u270B" }
+                  }
+                ]
+              },
+              styles: {
+                container: {
+                  rowGap: { value: 8, unit: "px" },
+                  columnGap: { value: 16, unit: "px" }
+                },
+                markerContainer: {
+                  verticalAlign: { value: "baseline" }
+                },
+                markerText: {
+                  fontSize: { value: 16, unit: "px" },
+                  fontWeight: { value: 400 }
+                },
+                markerImage: {
+                  objectFit: { value: "cover" },
+                  width: { value: 24, unit: "px" }
+                },
+                value: {
+                  fontSize: { value: 16, unit: "px" },
+                  fontWeight: { value: 400 },
+                  lineHeight: { value: 1.5, unit: "em" },
+                  textAlign: { value: "left" }
+                }
+              }
+            },
+            {
+              type: "Button",
+              id: "button-3",
+              props: {
+                text: "Get Your Plan",
+                action: {
+                  type: "navigate",
+                  payload: { type: "const", value: null }
+                }
+              },
+              styles: {
+                button: {},
+                container: {
+                  position: { value: "static" },
+                  spacingBottom: void 0
+                }
+              }
+            }
+          ]
+        }
+      ],
+      preview: false
+    },
+    {
+      id: "PlanPickerSimple",
+      label: "Subscription Plan Picker (simple)",
+      description: "Plans container with compact plan cards",
+      searchText: "plans, plan picker, subscription",
+      nodeId: "plans-1",
+      props: { defaultPlan: "plan-2", required: true },
+      styles: SIMPLE_PRESET_STYLES,
+      children: [
+        {
+          id: "plan-1",
+          type: "Plan",
+          customId: "plan-cid-1",
+          props: {
+            title: "1-Week Plan",
+            currency: "USD",
+            price: "$5.59 now, then auto-renews $11.19 every week",
+            oldPrice: "",
+            priceBlock: { price: "$5.59", oldPrice: "", label: "$11.19", period: "day" },
+            radiobutton: true,
+            offerBadge: "50% intro discount",
+            badge: ""
+          },
+          styles: {
+            plan: {},
+            activePlan: {},
+            container: {}
+          },
+          children: []
+        },
+        {
+          id: "plan-2",
+          type: "Plan",
+          customId: "plan-cid-2",
+          props: {
+            title: "1-Month Plan",
+            currency: "USD",
+            price: "$12.49 now, then auto-renews $24.99 every month",
+            oldPrice: "",
+            priceBlock: { price: "$12.49", oldPrice: "", label: "$24.99", period: "month" },
+            radiobutton: true,
+            offerBadge: "50% intro discount",
+            badge: "Hot offer"
+          },
+          styles: {
+            plan: {},
+            activePlan: {},
+            container: {}
+          },
+          children: []
+        },
+        {
+          id: "plan-3",
+          type: "Plan",
+          customId: "plan-cid-3",
+          props: {
+            title: "3-Months Plan",
+            currency: "USD",
+            price: "$24.49 now, then auto-renews $49.99 every 3 months",
+            oldPrice: "",
+            priceBlock: { price: "$24.49", oldPrice: "", label: "$49.99", period: "month" },
+            radiobutton: true,
+            offerBadge: "50% intro discount",
+            badge: ""
+          },
+          styles: {
+            plan: {},
+            activePlan: {},
+            container: {}
+          },
+          children: []
+        }
+      ],
+      preview: false
+    },
+    {
+      id: "BillingPlanPicker",
+      label: "Billing Plan Picker",
+      description: "Plans with prices from your Billing price points",
+      searchText: "plans, plan picker, billing, price point, subscription",
+      nodeId: "plans-1",
+      requires: ["billing"],
+      props: { defaultPlan: "plan-2", required: true, billing: true },
+      styles: SIMPLE_PRESET_STYLES,
+      children: [
+        {
+          id: "plan-1",
+          type: "Plan",
+          customId: "plan-cid-1",
+          props: {
+            title: "1-Week Plan",
+            currency: "USD",
+            price: "{{trial_price}} now, then auto-renews {{price}} every {{period}}",
+            oldPrice: "",
+            priceBlock: { price: "", oldPrice: "", label: "", period: "day" },
+            radiobutton: true,
+            offerBadge: "{{discount}}% intro discount",
+            badge: "",
+            billing: {
+              pricePoint: "",
+              mainPrice: "trial",
+              label: "",
+              oldPrice: { mode: "off", text: "" }
+            }
+          },
+          styles: {
+            plan: {},
+            activePlan: {},
+            container: {}
+          },
+          children: []
+        },
+        {
+          id: "plan-2",
+          type: "Plan",
+          customId: "plan-cid-2",
+          props: {
+            title: "1-Month Plan",
+            currency: "USD",
+            price: "{{trial_price}} now, then auto-renews {{price}} every {{period}}",
+            oldPrice: "",
+            priceBlock: { price: "", oldPrice: "", label: "", period: "day" },
+            radiobutton: true,
+            offerBadge: "{{discount}}% intro discount",
+            badge: "Hot offer",
+            billing: {
+              pricePoint: "",
+              mainPrice: "trial",
+              label: "",
+              oldPrice: { mode: "off", text: "" }
+            }
+          },
+          styles: {
+            plan: {},
+            activePlan: {},
+            container: {}
+          },
+          children: []
+        },
+        {
+          id: "plan-3",
+          type: "Plan",
+          customId: "plan-cid-3",
+          props: {
+            title: "3-Months Plan",
+            currency: "USD",
+            price: "{{trial_price}} now, then auto-renews {{price}} every {{period}}",
+            oldPrice: "",
+            priceBlock: { price: "", oldPrice: "", label: "", period: "day" },
+            radiobutton: true,
+            offerBadge: "{{discount}}% intro discount",
+            badge: "",
+            billing: {
+              pricePoint: "",
+              mainPrice: "full",
+              label: "",
+              oldPrice: { mode: "off", text: "" }
+            }
+          },
+          styles: {
+            plan: {},
+            activePlan: {},
+            container: {}
+          },
+          children: []
+        }
+      ],
+      preview: false
+    }
+  ],
+  inspector: {
+    props: "override",
+    styles: "generic",
+    reason: "toggles fan out priceBlock/radiobutton to child plans"
+  }
+};
 
 // ../../packages/common/src/constants/traffic.ts
 var TrafficType = /* @__PURE__ */ ((TrafficType2) => {
@@ -16076,20 +19956,37 @@ var TrafficType = /* @__PURE__ */ ((TrafficType2) => {
   return TrafficType2;
 })(TrafficType || {});
 
+// ../../packages/common/src/constants/subscription-status.ts
+var SubscriptionDisplayStatus = /* @__PURE__ */ ((SubscriptionDisplayStatus2) => {
+  SubscriptionDisplayStatus2["Active"] = "active";
+  SubscriptionDisplayStatus2["Trialing"] = "trialing";
+  SubscriptionDisplayStatus2["CancellationScheduled"] = "cancellation_scheduled";
+  SubscriptionDisplayStatus2["Paused"] = "paused";
+  SubscriptionDisplayStatus2["Expired"] = "expired";
+  SubscriptionDisplayStatus2["NotFound"] = "not_found";
+  return SubscriptionDisplayStatus2;
+})(SubscriptionDisplayStatus || {});
+var SubscriptionPresence = /* @__PURE__ */ ((SubscriptionPresence2) => {
+  SubscriptionPresence2["Found"] = "found";
+  SubscriptionPresence2["NotFound"] = "not_found";
+  return SubscriptionPresence2;
+})(SubscriptionPresence || {});
+
 // ../../packages/common/src/constants/index.ts
 var AuthProvider = /* @__PURE__ */ ((AuthProvider2) => {
   AuthProvider2["Firebase"] = "firebase";
   AuthProvider2["Supabase"] = "supabase";
   return AuthProvider2;
 })(AuthProvider || {});
-var PaymentProvider = /* @__PURE__ */ ((PaymentProvider3) => {
-  PaymentProvider3["Stripe"] = "stripe";
-  PaymentProvider3["Primer"] = "primer";
-  PaymentProvider3["Paddle"] = "paddle";
-  PaymentProvider3["Paypal"] = "paypal";
-  PaymentProvider3["Solidgate"] = "solidgate";
-  PaymentProvider3["FastSpring"] = "fastspring";
-  return PaymentProvider3;
+var PaymentProvider = /* @__PURE__ */ ((PaymentProvider2) => {
+  PaymentProvider2["Stripe"] = "stripe";
+  PaymentProvider2["Primer"] = "primer";
+  PaymentProvider2["Paddle"] = "paddle";
+  PaymentProvider2["Paypal"] = "paypal";
+  PaymentProvider2["Solidgate"] = "solidgate";
+  PaymentProvider2["FastSpring"] = "fastspring";
+  PaymentProvider2["Zotlo"] = "zotlo";
+  return PaymentProvider2;
 })(PaymentProvider || {});
 var BACKEND_PAYMENT_PROVIDER = {
   ["primer" /* Primer */]: "billing"
@@ -16111,14 +20008,2173 @@ var AuthorizationProvider = /* @__PURE__ */ ((AuthorizationProvider2) => {
   AuthorizationProvider2["Apple"] = "apple";
   return AuthorizationProvider2;
 })(AuthorizationProvider || {});
-var OAuthProvider = /* @__PURE__ */ ((OAuthProvider2) => {
-  OAuthProvider2["Facebook"] = "facebook";
-  OAuthProvider2["Google"] = "google";
-  OAuthProvider2["Apple"] = "apple";
-  return OAuthProvider2;
-})(OAuthProvider || {});
 
-// ../../packages/common/src/constants/browsers.ts
+// ../../packages/common/src/elements/manifests/checkout.ts
+var PAYMENT_METHOD_TYPES = Object.values(PaymentMethodType);
+var PAYMENT_PROVIDERS = Object.values(PaymentProvider);
+var CHECKOUT_ACTION_PATHS = ["successAction", "cancelAction", "failActions.*.action"];
+var checkoutManifest = {
+  ...base,
+  id: "Checkout" /* Checkout */,
+  name: "Checkout",
+  description: "Payment form with one or more payment methods (card, wallets, PayPal, Paddle, FastSpring).",
+  category: "paywall",
+  searchText: "checkout, payment, card, apple pay, google pay, paypal",
+  props: {
+    // Method items have no `id` field; identity is the (type, provider) pair, which `itemId` can't express.
+    methods: list(
+      "Payment methods",
+      {
+        enabled: bool("Enabled"),
+        type: select("Method", PAYMENT_METHOD_TYPES),
+        provider: select("Provider", PAYMENT_PROVIDERS),
+        caption: text("Caption"),
+        fallback: bool("Fallback method", { advanced: true }),
+        config: group("Method settings", {
+          image: image("Icon", { i18n: false }),
+          bullets: scalarList("Bullets", text("Bullet")),
+          footerText: text("Footer text"),
+          buttonText: text("Button text"),
+          buttonPrefix: text("Button prefix"),
+          cardNumberInputLabel: text("Card number label"),
+          totalLabel: text("Total label"),
+          emailLabel: text("Email label"),
+          emailPlaceholder: text("Email placeholder"),
+          emailInvalidMessage: text("Invalid email message"),
+          nameLabel: text("Name label"),
+          namePlaceholder: text("Name placeholder"),
+          nameInvalidMessage: text("Invalid name message"),
+          taxIdLabel: text("Tax id label"),
+          taxIdPlaceholder: text("Tax id placeholder"),
+          taxIdInvalidMessage: text("Invalid tax id message"),
+          qrHintText: text("QR code hint"),
+          waitingMessage: text("Waiting message"),
+          absorbIof: bool("Absorb IOF tax"),
+          iofDisclosure: text("IOF disclosure"),
+          iofAbsorbedDisclosure: text("IOF disclosure (absorbed)"),
+          termsLinkText: text("Terms link text"),
+          expiresAfterSeconds: num("Expires after (seconds)", { nullable: true }),
+          cssStyles: text("Custom CSS", { i18n: false, advanced: true, format: "multiline" }),
+          showTryAgainButton: bool("Show try again"),
+          showCardholderName: bool("Show cardholder name"),
+          showOutsideSafari: bool("Show outside Safari"),
+          checkoutId: id("Checkout id"),
+          mode: select("Mode", ["popup", "embedded"]),
+          isUpsell: bool("Upsell"),
+          style: json("Button style", { advanced: true })
+        })
+      },
+      { itemLabel: "Method", reorderable: true, required: true }
+    ),
+    taxVariables: group("Variables", {
+      exclusiveText: multiline("Tax excluded"),
+      inclusiveText: multiline("Tax included"),
+      fallbackText: multiline("Not collecting tax")
+    }),
+    providers: json("Provider configuration", {
+      actionPaths: PAYMENT_PROVIDERS.flatMap(
+        (p) => CHECKOUT_ACTION_PATHS.map((a) => `${p}.config.${a}`)
+      )
+    })
+  },
+  styles: {
+    container: container({ extra: { accentColor: S.color("app.colorPrimary") } }),
+    accordion: styleGroup(
+      {
+        gap: S.num(),
+        backgroundColor: S.color(),
+        borderColor: S.color(),
+        borderRadius: S.num(),
+        borderWidth: S.num(),
+        color: S.color(),
+        shadowOffsetX: S.num(),
+        shadowOffsetY: S.num(),
+        shadowBlurRadius: S.num(),
+        shadowSpreadRadius: S.num(),
+        shadowColor: S.color(),
+        keepStylesWithSingleMethod: S.bool()
+      },
+      { optional: true, label: "Accordion" }
+    ),
+    button: buttonGroup(),
+    errors: styleGroup({ color: S.color(), bgColor: S.color() }, { label: "Errors" }),
+    couponInput: styleGroup(
+      { ...inputFieldStyle(), buttonTextColor: S.color("text.color") },
+      { base: "input", label: "Coupon input" }
+    )
+  },
+  capabilities: { writable: { value: "json", internal: true }, privileged: ["payments"] },
+  ssr: "client",
+  presets: [
+    { id: "Checkout", label: "Checkout" }
+  ],
+  inspector: {
+    props: "override",
+    styles: "override",
+    reason: "provider/method matrix editors; styles branch on session vs form mode"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/text.ts
+var TEXT_DECORATION_VALUES = [
+  "none",
+  "underline",
+  "overline",
+  "line-through",
+  "inherit"
+];
+var textManifest = {
+  ...base,
+  id: "Text" /* Text */,
+  name: "Text",
+  description: "Heading or paragraph text block with optional inline formatting.",
+  category: "typography",
+  searchText: "text, heading, title, subtitle, paragraph, h1, h2, copy",
+  props: {
+    type: select(
+      "Type",
+      [
+        { value: "h1", label: "Title" },
+        { value: "h2", label: "Subtitle" },
+        { value: "paragraph", label: "Paragraph" }
+      ],
+      { ui: "segment", required: true }
+    ),
+    content: richtext("Content", { summary: true, hidden: true, required: true }),
+    contentType: select("Content type", ["text", "html"], {
+      hidden: true,
+      required: true,
+      description: '"html" allows inline tags only (<strong> <em> <s> <u> <a> <span> <br>); color is the only CSS property allowed in style attributes.'
+    }),
+    animation: select("Animation", ["off", "slow", "medium", "fast", "rapid"], { ui: "dropdown" })
+  },
+  styles: {
+    container: container({ optional: true }),
+    paragraph: styleGroup(textBlock(), {
+      base: "paragraph",
+      optional: true,
+      label: "Paragraph",
+      when: { prop: "type", eq: "paragraph" }
+    }),
+    h1: styleGroup(textBlock(), {
+      base: "h1",
+      optional: true,
+      label: "Title",
+      when: { prop: "type", eq: "h1" }
+    }),
+    h2: styleGroup(textBlock(), {
+      base: "h2",
+      optional: true,
+      label: "Subtitle",
+      when: { prop: "type", eq: "h2" }
+    }),
+    // No `type` option selects h3, but the factory seeds this group, so stored elements carry it.
+    h3: styleGroup(textBlock(), { optional: true, label: "H3" }),
+    link: styleGroup(
+      {
+        color: S.color(),
+        fontWeight: S.fontWeight(),
+        textDecoration: S.enum(TEXT_DECORATION_VALUES)
+      },
+      { base: "link", optional: true, label: "Links" }
+    )
+  },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "h1",
+      label: "Title",
+      searchText: "Heading, H1, text, title",
+      props: { content: "Title", contentType: "text", type: "h1" },
+      preview: {
+        props: { content: "H1 Heading", contentType: "text", type: "h1" },
+        styles: {
+          h1: {
+            color: { value: "#fff", unit: "hex" }
+          }
+        }
+      }
+    },
+    {
+      id: "h2",
+      label: "Subtitle",
+      searchText: "Heading, H2, text, subtitle",
+      props: { content: "Subtitle", contentType: "text", type: "h2" },
+      preview: {
+        type: "Text",
+        props: { content: "H2 Heading", contentType: "text", type: "h2" },
+        styles: {
+          h2: {
+            color: { value: "#fff", unit: "hex" }
+          }
+        }
+      }
+    },
+    {
+      id: "paragraph",
+      label: "Text",
+      searchText: "text, paragraph, p",
+      preview: {
+        type: "Text",
+        props: { content: "Paragraph text", contentType: "text", type: "paragraph" },
+        styles: {
+          paragraph: {
+            color: { value: "#fff", unit: "hex" }
+          }
+        }
+      }
+    },
+    {
+      id: "rich-text",
+      label: "Rich Text",
+      description: "Text element with HTML formatting (bold, italic, links)",
+      searchText: "text, rich, html",
+      props: { type: "paragraph", content: "<strong>Bold</strong> <em>Italic</em>", contentType: "html" },
+      preview: true
+    }
+  ],
+  inspector: { props: "generic", styles: "generic" }
+};
+
+// ../../packages/common/src/elements/manifests/image.ts
+var OBJECT_FIT_VALUES = ["contain", "fill", "cover"];
+var imageManifest = {
+  ...base,
+  id: "Image" /* Image */,
+  name: "Image",
+  description: "Static image with adjustable fit, alignment, and roundness.",
+  category: "media",
+  searchText: "image, picture, photo, media, img",
+  props: {
+    url: image("URL", { nullable: true, required: true }),
+    alt: text("Alt text"),
+    // The asset's natural pixel size, written by the asset picker; display size is `styles.image`.
+    width: num("Width", { hidden: true }),
+    height: num("Height", { hidden: true })
+  },
+  styles: {
+    container: container({ optional: true }),
+    image: styleGroup(
+      {
+        opacity: S.num({ stored: "value" }),
+        align: S.textAlign(),
+        borderRadius: S.num(),
+        height: S.num(),
+        width: S.num(),
+        objectFit: S.enum(OBJECT_FIT_VALUES)
+      },
+      { base: "image", optional: true, label: "Image" }
+    )
+  },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "image",
+      label: "Image",
+      searchText: "media, image, img, picture",
+      preview: {
+        props: { url: "https://assets.fnlfx.com/01HZKT5JYS87X9E0CNH9TNCEQ8/FiAR2J.webp" },
+        styles: {
+          container: {},
+          image: {
+            borderRadius: { value: 8, unit: "px" },
+            height: { value: 132, unit: "px" },
+            width: { value: 100, unit: "%" }
+          }
+        }
+      }
+    }
+  ],
+  inspector: {
+    props: "normalized",
+    styles: "generic",
+    reason: "asset picker writes url+width+height together; width/height have no standalone control"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/video.ts
+var OBJECT_FIT_VALUES2 = ["contain", "fill", "cover"];
+var videoManifest = {
+  ...base,
+  id: "Video" /* Video */,
+  name: "Video",
+  description: "Embedded video file with adjustable fit and roundness.",
+  category: "media",
+  searchText: "video, media, mp4, webm, movie, clip",
+  props: {
+    url: video("URL", { nullable: true, required: true })
+  },
+  styles: {
+    container: container({ optional: true }),
+    video: styleGroup(
+      {
+        opacity: S.num({ stored: "value" }),
+        borderRadius: S.num(),
+        height: S.num(),
+        width: S.num(),
+        objectFit: S.enum(OBJECT_FIT_VALUES2)
+      },
+      { optional: true, label: "Video" }
+    )
+  },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "video",
+      label: "Video",
+      searchText: "media, video, mp4, webm, movie, clip",
+      preview: {
+        props: { url: null },
+        styles: {
+          container: {},
+          video: {
+            borderRadius: { value: 8, unit: "px" },
+            height: { value: 132, unit: "px" },
+            width: { value: 100, unit: "%" }
+          }
+        }
+      }
+    }
+  ],
+  inspector: { props: "generic", styles: "generic" }
+};
+
+// ../../packages/common/src/elements/manifests/lottie.ts
+var OBJECT_FIT_VALUES3 = ["contain", "fill", "cover"];
+var URL_LOTTIE_WASM = "https://cdn.fnlfx.com/vendor-libs/dotlottie-player@0.74.0.wasm";
+var lottieManifest = {
+  ...base,
+  id: "Lottie" /* Lottie */,
+  name: "Lottie",
+  description: "Lottie/dotLottie animation player.",
+  category: "media",
+  searchText: "lottie, animation, json, dotlottie, motion, lottiefiles, media",
+  props: {
+    url: lottieFile("URL", { nullable: true, required: true }),
+    loop: bool("Loop"),
+    speed: num("Speed"),
+    // Auto-generated WebP render of the animation's first frame.
+    poster: image("Poster", { hidden: true })
+  },
+  styles: {
+    container: container({ optional: true }),
+    lottie: styleGroup(
+      {
+        opacity: S.num({ stored: "value" }),
+        align: S.textAlign(),
+        height: S.num(),
+        width: S.num(),
+        objectFit: S.enum(OBJECT_FIT_VALUES3)
+      },
+      { optional: true, label: "Lottie" }
+    )
+  },
+  assets: [URL_LOTTIE_WASM],
+  ssr: "hydrate",
+  // No `searchText` here: it lives on the Media & Display ref in `PALETTE_TREE`, because a preset
+  // value would also reach the row's "All" copy, which has none.
+  presets: [
+    {
+      id: "lottie",
+      label: "Lottie",
+      preview: {
+        props: { url: null, loop: true, speed: 1 },
+        styles: {
+          container: {},
+          lottie: { height: { value: 132, unit: "px" }, width: { value: 100, unit: "%" } }
+        }
+      }
+    }
+  ],
+  inspector: {
+    props: "normalized",
+    styles: "generic",
+    reason: "asset picker writes url+poster together on select and clear; poster has no standalone control"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/raw.ts
+var htmlManifest = {
+  ...base,
+  id: "Raw" /* Html */,
+  name: "Raw HTML",
+  description: "Custom HTML, CSS, and JS embedded directly into the screen.",
+  category: "other",
+  searchText: "html, raw, code, embed, script",
+  props: {
+    __html: html("HTML", { summary: true, required: true }),
+    preserveFormatting: bool("Preserve Formatting", {
+      description: "Keep original styles, line breaks, and structure from word processors on paste (RTF-like content)."
+    })
+  },
+  styles: {
+    container: container()
+  },
+  ssr: "static",
+  presets: [
+    { id: "raw-html", label: "Raw HTML", searchText: "html, raw, code" }
+  ],
+  inspector: {
+    props: "override",
+    styles: "generic",
+    reason: "bespoke CodeEditor + expand-to-modal, not a generic text control"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/spinner.ts
+var spinnerManifest = {
+  ...base,
+  id: "Spinner" /* Spinner */,
+  name: "Spinner",
+  description: "Small spinning loading indicator.",
+  category: "loaders",
+  searchText: "spinner, loading, loader, progress",
+  props: {},
+  styles: {
+    container: container(),
+    spinner: styleGroup(
+      {
+        color: S.color(),
+        fill: S.color(),
+        size: S.num(),
+        align: S.textAlign()
+      },
+      { label: "Icon" }
+    )
+  },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "Spinner",
+      label: "Spinner",
+      preview: {
+        type: "Spinner",
+        props: {},
+        styles: {
+          container: {},
+          spinner: {
+            size: { value: 40, unit: "px" },
+            align: { value: "center" },
+            fill: { unit: "hex", value: "#eee" },
+            color: { value: "#5985ff", unit: "hex" }
+          }
+        }
+      }
+    }
+  ],
+  inspector: { props: "generic", styles: "generic" }
+};
+
+// ../../packages/common/src/elements/manifests/loader.ts
+var loaderManifest = {
+  ...base,
+  id: "Loader" /* Loader */,
+  name: "Loader",
+  description: "Linear or circular progress loader with optional percent readout and actions.",
+  category: "loaders",
+  searchText: "loader, loading, progress, processing, bar",
+  props: {
+    type: select("Type", ["linear", "circular"], { ui: "segment", default: "linear" }),
+    duration: duration("Duration", { min: 0, max: 100, required: true }),
+    action: action("Complete action", NAV_ACTIONS, {
+      nullable: true,
+      description: "Action to perform when the loader is complete."
+    }),
+    progressAction: action("Progress action", NAV_ACTIONS, {
+      nullable: true,
+      description: "Action to perform during the progress."
+    }),
+    showPercent: bool("Show percent", { required: true })
+  },
+  styles: {
+    container: container(),
+    percentText: styleGroup(
+      {
+        color: { ...S.color(), themeDefault: "loader.colorText" },
+        fontSize: S.fontSize(),
+        fontWeight: S.fontWeight()
+      },
+      { label: "Text" }
+    ),
+    loader: styleGroup(
+      {
+        colorStart: S.color(),
+        colorEnd: S.color(),
+        colorBg: S.color(),
+        // `neq`, not `eq: 'linear'`: `type` is optional and an unset type renders as linear.
+        borderRadius: { ...S.num(), when: { prop: "type", neq: "circular" } },
+        height: S.num(),
+        circleWidth: { ...S.num(), when: { prop: "type", eq: "circular" } }
+      },
+      { base: "loader", label: "Loader" }
+    )
+  },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "loader-default",
+      label: "Loader",
+      searchText: "loader, loading, spinner, progress",
+      preview: {
+        props: {
+          action: null,
+          duration: { value: 6, unit: "s" },
+          showPercent: true
+        },
+        styles: {
+          container: {},
+          loader: {
+            colorBg: { unit: "hex", value: "#eee" },
+            colorStart: { value: "#5985ff", unit: "hex" },
+            colorEnd: { value: "#5985ff", unit: "hex" }
+          },
+          percentText: {
+            color: { value: "#fff", unit: "hex" },
+            fontSize: { value: 16, unit: "px" },
+            fontWeight: { value: 500 }
+          }
+        }
+      }
+    },
+    {
+      id: "loader-circle",
+      label: "Loader Circular",
+      description: "Circular progress bar loader",
+      searchText: "loader, loading, spinner, progress",
+      props: {
+        action: null,
+        type: "circular",
+        duration: { value: 6, unit: "s" },
+        showPercent: true
+      },
+      preview: {
+        props: {
+          action: null,
+          type: "circular",
+          duration: { value: 6, unit: "s" },
+          showPercent: true
+        },
+        styles: {
+          container: {},
+          loader: {
+            colorBg: { value: "#ffffff01", unit: "hex" },
+            colorStart: { value: "#5985ff", unit: "hex" },
+            colorEnd: { value: "#5985ff", unit: "hex" },
+            height: { value: 12, unit: "px" }
+          },
+          percentText: {
+            color: { value: "#fff", unit: "hex" },
+            fontSize: { value: 16, unit: "px" },
+            fontWeight: { value: 500 }
+          }
+        }
+      }
+    }
+  ],
+  inspector: { props: "generic", styles: "generic" }
+};
+
+// ../../packages/common/src/elements/manifests/list.ts
+var JUSTIFY_VALUES = ["start", "center", "end"];
+var VERTICAL_ALIGN_VALUES = ["baseline", "middle", "bottom"];
+var OBJECT_FIT_VALUES4 = ["contain", "fill", "cover"];
+var marker = variant(
+  "Marker",
+  "type",
+  {
+    text: { label: "Symbol", fields: { value: text("Symbol", { required: true }) } },
+    image: {
+      label: "Image",
+      fields: {
+        src: image("Image", { required: true }),
+        width: num("Width", { hidden: true }),
+        height: num("Height", { hidden: true })
+      }
+    },
+    iterator: { label: "Number", fields: {} },
+    // Not offered by the Marker control; only the Bullet List preset inserts it.
+    disc: { label: "Disc", fields: {} }
+  },
+  // Marker symbols and images aren't copy: enabling i18n would add translation keys for them.
+  { i18n: false }
+);
+var listManifest = {
+  ...base,
+  id: "List" /* List */,
+  name: "List",
+  description: "Bulleted, numbered, or custom-marker list of text items.",
+  category: "typography",
+  searchText: "list, bullet, numbered, ul, ol",
+  props: {
+    items: list(
+      "Items",
+      {
+        id: id("Id", { hidden: true }),
+        text: multiline("Text", { required: true }),
+        marker
+      },
+      { itemLabel: "Item", min: 1, required: true }
+    )
+  },
+  styles: {
+    container: container({
+      optional: true,
+      extra: {
+        rowGap: S.num(),
+        columnGap: S.num(),
+        justify: S.enum(JUSTIFY_VALUES)
+      }
+    }),
+    value: styleGroup(
+      {
+        color: S.color(),
+        fontFamily: S.fontFamily(),
+        fontSize: S.fontSize(),
+        fontWeight: S.fontWeight(),
+        lineHeight: S.num()
+      },
+      { base: "paragraph", optional: true, label: "Text" }
+    ),
+    markerContainer: styleGroup(
+      {
+        verticalAlign: S.enum(VERTICAL_ALIGN_VALUES)
+      },
+      { optional: true, label: "Marker Container" }
+    ),
+    // `fontFamily` is missing from `ElementListStyles['markerText']`, but the Marker Text panel writes it.
+    markerText: styleGroup(
+      {
+        color: S.color(),
+        fontFamily: S.fontFamily(),
+        fontSize: S.fontSize(),
+        fontWeight: S.fontWeight(),
+        lineHeight: S.num()
+      },
+      { base: "paragraph", optional: true, label: "Marker Text" }
+    ),
+    markerImage: styleGroup(
+      {
+        opacity: S.num({ stored: "value" }),
+        align: S.textAlign(),
+        borderRadius: S.num(),
+        height: S.num(),
+        width: S.num(),
+        objectFit: S.enum(OBJECT_FIT_VALUES4)
+      },
+      { optional: true, label: "Marker Image" }
+    )
+  },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "num-list",
+      label: "Numbered List",
+      searchText: "list, ul, ol, numbered, numeric",
+      props: {
+        items: [
+          {
+            id: "tpl_num_1",
+            text: "Item 1",
+            marker: { type: "iterator" }
+          },
+          {
+            id: "tpl_num_2",
+            text: "Item 2",
+            marker: { type: "iterator" }
+          }
+        ]
+      },
+      preview: {
+        props: {
+          items: [
+            {
+              text: "Item 1",
+              marker: { type: "iterator" }
+            },
+            {
+              text: "Item 2",
+              marker: { type: "iterator" }
+            }
+          ]
+        },
+        styles: {
+          container: {
+            columnGap: { value: 4, unit: "px" },
+            align: { value: "center" }
+          }
+        }
+      }
+    },
+    {
+      id: "bullet-list",
+      label: "Bullet List",
+      searchText: "list, ul, ol",
+      props: {
+        items: [
+          {
+            id: "tpl_bul_1",
+            text: "Item 1",
+            marker: { type: "disc" }
+          },
+          {
+            id: "tpl_bul_2",
+            text: "Item 2",
+            marker: { type: "disc" }
+          }
+        ]
+      },
+      preview: {
+        styles: {
+          container: {
+            columnGap: { value: 4, unit: "px" },
+            align: { value: "center" }
+          }
+        }
+      }
+    }
+  ],
+  inspector: {
+    props: "normalized",
+    styles: "generic",
+    reason: "image marker control writes src+width+height together; width/height have no standalone control"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/faq.ts
+var faqManifest = {
+  ...base,
+  id: "FAQ" /* Faq */,
+  name: "FAQ",
+  description: "Expandable list of questions and answers.",
+  category: "engagement",
+  searchText: "faq, questions, accordion, help",
+  props: {
+    showArrow: bool("Show arrow", { required: true }),
+    items: list(
+      "Items",
+      {
+        id: id("Id", { hidden: true }),
+        // Labelled "Text" to match the inspector (faq/ListItem.svelte), not the key.
+        title: multiline("Text", { required: true }),
+        answer: multiline("Answer", { required: true }),
+        open: bool("Open", { required: true })
+      },
+      { itemLabel: "Item", min: 1, required: true }
+    )
+  },
+  styles: {
+    container: container(),
+    // Per-field theme defaults, not `base: 'input'`: that would map borderColor to input.borderColor.
+    item: styleGroup(
+      {
+        borderColor: { ...S.color(), themeDefault: "input.focusBorderColor" },
+        borderWidth: { ...S.num(), themeDefault: "input.borderWidth" },
+        paddingVertical: S.num(),
+        gap: S.num()
+      },
+      { label: "Item" }
+    ),
+    // Per-field defaults, not `base: 'h2'`: `base` would win over the paragraph color.
+    question: styleGroup(
+      {
+        ...textBlock(),
+        color: { ...S.color(), themeDefault: "paragraph.color" },
+        fontFamily: { ...S.fontFamily(), themeDefault: "h2.fontFamily" },
+        fontSize: { ...S.fontSize(), themeDefault: "h2.fontSize" },
+        fontWeight: { ...S.fontWeight(), themeDefault: "h2.fontWeight" },
+        lineHeight: { ...S.num(), themeDefault: "h2.lineHeight" }
+      },
+      { label: "Question" }
+    ),
+    answer: styleGroup({ ...textBlock(), gap: S.num() }, { base: "paragraph", label: "Answer" })
+  },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "faq",
+      label: "FAQ",
+      props: {
+        showArrow: true,
+        items: [
+          { id: "tpl_faq_1", title: "Question 1", answer: "Answer 1", open: true },
+          { id: "tpl_faq_2", title: "Question 2", answer: "Answer 2", open: false }
+        ]
+      },
+      preview: {
+        styles: {
+          container: {
+            backgroundColor: { unit: "hex", value: "#eee" },
+            borderRadius: { value: 8, unit: "px" },
+            paddingVertical: { value: 8, unit: "px" },
+            paddingHorizontal: { value: 16, unit: "px" }
+          },
+          item: {
+            paddingVertical: { value: 8, unit: "px" },
+            gap: { value: 8, unit: "px" }
+          },
+          question: {
+            textAlign: { value: "left" },
+            color: { value: "#111", unit: "hex" },
+            fontSize: { value: 16, unit: "px" }
+          },
+          answer: {
+            textAlign: { value: "left" },
+            color: { value: "#111", unit: "hex" },
+            fontSize: { value: 14, unit: "px" }
+          }
+        }
+      }
+    }
+  ],
+  inspector: { props: "generic", styles: "generic" }
+};
+
+// ../../packages/common/src/elements/manifests/reviews.ts
+var reviewsManifest = {
+  ...base,
+  id: "Reviews" /* Reviews */,
+  name: "Reviews",
+  description: "Customer review cards, shown as a static list or an auto-scrolling carousel.",
+  category: "engagement",
+  searchText: "review, reviews, testimonial, rating, social proof, carousel",
+  props: {
+    type: select("Type", ["list", "carousel"], { ui: "segment", default: "list" }),
+    duration: duration("Duration", { min: 0, max: 10, when: { prop: "type", eq: "carousel" } }),
+    reviews: list(
+      "Reviews",
+      {
+        id: id("Id", { hidden: true }),
+        title: text("Title", { required: true }),
+        text: multiline("Text", { required: true }),
+        author: text("Author", { required: true })
+      },
+      { itemLabel: "Item", min: 1, required: true }
+    )
+  },
+  styles: {
+    container: container(),
+    // The border fields are set by the styles panel and rendered through the `--card-*` vars, though
+    // `ElementReviewsStyles['review']` omits them.
+    review: styleGroup(
+      {
+        color: S.color(),
+        backgroundColor: S.color(),
+        paddingHorizontal: S.num(),
+        paddingVertical: S.num(),
+        textAlign: { ...S.textAlign(), required: true },
+        borderColor: S.color(),
+        borderWidth: S.num(),
+        borderRadius: S.num()
+      },
+      { base: "card", label: "Card" }
+    )
+  },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "single-review",
+      label: "Review",
+      searchText: "review, reviews, testimonial",
+      preview: {
+        props: {
+          reviews: [
+            { id: "tpl_rev_1", title: "Best experience", text: "Review details", author: "Aleg G." }
+          ]
+        }
+      }
+    },
+    {
+      id: "review-carousel",
+      label: "Reviews Carousel",
+      description: "Swipeable carousel of customer reviews with star ratings",
+      searchText: "review, reviews, testimonial, carousel",
+      props: {
+        type: "carousel",
+        reviews: [
+          { id: "tpl_rev_c1", title: "Best experience", text: "Review details", author: "Aleg G." },
+          { id: "tpl_rev_c2", title: "Great product", text: "Review details", author: "John D." }
+        ]
+      },
+      preview: {}
+    }
+  ],
+  inspector: { props: "generic", styles: "generic" }
+};
+
+// ../../packages/common/src/elements/manifests/popup.ts
+var popupManifest = {
+  ...base,
+  id: "Popup" /* Popup */,
+  name: "Popup",
+  description: "Overlay dialog anchored to the screen, shown conditionally.",
+  category: "containers",
+  presentation: "overlay",
+  searchText: "popup, modal, dialog, overlay",
+  props: {
+    showClose: bool("Show close button"),
+    modal: bool("Modal"),
+    // 'none' is distinct from unset: the runtime animates with 'fade' when `animation` is missing.
+    animation: select("Animation", ["none", "fade", "slide"], { ui: "segment" })
+  },
+  styles: {
+    container: container({
+      position: false,
+      extra: {
+        // Stored bare, not as `{ value }` like most enum style fields: the editor writes a plain string.
+        placement: S.plainEnum(["auto", "top", "center", "bottom"]),
+        backdropColor: S.color()
+      }
+    })
+  },
+  capabilities: { children: "any" },
+  ssr: "hydrate",
+  presets: [
+    { id: "Popup", label: "Popup", icon: "popup" },
+    {
+      // Container also has an `options-popup` preset. Palette rows key as `Type#id`, so they don't
+      // collide, but the AI catalog dedups by bare id and keeps this one (its group comes first).
+      id: "options-popup",
+      label: "Popup question",
+      nodeId: "popup-1",
+      customId: "bottom",
+      visibility: { type: "const" /* Const */, value: false },
+      props: { animation: "slide", showClose: true, modal: true },
+      styles: {
+        container: {
+          backgroundColor: { value: "#FFFFFF", unit: "hex" },
+          paddingVertical: { value: 16, unit: "px" },
+          paddingHorizontal: { value: 24, unit: "px" },
+          borderRadius: { value: 16, unit: "px" },
+          placement: "bottom",
+          spacingTop: { value: 0, unit: "px" },
+          spacingBottom: { value: 50, unit: "px" },
+          bottom: { value: 0, unit: "px" }
+        }
+      },
+      children: [
+        {
+          id: "text-1",
+          type: "Text",
+          props: { content: "Your question", contentType: "text", type: "h2" },
+          styles: {
+            container: {
+              spacingTop: { value: 0, unit: "px" }
+            },
+            h1: {},
+            h2: {},
+            h3: {}
+          },
+          customId: ""
+        },
+        {
+          type: "Options",
+          id: "options-1",
+          props: {
+            columns: 2,
+            multi: false,
+            action: {
+              type: "visibility",
+              payload: {
+                type: "const",
+                value: { value: "hidden", elementId: "popup-1" }
+              }
+            },
+            required: false,
+            options: [
+              {
+                id: "option-1",
+                text: "Yes",
+                image: { type: "none" },
+                value: "yes"
+              },
+              {
+                id: "option-2",
+                value: "no",
+                text: "No",
+                image: { type: "none" }
+              }
+            ],
+            layout: "list"
+          },
+          styles: {
+            container: {
+              verticalGap: { value: 8, unit: "px" },
+              horizontalGap: { value: 8, unit: "px" }
+            },
+            option: {
+              height: { unit: "px", value: 60 },
+              align: { value: "center" },
+              backgroundColor: { value: null, unit: "hex" },
+              activeBgColor: { value: null, unit: "hex" },
+              activeBorderColor: { value: null, unit: "hex" }
+            }
+          },
+          customId: ""
+        }
+      ],
+      preview: {
+        type: "Container",
+        props: { orientation: "vertical" },
+        styles: {
+          container: {
+            paddingVertical: { value: 16, unit: "px" },
+            paddingHorizontal: { value: 24, unit: "px" },
+            backgroundColor: { value: "#FFFFFF", unit: "hex" },
+            borderRadius: { value: 16, unit: "px" },
+            vAlign: { value: "center" },
+            hAlign: { value: "center" }
+          }
+        },
+        children: [
+          {
+            type: "Popup",
+            props: {},
+            styles: {
+              container: {
+                backgroundColor: { value: "#fff", unit: "hex" },
+                paddingVertical: { value: 16, unit: "px" },
+                paddingHorizontal: { value: 16, unit: "px" },
+                borderRadius: { value: 16, unit: "px" },
+                placement: "bottom",
+                spacingTop: { value: 0, unit: "px" },
+                bottom: { value: 0, unit: "px" },
+                shadowBlurRadius: { value: 10, unit: "px" },
+                shadowSpreadRadius: { value: 0, unit: "px" },
+                shadowColor: { value: "#aaa", unit: "hex" }
+              }
+            },
+            children: [
+              {
+                id: "text-2",
+                type: "Text",
+                props: { content: "Question", contentType: "text", type: "h2" },
+                styles: {
+                  container: {},
+                  h1: {},
+                  h2: {
+                    fontSize: { value: 18, unit: "px" }
+                  },
+                  h3: {}
+                },
+                customId: ""
+              },
+              {
+                type: "Options",
+                id: "options-2",
+                props: {
+                  multi: false,
+                  action: {
+                    type: "visibility",
+                    payload: {
+                      type: "const",
+                      value: { value: "hidden", elementId: "popup-1" }
+                    }
+                  },
+                  defaultValue: "option-3",
+                  required: false,
+                  options: [
+                    {
+                      id: "option-3",
+                      text: "Yes",
+                      image: { type: "none" },
+                      value: "yes"
+                    },
+                    {
+                      id: "option-4",
+                      value: "no",
+                      text: "No",
+                      image: { type: "none" }
+                    }
+                  ],
+                  layout: "list"
+                },
+                styles: {
+                  container: {
+                    gap: { value: 4, unit: "px" },
+                    columns: { value: 2 }
+                  },
+                  option: {
+                    height: { unit: "px", value: 40 },
+                    align: { value: "center" },
+                    color: { value: "#000", unit: "hex" },
+                    backgroundColor: { value: null, unit: "hex" },
+                    activeBgColor: { value: "#5985ff", unit: "hex" },
+                    activeBorderColor: { value: null, unit: "hex" },
+                    borderRadius: { value: 12, unit: "px" }
+                  }
+                },
+                customId: ""
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  inspector: {
+    props: "override",
+    styles: "normalized",
+    reason: "placement control fans out to top/bottom/spacing; props panel writes styles via a side-channel"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/container-carousel.ts
+var containerCarouselManifest = {
+  ...base,
+  id: "Carousel" /* Carousel */,
+  name: "Carousel",
+  description: "Horizontal swipeable slides, each with image + title.",
+  category: "containers",
+  searchText: "carousel, slides, slider, swipe",
+  props: {
+    loop: bool("Loop"),
+    autoplay: bool("Autoplay"),
+    // Not `duration()`: stored values use `unit: 'seconds'`, outside its s/m/h set.
+    durationSec: num("Duration", {
+      stored: "value-unit",
+      nullable: true,
+      // Unset autoplay counts as on, hence `neq: false` rather than `truthy`.
+      when: { prop: "autoplay", neq: false }
+    })
+  },
+  styles: {
+    container: container(),
+    slide: styleGroup(
+      { size: S.num({ required: true }), spacing: S.num({ required: true }) },
+      { label: "Slide" }
+    )
+  },
+  capabilities: { children: "any" },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "carousel",
+      label: "Carousel",
+      description: "Horizontal swipeable slides, each with image + title",
+      icon: "carousel",
+      children: [
+        {
+          id: "",
+          type: "Container",
+          props: { orientation: "vertical" },
+          styles: {
+            container: {
+              vAlign: { value: "center" },
+              hAlign: { value: "center" }
+            }
+          },
+          children: [
+            {
+              id: "",
+              type: "Image",
+              props: { url: null },
+              styles: {
+                container: {},
+                image: {
+                  objectFit: { value: "contain" }
+                }
+              }
+            },
+            {
+              id: "",
+              type: "Text",
+              props: { type: "h1", content: "Slide 1", contentType: "text" }
+            }
+          ]
+        },
+        {
+          id: "",
+          type: "Container",
+          props: { orientation: "vertical" },
+          styles: {
+            container: {
+              vAlign: { value: "center" },
+              hAlign: { value: "center" }
+            }
+          },
+          children: [
+            {
+              id: "",
+              type: "Image",
+              props: { url: null },
+              styles: {
+                container: {},
+                image: {
+                  objectFit: { value: "contain" }
+                }
+              }
+            },
+            {
+              id: "",
+              type: "Text",
+              props: { type: "h1", content: "Slide 2", contentType: "text" }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  inspector: { props: "generic", styles: "generic" }
+};
+
+// ../../packages/common/src/elements/manifests/processing.ts
+var processingManifest = {
+  ...base,
+  id: "Processing" /* Processing */,
+  name: "Processing",
+  description: "Multi-step sequential progress bars with labels.",
+  category: "loaders",
+  searchText: "loader, loading, spinner, progress, processing",
+  props: {
+    // Not nullable, unlike most elements' `action`: the panel clears it to `undefined`.
+    action: action("On complete", NAV_ACTIONS),
+    loaders: list(
+      "Loaders",
+      {
+        // Not always present or unique: only editor-added items get one, and duplicating an item copies it.
+        id: id("Id", { hidden: true }),
+        label: text("Label", { required: true }),
+        duration: duration("Duration", { required: true }),
+        doneText: text("Completed text"),
+        progressAction: action("Progress action", NAV_ACTIONS, { nullable: true })
+      },
+      { itemLabel: "Loader", min: 1, required: true }
+    )
+  },
+  styles: {
+    container: container(),
+    text: styleGroup(
+      {
+        color: S.color(),
+        fontFamily: S.fontFamily(),
+        fontSize: S.fontSize(),
+        fontWeight: S.fontWeight()
+      },
+      { label: "Text" }
+    ),
+    loaders: styleGroup(
+      {
+        colorStart: S.color(),
+        colorEnd: S.color(),
+        colorBg: S.color(),
+        borderRadius: S.num(),
+        height: S.num()
+      },
+      { base: "loader", label: "Loaders" }
+    )
+  },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "processing",
+      label: "Loader Set",
+      description: "Multi-step sequential progress bars with labels",
+      searchText: "loader, loading, spinner, progress, processing",
+      preview: {
+        props: {
+          loaders: [
+            {
+              label: "Loading...",
+              doneText: "100%",
+              duration: { value: 1, unit: "s" }
+            },
+            {
+              label: "Loading...",
+              doneText: "100%",
+              duration: { value: 4, unit: "s" }
+            },
+            {
+              label: "Loading...",
+              doneText: "100%",
+              duration: { value: 2, unit: "s" }
+            },
+            {
+              label: "Loading...",
+              doneText: "100%",
+              duration: { value: 3, unit: "s" }
+            }
+          ]
+        },
+        styles: {
+          container: {},
+          text: {},
+          loaders: {
+            colorBg: { unit: "hex", value: "#eee" },
+            colorStart: { value: "#5985ff", unit: "hex" },
+            colorEnd: { value: "#5985ff", unit: "hex" }
+          }
+        }
+      }
+    }
+  ],
+  inspector: { props: "generic", styles: "generic" }
+};
+
+// ../../packages/common/src/elements/manifests/date-picker.ts
+var DATE_UNITS = ["days", "months", "years"];
+var datePickerManifest = {
+  ...base,
+  id: "DatePicker" /* DatePicker */,
+  name: "Date Picker",
+  description: "Date picker input with day/month/year fields.",
+  category: "inputs",
+  searchText: "date picker, date, birthday, dob, input",
+  props: {
+    inputType: select(
+      "Input type",
+      [
+        { value: "select", label: "Select" },
+        { value: "input", label: "Text" }
+      ],
+      { ui: "segment", required: true }
+    ),
+    format: select(
+      "Format",
+      [
+        { value: "dd-mm-yyyy", label: "European" },
+        { value: "mm-dd-yyyy", label: "American" }
+      ],
+      { ui: "segment" }
+    ),
+    required: bool("Required"),
+    // Signed offsets from now: `min` is stored negative (the panel shows it as "now − X").
+    min: num("Min", { units: DATE_UNITS, stored: "value-unit", nullable: true }),
+    max: num("Max", { units: DATE_UNITS, stored: "value-unit", nullable: true }),
+    placeholders: group("Placeholders", {
+      day: text("Day"),
+      month: text("Month"),
+      year: text("Year")
+    })
+  },
+  styles: {
+    container: container(),
+    wrapper: styleGroup({ gap: S.num() }, { label: "Wrapper" }),
+    input: styleGroup(
+      {
+        height: S.num(),
+        borderRadius: S.num(),
+        backgroundColor: S.color(),
+        borderColor: S.color(),
+        borderWidth: S.num(),
+        paddingVertical: S.num(),
+        paddingHorizontal: S.num(),
+        color: S.color(),
+        fontFamily: S.fontFamily(),
+        fontSize: S.fontSize(),
+        fontWeight: S.fontWeight(),
+        textAlign: S.textAlign(),
+        lineHeight: S.num()
+      },
+      { base: "input", label: "Input" }
+    )
+  },
+  capabilities: { writable: { value: "date" } },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "input-date",
+      label: "Date Input",
+      description: "Date picker input with dd/mm/yy fields",
+      searchText: "input, date",
+      props: { inputType: "input" },
+      preview: {
+        type: "Container",
+        props: { orientation: "horizontal" },
+        styles: {
+          container: {
+            vAlign: { value: "stretch" },
+            hAlign: { value: "stretch" },
+            gap: { value: 8, unit: "px" },
+            borderRadius: { unit: "px", value: null }
+          }
+        },
+        children: [
+          {
+            type: "Input",
+            props: { type: "text", placeholder: "dd" },
+            styles: {
+              input: {
+                borderRadius: { value: 8, unit: "px" },
+                textAlign: { value: "center" }
+              },
+              placeholder: {},
+              container: {}
+            },
+            customId: ""
+          },
+          {
+            type: "Input",
+            props: { type: "text", placeholder: "mm" },
+            styles: {
+              input: {
+                borderRadius: { value: 8, unit: "px" },
+                textAlign: { value: "center" }
+              },
+              placeholder: {},
+              container: {}
+            },
+            customId: ""
+          },
+          {
+            type: "Input",
+            props: { type: "text", placeholder: "yy" },
+            styles: {
+              input: {
+                borderRadius: { value: 8, unit: "px" },
+                textAlign: { value: "center" }
+              },
+              placeholder: {},
+              container: {}
+            },
+            customId: ""
+          }
+        ]
+      }
+    }
+  ],
+  inspector: { props: "generic", styles: "generic" }
+};
+
+// ../../packages/common/src/elements/manifests/price-picker.ts
+var pricePickerManifest = {
+  ...base,
+  id: "PriceOptions" /* PricePicker */,
+  name: "Price Picker",
+  description: "Selectable list of price options, each producing a written reply.",
+  category: "paywall",
+  searchText: "prices, plans, plan picker, price picker, trial",
+  props: {
+    required: bool("Required"),
+    defaultPrice: id("Default price", { nullable: true, hidden: true }),
+    prices: list(
+      "Prices",
+      {
+        id: id("Id", { hidden: true, required: true }),
+        customId: id("Custom ID", { advanced: true }),
+        text: text("Price", { required: true }),
+        badge: text("Badge", { nullable: true })
+      },
+      { itemLabel: "Price", min: 1, required: true }
+    )
+  },
+  styles: {
+    container: container({ extra: { columns: S.num({ stored: "value" }), gap: S.num() } }),
+    option: styleGroup(
+      {
+        height: S.num(),
+        backgroundColor: S.color(),
+        borderColor: S.color(),
+        borderRadius: S.num(),
+        borderWidth: S.num(),
+        align: S.textAlign(),
+        paddingVertical: S.num(),
+        paddingHorizontal: S.num(),
+        color: S.color(),
+        fontSize: S.fontSize(),
+        fontWeight: S.fontWeight()
+      },
+      { label: "Option" }
+    ),
+    badge: styleGroup({ textColor: S.color(), backgroundColor: S.color() }, { label: "Badge" }),
+    activeOption: styleGroup(
+      { backgroundColor: S.color(), borderColor: S.color(), color: S.color() },
+      { label: "Active option" }
+    )
+  },
+  capabilities: { writable: { value: "price" } },
+  ssr: "hydrate",
+  presets: [{ id: "PricePicker", label: "Trial Price Picker" }],
+  inspector: {
+    props: "normalized",
+    styles: "generic",
+    reason: "default price toggle on each item writes the list-level defaultPrice"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/wallet-button.ts
+var SOLIDGATE = { prop: "paymentConfig.provider", eq: "solidgate" };
+var STRIPE = { prop: "paymentConfig.provider", eq: "stripe" };
+var PRIMER = { prop: "paymentConfig.provider", eq: "primer" };
+var WALLET_ACTION_PATHS = ["successAction", "cancelAction", "failActions.*.action"];
+var WALLET_BUTTON_FIELDS = {
+  width: S.num(),
+  backgroundColor: S.color(),
+  borderColor: S.color(),
+  borderRadius: S.num(),
+  borderWidth: S.num(),
+  paddingHorizontal: S.num(),
+  paddingVertical: S.num(),
+  color: S.color(),
+  fontSize: S.fontSize(),
+  fontFamily: S.fontFamily(),
+  fontWeight: S.fontWeight(),
+  lineHeight: S.num(),
+  textAlign: S.textAlign(),
+  effect: S.plainEnum(["none", "pulse"]),
+  animationDuration: S.num(),
+  animationEasing: BUTTON_ANIMATION_EASING,
+  pulseShadowColor: S.color(),
+  pulseShadowSize: S.num(),
+  pulseButtonGrow: S.num()
+};
+var walletButtonManifest = {
+  ...base,
+  id: "WalletButton" /* WalletButton */,
+  name: "Wallet Button",
+  description: "Apple Pay / Google Pay wallet payment button.",
+  category: "buttons",
+  searchText: "wallet, apple pay, google pay, payment, button",
+  props: {
+    text: text("Text", { required: true }),
+    configSource: select(
+      "Config source",
+      [
+        { value: "independent", label: "Independent" },
+        { value: "linked", label: "Linked" }
+      ],
+      { ui: "segment", nullable: true, when: SOLIDGATE }
+    ),
+    linkedElementId: element("Checkout element", ["Checkout" /* Checkout */], {
+      scope: "page",
+      nullable: true,
+      when: { prop: "configSource", eq: "linked" }
+    }),
+    paymentConfig: json("Payment configuration", {
+      actionPaths: WALLET_ACTION_PATHS,
+      required: true
+    }),
+    totalLabel: text("Total label", { when: STRIPE }),
+    requestEmail: bool("Collect email", { when: STRIPE }),
+    applePayLabel: select(
+      "Apple Pay label",
+      [
+        { value: "plain", label: "Plain" },
+        { value: "continue", label: "Continue with" }
+      ],
+      { when: PRIMER }
+    ),
+    fallbackAction: action("Fallback action", ALL_ACTIONS, { nullable: true, required: true }),
+    fallbackText: text("Fallback text", { required: true })
+  },
+  styles: {
+    container: container(),
+    button: styleGroup(WALLET_BUTTON_FIELDS, {
+      label: "Button",
+      controls: [
+        {
+          type: "font",
+          family: "fontFamily",
+          size: "fontSize",
+          weight: "fontWeight",
+          color: "color"
+        },
+        {
+          type: "buttonEffects",
+          effect: "effect",
+          duration: "animationDuration",
+          easing: "animationEasing",
+          shadowColor: "pulseShadowColor",
+          shadowSize: "pulseShadowSize",
+          grow: "pulseButtonGrow"
+        }
+      ]
+    })
+  },
+  capabilities: { privileged: ["payments"] },
+  ssr: "client",
+  presets: [
+    {
+      id: "WalletButton",
+      label: "Wallet Button",
+      description: "Apple Pay / Google Pay wallet payment button",
+      preview: {
+        type: "WalletButton",
+        props: { text: "" },
+        styles: {
+          container: {},
+          button: {
+            backgroundColor: { unit: "hex", value: "#eee" },
+            color: { value: "#111", unit: "hex" },
+            paddingVertical: { value: 12, unit: "px" },
+            borderRadius: { value: 12, unit: "px" }
+          }
+        }
+      }
+    }
+  ],
+  inspector: {
+    props: "override",
+    styles: "normalized",
+    reason: "provider-branching panel (Solidgate linked/independent, Stripe-only fields); Primer preset color writes color+backgroundColor together"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/oauth-button.ts
+var FIREBASE = { prop: "provider", eq: "firebase" };
+var UI_ACTIONS = [
+  ...NAV_ACTIONS,
+  "cancelSubscription",
+  "pauseAndRetention",
+  "pauseSubscription",
+  "resumeSubscription",
+  "swapSubscription"
+];
+var oauthButtonManifest = {
+  ...base,
+  id: "OAuthButton" /* OAuthButton */,
+  name: "OAuth Button",
+  description: "Social sign-in button (Google, Apple, Facebook).",
+  category: "auth",
+  searchText: "oauth, google, apple, facebook, login, sign in, auth",
+  props: {
+    provider: dynamicSelect("Auth provider", "authProviders"),
+    type: select("OAuth provider", ["google", "apple", "facebook"], {
+      ui: "segment",
+      summary: true,
+      required: true
+    }),
+    text: text("Text"),
+    // Brand icon, never localized: as an asset field it would otherwise add an `icon` translation key.
+    icon: image("Icon", { i18n: false }),
+    actions: group(
+      "Actions",
+      {
+        successSignUp: action("When sign up is successful", UI_ACTIONS, {
+          nullable: true,
+          required: true
+        }),
+        successSignIn: action("When sign in is successful", UI_ACTIONS, {
+          nullable: true,
+          required: true,
+          when: FIREBASE
+        }),
+        fail: action("When authentication fails", UI_ACTIONS, { nullable: true })
+      },
+      { required: true }
+    )
+  },
+  styles: {
+    container: container(),
+    button: buttonGroup()
+  },
+  capabilities: { privileged: ["auth"] },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "OAuthButton",
+      label: "OAuth Button",
+      preview: {
+        type: "OAuthButton",
+        props: { type: "google", text: "Sign In" },
+        styles: {
+          container: {},
+          button: {
+            backgroundColor: { unit: "hex", value: "#eee" },
+            color: { value: "#111", unit: "hex" },
+            paddingVertical: { value: 12, unit: "px" },
+            borderRadius: { value: 12, unit: "px" },
+            fontWeight: { value: 500 }
+          }
+        }
+      }
+    }
+  ],
+  inspector: {
+    props: "normalized",
+    styles: "generic",
+    reason: "provider/type reset to a valid value; sign-in action seeded or cleared based on provider"
+  }
+};
+
+// ../../packages/common/src/elements/cookie-group-category.ts
+var COOKIE_GROUP_CATEGORIES = ["essential", "analytics", "tracking"];
+
+// ../../packages/common/src/elements/manifests/cookie-consent.ts
+var cookieConsentManifest = {
+  ...base,
+  id: "CookieConsent" /* CookieConsent */,
+  name: "Cookie Consent",
+  description: "GDPR cookie consent banner with accept/reject and preference management.",
+  category: "engagement",
+  searchText: "cookie, consent, gdpr, privacy, banner",
+  props: {
+    text: richtext("Text", { hidden: true, summary: true, required: true }),
+    fixed: bool("Fixed (legacy)", { deprecated: true, hidden: true }),
+    acceptAllButton: text("Accept all button"),
+    rejectAllButton: text("Reject all button"),
+    displayRejectAll: bool("Display reject all button"),
+    showPreferencesButton: text("Show preferences button"),
+    savePreferencesButton: text("Save preferences button"),
+    // The inspector shows this only inside a Popup, an ancestor condition `when` can't express.
+    action: action("On accept", ALL_ACTIONS, { nullable: true }),
+    items: list(
+      "Cookie groups",
+      {
+        id: id("Id", { required: true }),
+        title: text("Title", { required: true }),
+        description: multiline("Description", { required: true }),
+        isNecessary: bool("Is necessary", { required: true }),
+        category: select("Category", COOKIE_GROUP_CATEGORIES, { hidden: true })
+      },
+      { itemLabel: "Group", min: 1, required: true }
+    )
+  },
+  styles: {
+    container: container({ position: ["static", "float"] }),
+    body: styleGroup(
+      {
+        color: S.color(),
+        fontFamily: S.fontFamily(),
+        fontSize: S.fontSize(),
+        fontWeight: S.fontWeight(),
+        lineHeight: S.num(),
+        textAlign: S.textAlign()
+      },
+      { base: "paragraph", label: "Text" }
+    ),
+    button: { ...buttonGroup({ outlineColor: S.color() }), optional: true },
+    title: styleGroup(
+      {
+        color: S.color(),
+        fontFamily: S.fontFamily(),
+        fontSize: S.fontSize(),
+        fontWeight: S.fontWeight(),
+        lineHeight: S.num(),
+        textAlign: S.textAlign()
+      },
+      { base: "h2", optional: true, label: "Title" }
+    ),
+    popup: styleGroup({ background: S.color() }, { optional: true, label: "Popup" })
+  },
+  capabilities: { privileged: ["consent"] },
+  ssr: "hydrate",
+  preview: false,
+  presets: [
+    {
+      id: "CookieConsent",
+      label: "Cookie Consent",
+      description: "GDPR cookie consent banner with accept/reject and preference management",
+      searchText: "cookie, consent, gdpr, privacy, banner"
+    }
+  ],
+  inspector: { props: "generic", styles: "generic" }
+};
+
+// ../../packages/common/src/elements/manifests/authorization.ts
+var authorizationManifest = {
+  ...base,
+  id: "Authorization" /* Authorization */,
+  name: "Authorization",
+  description: "Legacy email/social sign-in gate. Superseded by Input (email) + OAuth Button.",
+  category: "auth",
+  searchText: "authorization, login, sign in, auth",
+  props: {
+    providers: group(
+      "Providers",
+      {
+        email: group("Email", {
+          enabled: bool("Enabled", { required: true }),
+          id: id("App ID", { advanced: true })
+        }),
+        facebook: group("Facebook", {
+          enabled: bool("Enabled", { required: true }),
+          id: id("App ID", { advanced: true })
+        }),
+        google: group("Google", {
+          enabled: bool("Enabled", { required: true }),
+          id: id("App ID", { advanced: true })
+        }),
+        apple: group("Apple", {
+          enabled: bool("Enabled", { required: true }),
+          id: id("App ID", { advanced: true })
+        })
+      },
+      { required: true }
+    ),
+    input: group(
+      "Input",
+      {
+        placeholder: text("Placeholder"),
+        // Open string, unlike Input's `transform` enum: the legacy schema accepted any value.
+        transform: text("Transform", { i18n: false, hidden: true })
+      },
+      { required: true }
+    ),
+    required: bool("Required", { required: true })
+  },
+  styles: {
+    container: container(),
+    button: buttonGroup(),
+    input: styleGroup(inputFieldStyle(), { base: "input", label: "Input" }),
+    placeholder: styleGroup({ color: S.color() }, { label: "Placeholder" })
+  },
+  capabilities: { writable: { value: "auth" }, privileged: ["auth"], formGate: true },
+  ssr: "hydrate",
+  availability: { hidden: true, deprecated: true },
+  inspector: {
+    props: "override",
+    styles: "generic",
+    reason: "provider list merges project auth services and derives required from providers.email.enabled"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/customer-carousel.ts
+var TEXT_DECORATION3 = ["none", "underline", "overline", "line-through", "inherit"];
+var customerCarouselManifest = {
+  ...base,
+  id: "CustomerCarousel" /* CustomerCarousel */,
+  name: "Customer Carousel",
+  description: "Scrolling banner of customer email notifications.",
+  category: "engagement",
+  searchText: "customer, carousel, email, social proof",
+  props: {
+    durationSec: num("Duration", { min: 0, max: 10 }),
+    customers: list(
+      "Customers",
+      {
+        text: text("Text", { required: true })
+      },
+      { itemLabel: "Customer", required: true }
+    )
+  },
+  styles: {
+    container: container({ extra: { gap: { ...S.num(), themeDefault: "option.gap" } } }),
+    item: styleGroup(
+      {
+        width: S.num(),
+        height: S.num(),
+        borderWidth: S.num(),
+        borderRadius: S.num(),
+        borderColor: S.color(),
+        paddingTop: S.num(),
+        paddingBottom: S.num(),
+        paddingHorizontal: S.num(),
+        paddingVertical: S.num(),
+        marginHorizontal: S.num(),
+        marginVertical: S.num(),
+        backgroundColor: S.color(),
+        shadowOffsetX: S.num(),
+        shadowOffsetY: S.num(),
+        shadowBlurRadius: S.num(),
+        shadowSpreadRadius: S.num(),
+        shadowColor: S.color(),
+        color: S.color(),
+        textAlign: S.textAlign(),
+        fontFamily: S.fontFamily(),
+        fontWeight: S.fontWeight(),
+        fontSize: S.fontSize(),
+        lineHeight: S.num(),
+        textDecoration: S.enum(TEXT_DECORATION3)
+      },
+      { optional: true, label: "Item" }
+    )
+  },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "customer-carousel",
+      label: "Customer Carousel",
+      description: "Scrolling banner of customer email notifications",
+      searchText: "customer, carousel, email",
+      preview: {
+        props: {
+          customers: [
+            { text: "m**@gmx.com" },
+            { text: "a**@yahoo.com" },
+            { text: "b**@icloud.com" }
+          ]
+        },
+        styles: {
+          container: {},
+          item: {
+            color: { value: "#111", unit: "hex" }
+          }
+        }
+      }
+    }
+  ],
+  inspector: { props: "generic", styles: "generic" }
+};
+
+// ../../packages/common/src/elements/manifests/scratch.ts
+var SCRATCH_PROJECTS = [
+  "01HW7VYE59CF49HB0QYGPZJ19H",
+  "01HW7W0M952SDKVJBTCTY6PN7S",
+  "01HNFG91G7JKV9E2H5W9HH5HN0",
+  "01HN329HPK13QVC8QNYFM3GPGS",
+  "01HMVF0RX5QW896H6V56488M59",
+  "01HZSH6SJXCPGMWTB3PK8AATVE",
+  "01HZSH1FSDQ0BEDWZK2JCYZYM3",
+  "01J44HWB6MC6HJZF33BQ3N7RP7"
+];
+var scratchManifest = {
+  ...base,
+  id: "Scratch" /* Scratch */,
+  name: "Scratch Ticket",
+  description: "Interactive scratch-off card revealing a discount.",
+  category: "engagement",
+  searchText: "scratch, ticket, discount, reveal",
+  props: {
+    subtitle: text("Subtitle"),
+    // Never localized, though it is copy: enabling i18n would add a `discount` translation key.
+    discount: text("Discount", { i18n: false }),
+    discountMessage: text("Discount message"),
+    action: action("On finish", ALL_ACTIONS, { nullable: true, required: true })
+  },
+  styles: {
+    container: container()
+  },
+  ssr: "client",
+  availability: { projects: SCRATCH_PROJECTS },
+  preview: false,
+  // The AI template catalog reads `Preset.projects` (not `availability.projects`) to keep this
+  // project-gated element out of other projects' prompts.
+  presets: [{ id: "Scratch", label: "Scratch Ticket", projects: SCRATCH_PROJECTS }],
+  inspector: { props: "generic", styles: "generic" }
+};
+
+// ../../packages/common/src/elements/manifests/totals.ts
+var totalsManifest = {
+  ...base,
+  id: "Totals" /* Totals */,
+  name: "Totals",
+  description: "Order summary: product price, discounts and total for a linked checkout.",
+  category: "paywall",
+  searchText: "prices, total, summary, checkout",
+  props: {
+    checkout: element("Checkout", ["Checkout" /* Checkout */], { scope: "prototype", required: true }),
+    totals: group(
+      "Totals",
+      {
+        product: group(
+          "Product",
+          {
+            text: text("Product text", {
+              required: true,
+              description: "Leave empty to auto-generate from the checkout."
+            })
+          },
+          { required: true }
+        ),
+        total: group(
+          "Total",
+          {
+            text: text("Total text", {
+              required: true,
+              description: "Leave empty to auto-generate from the checkout."
+            })
+          },
+          { required: true }
+        ),
+        next: group("Next", {
+          text: text("Next text", {
+            required: true,
+            description: "Leave empty to auto-generate from the checkout."
+          })
+        })
+      },
+      { required: true }
+    )
+  },
+  styles: {
+    container: false,
+    productGap: S.num({ required: true }),
+    productText: styleGroup(textBlock(), { base: "paragraph", label: "Product text" }),
+    productPrice: styleGroup(textBlock(), { base: "paragraph", label: "Product price" }),
+    discountGap: S.num({ required: true }),
+    discountText: styleGroup(textBlock(), { base: "paragraph", label: "Discount text" }),
+    discountPrice: styleGroup(textBlock(), { base: "paragraph", label: "Discount price" }),
+    dividerGap: S.num({ required: true }),
+    dividerColor: { ...S.color(), required: true },
+    totalGap: S.num({ required: true }),
+    totalText: styleGroup(textBlock(), { base: "h3", label: "Total text" }),
+    totalPrice: styleGroup(textBlock(), { base: "h3", label: "Total price" }),
+    nextGap: S.num({ required: true }),
+    nextText: styleGroup(textBlock(), { base: "paragraph", label: "Next text" }),
+    nextPrice: styleGroup(textBlock(), { base: "paragraph", label: "Next price" }),
+    trialGap: S.num({ required: true }),
+    trialText: styleGroup(textBlock(), { base: "paragraph", label: "Trial text" }),
+    trialPrice: styleGroup(textBlock(), { base: "paragraph", label: "Trial price" })
+  },
+  capabilities: { privileged: ["offers"] },
+  ssr: "hydrate",
+  preview: false,
+  presets: [
+    { id: "Totals", label: "Totals", searchText: "prices, total, summary, checkout" }
+  ],
+  inspector: {
+    props: "normalized",
+    styles: "generic",
+    reason: "texts-overrides section visibility depends on the selected checkout element's own configured providers"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/chart.ts
+var LINE_TYPES = ["exp-up", "exp-down", "log-up", "log-down", "waves-up", "waves-down"];
+var TEXT_DECORATION4 = ["none", "underline", "overline", "line-through", "inherit"];
+var DATE_RANGE_UNITS = ["day", "week", "month", "year"];
+var HAS_DATE_RANGE = { prop: "dateRange", falsy: true };
+var TEXT_PROPERTIES = {
+  color: S.color(),
+  textAlign: S.textAlign(),
+  fontFamily: S.fontFamily(),
+  fontWeight: S.fontWeight(),
+  fontSize: S.fontSize(),
+  lineHeight: S.num(),
+  textDecoration: S.enum(TEXT_DECORATION4)
+};
+var BOX_PROPERTIES = {
+  width: S.num(),
+  height: S.num(),
+  borderWidth: S.num(),
+  borderRadius: S.num(),
+  borderColor: S.color(),
+  paddingTop: S.num(),
+  paddingBottom: S.num(),
+  paddingHorizontal: S.num(),
+  paddingVertical: S.num(),
+  marginHorizontal: S.num(),
+  marginVertical: S.num(),
+  backgroundColor: S.color(),
+  shadowOffsetX: S.num(),
+  shadowOffsetY: S.num(),
+  shadowBlurRadius: S.num(),
+  shadowSpreadRadius: S.num(),
+  shadowColor: S.color()
+};
+var chartManifest = {
+  ...base,
+  id: "Chart" /* Chart */,
+  name: "Chart",
+  description: "Before/after comparison line chart with badges and axis labels.",
+  category: "media",
+  searchText: "media, chart, graph, line",
+  props: {
+    lineType: select("Line type", LINE_TYPES, { summary: true, required: true }),
+    leftBadge: text("Left badge", { required: true }),
+    rightBadge: text("Right badge", { required: true }),
+    x1Label: text("X1 label", { when: HAS_DATE_RANGE }),
+    x2Label: text("X2 label", { when: HAS_DATE_RANGE }),
+    dateRange: num("Date range", { units: DATE_RANGE_UNITS, stored: "value-unit" }),
+    // Stored as a plain number; only the props panel wraps it in `{ value, unit: 'ms' }` for its input.
+    animationDurationMs: num("Animation duration (ms)", { nullable: true })
+  },
+  styles: {
+    container: container(),
+    chart: styleGroup(
+      {
+        // Crossed (primary → colorEnd) to match the chart panel's theme fallbacks.
+        colorPrimary: { ...S.color(), themeDefault: "loader.colorEnd" },
+        colorSecondary: { ...S.color(), themeDefault: "loader.colorStart" },
+        colorBackground: S.color(),
+        lineWidth: S.num(),
+        gridLinesColor: S.color(),
+        dashWidth: S.num(),
+        leftPointBgColor: S.color(),
+        rightPointBgColor: S.color()
+      },
+      { label: "Chart" }
+    ),
+    badges: styleGroup(
+      {
+        ...TEXT_PROPERTIES,
+        ...BOX_PROPERTIES,
+        leftBadgeColor: S.color(),
+        rightBadgeColor: S.color(),
+        leftBadgeBgColor: S.color(),
+        rightBadgeBgColor: S.color()
+      },
+      { label: "Badges" }
+    ),
+    xAxis: styleGroup(
+      {
+        ...TEXT_PROPERTIES,
+        x1LabelColor: S.color(),
+        x2LabelColor: S.color(),
+        // Any `{ value, unit }`, not `S.fontSize()`'s px/em: that is its stored contract. No panel
+        // writes it and no renderer reads it.
+        xLabelFontSize: S.num()
+      },
+      { label: "X Axis" }
+    )
+  },
+  ssr: "hydrate",
+  presets: [
+    {
+      id: "chart",
+      label: "Chart",
+      searchText: "media, chart, graph, line",
+      preview: {
+        styles: {
+          container: {
+            backgroundColor: { unit: "hex", value: "#eee" },
+            borderRadius: { value: 8, unit: "px" },
+            paddingHorizontal: { value: 16, unit: "px" }
+          },
+          chart: {
+            lineWidth: { value: 16, unit: "px" },
+            dashWidth: { value: 0, unit: "px" },
+            colorPrimary: { value: "#5985ff", unit: "hex" },
+            colorSecondary: { value: "#5985ff", unit: "hex" },
+            leftPointBgColor: { unit: "hex", value: "#eee" },
+            rightPointBgColor: { unit: "hex", value: "#eee" }
+          },
+          badges: {
+            fontSize: { value: 12, unit: "px" },
+            fontWeight: { value: 600 }
+          },
+          xAxis: {
+            fontSize: { value: 12, unit: "px" },
+            fontWeight: { value: 600 }
+          }
+        },
+        props: { lineType: "exp-up", leftBadge: "", rightBadge: "" }
+      }
+    }
+  ],
+  inspector: {
+    props: "normalized",
+    styles: "generic",
+    reason: "date-range mode and custom x-label mode clear each other"
+  }
+};
+
+// ../../packages/common/src/elements/manifests/index.ts
+var NATIVE_MANIFESTS = [
+  buttonManifest,
+  timerManifest,
+  inputManifest,
+  optionsManifest,
+  containerManifest,
+  planManifest,
+  planPickerManifest,
+  checkoutManifest,
+  textManifest,
+  imageManifest,
+  videoManifest,
+  lottieManifest,
+  htmlManifest,
+  spinnerManifest,
+  loaderManifest,
+  listManifest,
+  faqManifest,
+  reviewsManifest,
+  popupManifest,
+  containerCarouselManifest,
+  processingManifest,
+  datePickerManifest,
+  pricePickerManifest,
+  walletButtonManifest,
+  oauthButtonManifest,
+  cookieConsentManifest,
+  authorizationManifest,
+  customerCarouselManifest,
+  scratchManifest,
+  totalsManifest,
+  chartManifest
+];
+
+// ../../packages/common/src/constants/browser-names.ts
 var Browser = /* @__PURE__ */ ((Browser2) => {
   Browser2["Instagram"] = "instagram";
   Browser2["Facebook"] = "facebook";
@@ -16137,6 +22193,27 @@ var Browser = /* @__PURE__ */ ((Browser2) => {
   return Browser2;
 })(Browser || {});
 
+// ../../packages/common/src/constants/browsers.ts
+var BROWSER_OPTIONS = {
+  Regular: [
+    { value: "chrome" /* Chrome */, label: "Chrome" },
+    { value: "firefox" /* Firefox */, label: "Firefox" },
+    { value: "safari" /* Safari */, label: "Safari" },
+    { value: "edge" /* Edge */, label: "Edge" },
+    { value: "opera" /* Opera */, label: "Opera" },
+    { value: "ie" /* IE */, label: "IE" }
+  ],
+  "In-App": [
+    { value: "instagram" /* Instagram */, label: "Instagram" },
+    { value: "facebook" /* Facebook */, label: "Facebook" },
+    { value: "facebook-messenger" /* FacebookMessenger */, label: "Facebook Messenger" },
+    { value: "whatsapp" /* WhatsApp */, label: "WhatsApp" },
+    { value: "telegram" /* Telegram */, label: "Telegram" },
+    { value: "line" /* Line */, label: "Line" },
+    { value: "twitter" /* Twitter */, label: "Twitter" }
+  ]
+};
+
 // ../../packages/common/src/constants/os.ts
 var OperatingSystem = /* @__PURE__ */ ((OperatingSystem2) => {
   OperatingSystem2["Other"] = "other";
@@ -16144,6 +22221,28 @@ var OperatingSystem = /* @__PURE__ */ ((OperatingSystem2) => {
   OperatingSystem2["iOS"] = "ios";
   return OperatingSystem2;
 })(OperatingSystem || {});
+
+// ../../packages/common/src/constants/payment-in-progress.ts
+var PaymentInProgress = /* @__PURE__ */ ((PaymentInProgress2) => {
+  PaymentInProgress2["Yes"] = "yes";
+  PaymentInProgress2["No"] = "no";
+  return PaymentInProgress2;
+})(PaymentInProgress || {});
+
+// ../../packages/common/src/constants/card-networks.ts
+var CARD_NETWORKS = [
+  "VISA",
+  "MASTERCARD",
+  "AMEX",
+  "DISCOVER",
+  "JCB",
+  "MAESTRO",
+  "DINERS_CLUB",
+  "UNIONPAY",
+  "CARTES_BANCAIRES",
+  "ELO",
+  "EFTPOS"
+];
 
 // ../../packages/common/src/constants/money.ts
 var Currency = /* @__PURE__ */ ((Currency3) => {
@@ -16168,6 +22267,7 @@ var Currency = /* @__PURE__ */ ((Currency3) => {
   Currency3["SouthAfricanRand"] = "ZAR";
   Currency3["TurkishLira"] = "TRY";
   Currency3["UAEDirham"] = "AED";
+  Currency3["SaudiRiyal"] = "SAR";
   Currency3["ArgentinePeso"] = "ARS";
   Currency3["DanishKrone"] = "DKK";
   Currency3["ThaiBaht"] = "THB";
@@ -16183,6 +22283,91 @@ var Currency = /* @__PURE__ */ ((Currency3) => {
   Currency3["BelarusianRuble"] = "BYN";
   Currency3["KazakhstaniTenge"] = "KZT";
   Currency3["HungarianForint"] = "HUF";
+  Currency3["IsraeliShekel"] = "ILS";
+  Currency3["ArmenianDram"] = "AMD";
+  Currency3["Kwanza"] = "AOA";
+  Currency3["ArubanFlorin"] = "AWG";
+  Currency3["AzerbaijanianManat"] = "AZN";
+  Currency3["ConvertibleMark"] = "BAM";
+  Currency3["BarbadosDollar"] = "BBD";
+  Currency3["Taka"] = "BDT";
+  Currency3["BurundiFranc"] = "BIF";
+  Currency3["BermudianDollar"] = "BMD";
+  Currency3["BruneiDollar"] = "BND";
+  Currency3["Boliviano"] = "BOB";
+  Currency3["BahamianDollar"] = "BSD";
+  Currency3["Ngultrum"] = "BTN";
+  Currency3["Pula"] = "BWP";
+  Currency3["BelizeDollar"] = "BZD";
+  Currency3["CongoleseFranc"] = "CDF";
+  Currency3["CostaRicanColon"] = "CRC";
+  Currency3["CapeVerdeEscudo"] = "CVE";
+  Currency3["DjiboutiFranc"] = "DJF";
+  Currency3["DominicanPeso"] = "DOP";
+  Currency3["AlgerianDinar"] = "DZD";
+  Currency3["EgyptianPound"] = "EGP";
+  Currency3["EthiopianBirr"] = "ETB";
+  Currency3["FijiDollar"] = "FJD";
+  Currency3["FalklandIslandsPound"] = "FKP";
+  Currency3["Lari"] = "GEL";
+  Currency3["GhanaCedi"] = "GHS";
+  Currency3["GibraltarPound"] = "GIP";
+  Currency3["Dalasi"] = "GMD";
+  Currency3["GuineaFranc"] = "GNF";
+  Currency3["Quetzal"] = "GTQ";
+  Currency3["GuyanaDollar"] = "GYD";
+  Currency3["Lempira"] = "HNL";
+  Currency3["Gourde"] = "HTG";
+  Currency3["JamaicanDollar"] = "JMD";
+  Currency3["KenyanShilling"] = "KES";
+  Currency3["Som"] = "KGS";
+  Currency3["Riel"] = "KHR";
+  Currency3["ComoroFranc"] = "KMF";
+  Currency3["CaymanIslandsDollar"] = "KYD";
+  Currency3["SriLankaRupee"] = "LKR";
+  Currency3["LiberianDollar"] = "LRD";
+  Currency3["Loti"] = "LSL";
+  Currency3["MoroccanDirham"] = "MAD";
+  Currency3["MoldovanLeu"] = "MDL";
+  Currency3["Denar"] = "MKD";
+  Currency3["Tugrik"] = "MNT";
+  Currency3["Pataca"] = "MOP";
+  Currency3["MauritiusRupee"] = "MUR";
+  Currency3["Rufiyaa"] = "MVR";
+  Currency3["Kwacha"] = "MWK";
+  Currency3["MozambiqueMetical"] = "MZN";
+  Currency3["NamibiaDollar"] = "NAD";
+  Currency3["Naira"] = "NGN";
+  Currency3["CordobaOro"] = "NIO";
+  Currency3["NepaleseRupee"] = "NPR";
+  Currency3["Balboa"] = "PAB";
+  Currency3["Kina"] = "PGK";
+  Currency3["PakistanRupee"] = "PKR";
+  Currency3["Zloty"] = "PLN";
+  Currency3["Guarani"] = "PYG";
+  Currency3["QatariRial"] = "QAR";
+  Currency3["NewRomanianLeu"] = "RON";
+  Currency3["RwandaFranc"] = "RWF";
+  Currency3["SolomonIslandsDollar"] = "SBD";
+  Currency3["SeychellesRupee"] = "SCR";
+  Currency3["SaintHelenaPound"] = "SHP";
+  Currency3["Leone"] = "SLE";
+  Currency3["SurinamDollar"] = "SRD";
+  Currency3["Lilangeni"] = "SZL";
+  Currency3["Somoni"] = "TJS";
+  Currency3["PaAnga"] = "TOP";
+  Currency3["TrinidadAndTobagoDollar"] = "TTD";
+  Currency3["NewTaiwanDollar"] = "TWD";
+  Currency3["TanzanianShilling"] = "TZS";
+  Currency3["UzbekistanSum"] = "UZS";
+  Currency3["Dong"] = "VND";
+  Currency3["Vatu"] = "VUV";
+  Currency3["Tala"] = "WST";
+  Currency3["CfaFrancBeac"] = "XAF";
+  Currency3["EastCaribbeanDollar"] = "XCD";
+  Currency3["CfaFrancBceao"] = "XOF";
+  Currency3["CfpFranc"] = "XPF";
+  Currency3["ZambianKwacha"] = "ZMW";
   return Currency3;
 })(Currency || {});
 
@@ -16205,8 +22390,11 @@ var StripeCheckoutFlow = /* @__PURE__ */ ((StripeCheckoutFlow2) => {
   return StripeCheckoutFlow2;
 })(StripeCheckoutFlow || {});
 
+// ../../packages/common/src/types/prototype.ts
+var PROGRESS_BAR_TYPES = ["segments", "line", "groups"];
+
 // ../../packages/common/src/utils/units.ts
-var TEXT_DECORATION_VALUES = [
+var TEXT_DECORATION_VALUES2 = [
   "none",
   "underline",
   "overline",
@@ -16214,10 +22402,17 @@ var TEXT_DECORATION_VALUES = [
   "inherit"
 ];
 var TEXT_ALIGN_VALUES = ["left", "center", "right"];
-var VERTICAL_ALIGN_VALUES = ["baseline", "middle", "bottom"];
-var JUSTIFY_VALUES = ["start", "center", "end"];
-var OBJECT_FIT_VALUES = ["contain", "fill", "cover"];
-var CONTAINER_ORIENTATION_VALUES = ["horizontal", "vertical"];
+
+// ../../packages/common/src/types/actions.ts
+var PAYMENT_FAILURE_REASONS = [
+  "generic",
+  "cancelled_by_user",
+  "insufficient_funds",
+  "invalid_card_details",
+  "do_not_honor",
+  "transaction_not_allowed",
+  "fraud"
+];
 
 // ../../packages/common/src/constants/actions.ts
 var ACTION_CANCEL_SUBSCRIPTION = "cancelSubscription";
@@ -16227,30 +22422,27 @@ var ACTION_RESUME_SUBSCRIPTION = "resumeSubscription";
 var ACTION_SWAP_SUBSCRIPTION = "swapSubscription";
 
 // ../../packages/common/src/types/prototype.schema.ts
-var schemaObject = (shape) => z.object(shape);
-var nullish = (s) => s.nullable().optional();
-var makeOptionalNullableShape = (shape) => (
-  // @ts-expect-error todo: fix types
-  Object.fromEntries(
-    Object.entries(shape).map(([key, value]) => [
-      key,
-      value.nullable().optional()
-    ])
-  )
-);
-var optionalNullableObjectFromShape = (shape) => schemaObject(makeOptionalNullableShape(shape));
-var fontCategorySchema = z.enum(["sans-serif", "serif", "display", "handwriting", "monospace"]);
-var backgroundSizeSchema = z.enum(["auto", "cover", "contain"]);
-var horizontalAlignEnum = z.enum(TEXT_ALIGN_VALUES);
-var startCenterEndEnum = z.enum(JUSTIFY_VALUES);
-var startCenterEndStretchEnum = z.enum(["start", "center", "end", "stretch"]);
-var objectFitEnum = z.enum(OBJECT_FIT_VALUES);
-var serverZoneEnum = z.enum(["US", "EU"]);
-var planPeriodEnum = z.enum(["day", "week", "month", "year"]);
-var shapeOrNoneEnum = z.enum(["shape", "none"]);
+var schemaObject = (shape) => z2.object(shape);
+var nullables = /* @__PURE__ */ new WeakMap();
+var nullishes = /* @__PURE__ */ new WeakMap();
+function shared(cache, inner, build) {
+  let wrapper = cache.get(inner);
+  if (!wrapper) {
+    wrapper = build();
+    cache.set(inner, wrapper);
+  }
+  return wrapper;
+}
+var nullable = (inner) => shared(nullables, inner, () => inner.nullable());
+var nullish = (inner) => shared(nullishes, inner, () => inner.nullable().optional());
+var fontCategorySchema = z2.enum(["sans-serif", "serif", "display", "handwriting", "monospace"]);
+var backgroundSizeSchema = z2.enum(["auto", "cover", "contain"]);
+var horizontalAlignEnum = z2.enum(TEXT_ALIGN_VALUES);
+var serverZoneEnum = z2.enum(["US", "EU"]);
+var planPeriodEnum = z2.enum(["day", "week", "month", "year"]);
 var unitNumberSchema = schemaObject({
-  value: z.number().nullable(),
-  unit: z.string().optional()
+  value: z2.number().nullable(),
+  unit: z2.string().optional()
 });
 var unitUniqueSchema = (valueSchema) => schemaObject({
   value: valueSchema
@@ -16258,57 +22450,60 @@ var unitUniqueSchema = (valueSchema) => schemaObject({
 var unitColorSchema = schemaObject({
   // There might be cases like `color: {}` in existing prototypes.
   // It would be better to normalize this and enforce a stricter schema, but I'm not sure whether this appears only in legacy prototypes.
-  value: z.string().nullish(),
-  unit: z.literal("hex").optional()
+  value: z2.string().nullish(),
+  unit: z2.literal("hex").optional()
 });
 var unitFontFamilySchema = schemaObject({
-  value: z.string(),
-  unit: z.enum(["google", "user", "cdn", "inherit"]),
+  value: z2.string(),
+  unit: z2.enum(["google", "user", "cdn", "inherit"]),
   meta: fontCategorySchema.optional()
 });
 var unitFontSizeSchema = schemaObject({
-  value: z.number().nullable(),
-  unit: z.enum(["px", "em"])
+  value: z2.number().nullable(),
+  unit: z2.enum(["px", "em"])
 });
 var unitFontWeightSchema = schemaObject({
-  value: z.union([z.literal("inherit"), z.number().int()])
+  value: z2.union([z2.literal("inherit"), z2.number().int()])
 });
 var unitTextAlignSchema = schemaObject({
   value: horizontalAlignEnum
 });
 var unitTextDecorationSchema = schemaObject({
-  value: z.enum(TEXT_DECORATION_VALUES)
+  value: z2.enum(TEXT_DECORATION_VALUES2)
 });
 var unitBackgroundImageSchema = schemaObject({
-  value: z.string().nullish(),
-  repeat: z.enum(["no-repeat", "repeat", "repeat-x", "repeat-y"]).optional(),
-  position: z.enum(["center", "top", "bottom", "left", "right"]).optional(),
+  value: z2.string().nullish(),
+  repeat: z2.enum(["no-repeat", "repeat", "repeat-x", "repeat-y"]).optional(),
+  position: z2.enum(["center", "top", "bottom", "left", "right"]).optional(),
   size: backgroundSizeSchema.optional()
 });
 var unitBackgroundVideoSchema = schemaObject({
-  url: z.string().nullish(),
-  position: z.enum(["center", "top", "bottom"]).optional(),
+  url: z2.string().nullish(),
+  position: z2.enum(["center", "top", "bottom"]).optional(),
   size: backgroundSizeSchema.optional()
 });
-var unitElementPositionSchema = unitUniqueSchema(z.enum(["fixed", "static", "float", "sticky"]));
-var unitNumberUniqueSchema = unitUniqueSchema(z.number().nullable());
+var unitElementPositionSchema = unitUniqueSchema(z2.enum(["fixed", "static", "float", "sticky"]));
+var unitNumberUniqueSchema = unitUniqueSchema(z2.number().nullable());
 var unitTextAlignWithUndefinedSchema = nullish(unitTextAlignSchema);
 var unitDateSchema = schemaObject({
-  value: z.number().nullable(),
-  unit: z.enum(["days", "months", "years"]),
+  value: z2.number().nullable(),
+  unit: z2.enum(["days", "months", "years"]),
   // `type` is not used at runtime — the runtime always treats min/max as relative dates.
   // Kept for schema compatibility; safe to omit when setting via AI tools.
-  type: z.literal("relative").optional()
+  type: z2.literal("relative").optional()
 });
 var durationObjectSchema = schemaObject({
-  value: z.number().nullable(),
-  unit: z.enum(["s", "m", "h"])
+  value: z2.number().nullable(),
+  unit: z2.enum(["s", "m", "h"])
 });
-var paymentProviderSchema = z.nativeEnum(PaymentProvider);
-var paymentMethodTypeSchema = z.nativeEnum(PaymentMethodType);
-var authorizationProviderSchema = z.nativeEnum(AuthorizationProvider);
-var authProviderSchema = z.nativeEnum(AuthProvider);
-var oauthProviderSchema = z.nativeEnum(OAuthProvider);
+var chartDateRangeSchema = schemaObject({
+  value: z2.number(),
+  unit: planPeriodEnum
+});
+var paymentProviderSchema = z2.nativeEnum(PaymentProvider);
+var paymentMethodTypeSchema = z2.nativeEnum(PaymentMethodType);
+var authorizationProviderSchema = z2.nativeEnum(AuthorizationProvider);
+var authProviderSchema = z2.nativeEnum(AuthProvider);
 var textPropertiesSchema = schemaObject({
   color: unitColorSchema,
   textAlign: unitTextAlignSchema,
@@ -16346,11 +22541,9 @@ var boxShadowPropertiesSchema = schemaObject({
   shadowColor: nullish(unitColorSchema)
 });
 var boxPropertiesSchema = dimensionPropertiesSchema.merge(borderPropertiesSchema).merge(spacingPropertiesSchema).merge(backgroundPropertiesSchema).merge(boxShadowPropertiesSchema);
-var partialTextPropertiesSchema = optionalNullableObjectFromShape(textPropertiesSchema.shape);
-var partialBoxPropertiesSchema = optionalNullableObjectFromShape(boxPropertiesSchema.shape);
 var containerSpacingStylesSchema = schemaObject({
   spacingTop: nullish(unitNumberSchema),
-  spacingBottom: nullish(unitNumberSchema).describe(
+  spacingBottom: nullish(unitNumberSchema).optional().describe(
     "Gap below the element. On a fixed element this is the gap to the NEXT fixed element, not a distance from the screen edge. Omit to inherit the theme default."
   ),
   spacingHorizontal: nullish(unitNumberSchema)
@@ -16371,7 +22564,7 @@ var containerBoxShadowStylesSchema = schemaObject({
   shadowColor: nullish(unitColorSchema)
 });
 var containerStylesSchema = containerSpacingStylesSchema.extend(boxStylesSchema.shape).extend(containerBoxShadowStylesSchema.shape).extend({
-  position: nullish(unitElementPositionSchema).describe(
+  position: nullish(unitElementPositionSchema).optional().describe(
     '"fixed" pins the element into the bottom attached stack (fixed elements stack in document order); "static"/absent = normal flow.'
   ),
   bottom: nullish(unitNumberSchema),
@@ -16381,54 +22574,54 @@ var containerStylesSchema = containerSpacingStylesSchema.extend(boxStylesSchema.
   align: nullish(unitTextAlignSchema)
 });
 var jsonSwitchInputValueExpressionSchema = schemaObject({
-  type: z.literal("switch_input_value"),
-  inputId: z.string().nullable().describe("Id of the source Options/Plans/Input element whose answer picks the branch."),
+  type: z2.literal("switch_input_value"),
+  inputId: z2.string().nullable().describe("Id of the source Options/Plans/Input element whose answer picks the branch."),
   // TODO: replace z.unknown() with a strict DSL value schema.
-  values: z.array(z.tuple([z.string(), z.unknown()])).describe(
+  values: z2.array(z2.tuple([z2.string(), z2.unknown()])).describe(
     "Array of [key, target] pairs. Under strict matching (the default), keys are option/plan ids \u2014 never option values or labels. Target: a screen id, or null for the next screen in tree order; unmatched answers also go to the next screen in tree order."
   ),
-  strict: z.boolean().optional().describe("Default true: keys match option/plan ids. false: keys match typed/option values.")
+  strict: z2.boolean().optional().describe("Default true: keys match option/plan ids. false: keys match typed/option values.")
 });
-var jsonActionExpressionWithConstValueSchema = (valueSchema) => z.union([
+var jsonActionExpressionWithConstValueSchema = (valueSchema) => z2.union([
   schemaObject({
-    type: z.literal("const" /* Const */),
+    type: z2.literal("const" /* Const */),
     value: valueSchema
   }),
   jsonSwitchInputValueExpressionSchema
 ]);
 var jsonSwitchTrafficTypeSchema = schemaObject({
-  type: z.literal("switch_traffic_type"),
-  values: z.array(z.tuple([z.nativeEnum(TrafficType), z.union([z.string(), z.null()])]))
+  type: z2.literal("switch_traffic_type"),
+  values: z2.array(z2.tuple([z2.nativeEnum(TrafficType), z2.union([z2.string(), z2.null()])]))
 });
-var navigateActionPayloadExpressionSchema = z.union([
-  jsonActionExpressionWithConstValueSchema(z.string().nullable()),
+var navigateActionPayloadExpressionSchema = z2.union([
+  jsonActionExpressionWithConstValueSchema(z2.string().nullable()),
   jsonSwitchTrafficTypeSchema
 ]);
 var linkActionPayloadExpressionSchema = jsonActionExpressionWithConstValueSchema(
   schemaObject({
-    href: z.string(),
-    target: z.enum(["_blank", "_self"]).optional(),
-    cta: z.boolean().optional()
+    href: z2.string(),
+    target: z2.enum(["_blank", "_self"]).optional(),
+    cta: z2.boolean().optional()
   })
 );
 var scrollActionPayloadExpressionSchema = jsonActionExpressionWithConstValueSchema(
   schemaObject({
-    elementId: z.string().nullable()
+    elementId: z2.string().nullable()
   })
 );
 var visibilityActionPayloadExpressionSchema = jsonActionExpressionWithConstValueSchema(
   schemaObject({
-    elementId: z.string().nullable(),
-    value: z.enum(["visible", "hidden", "toggle"])
+    elementId: z2.string().nullable(),
+    value: z2.enum(["visible", "hidden", "toggle"])
   })
 );
 var checkoutActionPayloadExpressionSchema = jsonActionExpressionWithConstValueSchema(
-  z.lazy(() => providerCheckoutRawConfigSchema)
+  z2.lazy(() => providerCheckoutRawConfigSchema)
 );
-var jsonActionSchema = z.lazy(() => jsonActionUnionSchema);
+var jsonActionSchema = z2.lazy(() => jsonActionUnionSchema);
 var actionSuccessFailPayloadValueSchema = schemaObject({
-  successAction: jsonActionSchema.optional().nullable(),
-  failAction: jsonActionSchema.optional().nullable()
+  successAction: nullish(jsonActionSchema),
+  failAction: nullish(jsonActionSchema)
 });
 var cancelSubscriptionActionPayloadExpressionSchema = jsonActionExpressionWithConstValueSchema(
   actionSuccessFailPayloadValueSchema
@@ -16436,8 +22629,8 @@ var cancelSubscriptionActionPayloadExpressionSchema = jsonActionExpressionWithCo
 var pauseAndRetentionActionPayloadExpressionSchema = jsonActionExpressionWithConstValueSchema(
   actionSuccessFailPayloadValueSchema.extend({
     period: schemaObject({
-      interval: z.enum(["day", "week", "month", "year"]),
-      value: z.number()
+      interval: z2.enum(["day", "week", "month", "year"]),
+      value: z2.number()
     }).nullable().optional()
   })
 );
@@ -16452,31 +22645,31 @@ var swapEnvConfigSchema = (shape) => schemaObject({
   production: schemaObject(shape).optional()
 });
 var swapSubscriptionStripeProviderPayloadSchema = schemaObject({
-  enabled: z.boolean(),
-  provider: z.literal("stripe" /* Stripe */),
+  enabled: z2.boolean(),
+  provider: z2.literal("stripe" /* Stripe */),
   config: swapEnvConfigSchema({
-    priceId: z.string(),
-    trialPriceId: z.string().optional(),
-    accountId: z.string().optional()
+    priceId: z2.string(),
+    trialPriceId: z2.string().optional(),
+    accountId: z2.string().optional()
   }).extend({
-    flow: z.nativeEnum(StripeCheckoutFlow).optional(),
-    trialPeriodDays: z.number().optional()
+    flow: z2.nativeEnum(StripeCheckoutFlow).optional(),
+    trialPeriodDays: z2.number().optional()
   }).optional()
 });
 var swapSubscriptionPaddleProviderPayloadSchema = schemaObject({
-  enabled: z.boolean(),
-  provider: z.literal("paddle" /* Paddle */),
-  config: swapEnvConfigSchema({ priceId: z.string() }).optional()
+  enabled: z2.boolean(),
+  provider: z2.literal("paddle" /* Paddle */),
+  config: swapEnvConfigSchema({ priceId: z2.string() }).optional()
 });
 var swapSubscriptionSolidgateProviderPayloadSchema = schemaObject({
-  enabled: z.boolean(),
-  provider: z.literal("solidgate" /* Solidgate */),
-  config: swapEnvConfigSchema({ productId: z.string() }).optional()
+  enabled: z2.boolean(),
+  provider: z2.literal("solidgate" /* Solidgate */),
+  config: swapEnvConfigSchema({ productId: z2.string() }).optional()
 });
 var swapSubscriptionPrimerProviderPayloadSchema = schemaObject({
-  enabled: z.boolean(),
-  provider: z.literal("primer" /* Primer */),
-  config: swapEnvConfigSchema({ pricePointId: z.string() }).optional()
+  enabled: z2.boolean(),
+  provider: z2.literal("primer" /* Primer */),
+  config: swapEnvConfigSchema({ pricePointId: z2.string() }).optional()
 });
 var swapSubscriptionProvidersSchema = schemaObject({
   ["stripe" /* Stripe */]: swapSubscriptionStripeProviderPayloadSchema.optional(),
@@ -16485,75 +22678,78 @@ var swapSubscriptionProvidersSchema = schemaObject({
   ["primer" /* Primer */]: swapSubscriptionPrimerProviderPayloadSchema.optional()
 });
 var deprecatedSwapSubscriptionPayloadValueSchema = schemaObject({
-  enabled: z.boolean().optional(),
-  successAction: jsonActionSchema.optional().nullable(),
-  failAction: jsonActionSchema.optional().nullable(),
-  provider: z.enum(["stripe" /* Stripe */, "paddle" /* Paddle */]).optional().nullable(),
-  sandboxPriceId: z.string().optional().nullable(),
-  productionPriceId: z.string().optional().nullable()
+  enabled: z2.boolean().optional(),
+  successAction: nullish(jsonActionSchema),
+  failAction: nullish(jsonActionSchema),
+  provider: z2.enum(["stripe" /* Stripe */, "paddle" /* Paddle */]).optional().nullable(),
+  sandboxPriceId: z2.string().optional().nullable(),
+  productionPriceId: z2.string().optional().nullable()
 });
 var swapSubscriptionActionPayloadExpressionSchema = jsonActionExpressionWithConstValueSchema(
-  z.union([
+  z2.union([
     schemaObject({
       providers: swapSubscriptionProvidersSchema,
-      successAction: jsonActionSchema.optional().nullable(),
-      failAction: jsonActionSchema.optional().nullable()
+      successAction: nullish(jsonActionSchema),
+      failAction: nullish(jsonActionSchema)
     }),
     deprecatedSwapSubscriptionPayloadValueSchema
   ])
 );
 var jsonNavigateActionSchema = schemaObject({
-  type: z.literal("navigate"),
+  type: z2.literal("navigate"),
   payload: navigateActionPayloadExpressionSchema.optional().nullable(),
-  delayMs: z.number().optional()
+  delayMs: z2.number().optional()
 });
 var jsonVisibilityActionSchema = schemaObject({
-  type: z.literal("visibility"),
+  type: z2.literal("visibility"),
   payload: visibilityActionPayloadExpressionSchema.optional().nullable(),
-  delayMs: z.number().optional()
+  delayMs: z2.number().optional()
 });
 var jsonCheckoutActionSchema = schemaObject({
-  type: z.literal("checkout"),
+  type: z2.literal("checkout"),
   payload: checkoutActionPayloadExpressionSchema.optional().nullable(),
-  delayMs: z.number().optional(),
-  showFallbackCheckout: z.boolean().optional()
+  delayMs: z2.number().optional(),
+  showFallbackCheckout: z2.boolean().optional(),
+  oneClickCardSilent: z2.boolean().optional(),
+  oneClickCardNetworks: z2.array(z2.enum(CARD_NETWORKS)).optional(),
+  oneClickWalletConfirm: z2.boolean().optional()
 });
 var jsonLinkActionSchema = schemaObject({
-  type: z.literal("link"),
+  type: z2.literal("link"),
   payload: linkActionPayloadExpressionSchema.optional().nullable(),
-  delayMs: z.number().optional()
+  delayMs: z2.number().optional()
 });
 var jsonScrollActionSchema = schemaObject({
-  type: z.literal("scroll"),
+  type: z2.literal("scroll"),
   payload: scrollActionPayloadExpressionSchema.optional().nullable(),
-  delayMs: z.number().optional()
+  delayMs: z2.number().optional()
 });
 var jsonCancelSubscriptionActionSchema = schemaObject({
-  type: z.literal(ACTION_CANCEL_SUBSCRIPTION),
+  type: z2.literal(ACTION_CANCEL_SUBSCRIPTION),
   payload: cancelSubscriptionActionPayloadExpressionSchema.optional().nullable(),
-  delayMs: z.number().optional()
+  delayMs: z2.number().optional()
 });
 var jsonPauseAndRetentionActionSchema = schemaObject({
-  type: z.literal(ACTION_PAUSE_AND_RETENTION_SUBSCRIPTION),
+  type: z2.literal(ACTION_PAUSE_AND_RETENTION_SUBSCRIPTION),
   payload: pauseAndRetentionActionPayloadExpressionSchema.optional().nullable(),
-  delayMs: z.number().optional()
+  delayMs: z2.number().optional()
 });
 var jsonPauseSubscriptionActionSchema = schemaObject({
-  type: z.literal(ACTION_PAUSE_SUBSCRIPTION),
+  type: z2.literal(ACTION_PAUSE_SUBSCRIPTION),
   payload: pauseSubscriptionActionPayloadExpressionSchema.optional().nullable(),
-  delayMs: z.number().optional()
+  delayMs: z2.number().optional()
 });
 var jsonResumeSubscriptionActionSchema = schemaObject({
-  type: z.literal(ACTION_RESUME_SUBSCRIPTION),
+  type: z2.literal(ACTION_RESUME_SUBSCRIPTION),
   payload: resumeSubscriptionActionPayloadExpressionSchema.optional().nullable(),
-  delayMs: z.number().optional()
+  delayMs: z2.number().optional()
 });
 var jsonSwapSubscriptionActionSchema = schemaObject({
-  type: z.literal(ACTION_SWAP_SUBSCRIPTION),
+  type: z2.literal(ACTION_SWAP_SUBSCRIPTION),
   payload: swapSubscriptionActionPayloadExpressionSchema.optional().nullable(),
-  delayMs: z.number().optional()
+  delayMs: z2.number().optional()
 });
-var jsonActionUnionSchema = z.discriminatedUnion("type", [
+var jsonActionUnionSchema = z2.discriminatedUnion("type", [
   jsonNavigateActionSchema,
   jsonVisibilityActionSchema,
   jsonCheckoutActionSchema,
@@ -16565,16 +22761,16 @@ var jsonActionUnionSchema = z.discriminatedUnion("type", [
   jsonResumeSubscriptionActionSchema,
   jsonSwapSubscriptionActionSchema
 ]);
-var nullableString = z.string().nullable();
+var nullableString = z2.string().nullable();
 var optionalNullableString = nullableString.optional();
 var userFontDefinitionSchema = schemaObject({
-  family: z.string(),
+  family: z2.string(),
   // variants: z.record(z.string(), z.string()).default({}),
   category: fontCategorySchema
 });
 var prototypeProgressBarSchema = schemaObject({
-  segments: z.number().int(),
-  type: z.enum(PROGRESS_BAR_TYPES)
+  segments: z2.number().int(),
+  type: z2.enum(PROGRESS_BAR_TYPES)
 });
 var prototypeMetaSchema = schemaObject({
   title: optionalNullableString,
@@ -16584,185 +22780,183 @@ var prototypeMetaSchema = schemaObject({
     image: optionalNullableString
   }).optional(),
   icon: schemaObject({
-    ico32: z.string(),
-    png180: z.string(),
-    png192: z.string()
+    ico32: z2.string(),
+    png180: z2.string(),
+    png192: z2.string()
   }).optional()
 });
 var prototypeAnalyticsSchema = schemaObject({
-  hotjar: schemaObject({ siteId: z.string() }).optional(),
-  google: schemaObject({ measurementId: z.string() }).optional(),
-  gtm: schemaObject({ tag: z.string() }).optional(),
-  pinterest: schemaObject({ tag: z.string() }).optional(),
-  snapchat: schemaObject({ tag: z.string() }).optional(),
+  hotjar: schemaObject({ siteId: z2.string() }).optional(),
+  google: schemaObject({ measurementId: z2.string() }).optional(),
+  gtm: schemaObject({ tag: z2.string() }).optional(),
+  pinterest: schemaObject({ tag: z2.string() }).optional(),
+  snapchat: schemaObject({ tag: z2.string() }).optional(),
   x: schemaObject({
-    pixelId: z.string(),
+    pixelId: z2.string(),
     // eventsMap: z.record(z.string(), z.string()),
-    isCapiEnabled: z.boolean()
+    isCapiEnabled: z2.boolean()
   }).optional(),
-  metaPixel: schemaObject({ id: z.string() }).optional(),
+  metaPixel: schemaObject({ id: z2.string() }).optional(),
   amplitude: schemaObject({
-    apiKey: z.string(),
+    apiKey: z2.string(),
     serverZone: serverZoneEnum.optional(),
-    sessionReplayEnabled: z.boolean().optional(),
-    sessionReplaySampleRate: z.number().optional(),
-    crossDomainDeviceId: z.boolean().optional(),
-    disableDefaultEvents: z.boolean().optional(),
-    withCustomUrl: z.boolean().optional(),
+    sessionReplayEnabled: z2.boolean().optional(),
+    sessionReplaySampleRate: z2.number().optional(),
+    crossDomainDeviceId: z2.boolean().optional(),
+    disableDefaultEvents: z2.boolean().optional(),
+    withCustomUrl: z2.boolean().optional(),
     custom: schemaObject({
       url: schemaObject({
-        production: z.string(),
-        sandbox: z.string()
+        production: z2.string(),
+        sandbox: z2.string()
       }),
       apiKey: schemaObject({
-        production: z.string(),
-        sandbox: z.string()
+        production: z2.string(),
+        sandbox: z2.string()
       })
     }).optional()
   }).optional(),
   mixpanel: schemaObject({
-    token: z.string(),
-    serverZone: serverZoneEnum.optional()
+    token: z2.string(),
+    serverZone: z2.enum(MIXPANEL_REGIONS).optional()
   }).optional(),
-  posthog: schemaObject({
-    apiKey: z.string(),
-    // serverZone: z.enum(['us', 'eu']).optional(),
-    serverZone: z.string().optional()
-  }).optional(),
-  tiktokPixel: schemaObject({ id: z.string() }).optional(),
-  appsflyer: schemaObject({ webDevKey: z.string() }).optional(),
+  tiktokPixel: schemaObject({ id: z2.string() }).optional(),
+  appsflyer: schemaObject({ webDevKey: z2.string() }).optional(),
   rudderstack: schemaObject({
-    writeKey: z.string(),
-    dataPlaneUrl: z.string()
+    writeKey: z2.string(),
+    dataPlaneUrl: z2.string()
   }).optional()
 });
 var prototypeShopSchema = schemaObject({
   primer: schemaObject({
     apiKey: schemaObject({
-      production: z.string().optional(),
-      sandbox: z.string().optional()
+      production: z2.string().optional(),
+      sandbox: z2.string().optional()
     }),
     webhookSecret: schemaObject({
-      production: z.string().optional(),
-      sandbox: z.string().optional()
+      production: z2.string().optional(),
+      sandbox: z2.string().optional()
     })
   }).optional(),
   paddle: schemaObject({
     seller: schemaObject({
-      production: z.string().optional(),
-      sandbox: z.string().optional()
+      production: z2.string().optional(),
+      sandbox: z2.string().optional()
     }),
     clientToken: schemaObject({
-      production: z.string().optional(),
-      sandbox: z.string().optional()
+      production: z2.string().optional(),
+      sandbox: z2.string().optional()
     })
   }).optional(),
   stripe: schemaObject({
-    accounts: z.array(
+    accounts: z2.array(
       schemaObject({
-        publicKey: schemaObject({ production: z.string(), sandbox: z.string() }).optional(),
-        accountId: z.string(),
-        country: z.string(),
+        publicKey: schemaObject({ production: z2.string(), sandbox: z2.string() }).optional(),
+        accountId: z2.string(),
+        country: z2.string(),
         connect: schemaObject({
-          publishableKey: z.string(),
-          production: z.boolean()
+          publishableKey: z2.string(),
+          production: z2.boolean()
         }).optional()
       })
     )
   }).optional(),
-  solidgate: schemaObject({ enabled: z.boolean() }).optional(),
+  solidgate: schemaObject({ enabled: z2.boolean() }).optional(),
   paypal: schemaObject({
-    clientId: schemaObject({ production: z.string(), sandbox: z.string() })
+    clientId: schemaObject({ production: z2.string(), sandbox: z2.string() })
   }).optional()
 });
 var prototypeIntegrationsSchema = schemaObject({
   firebase: schemaObject({
-    enabled: z.boolean(),
-    api_key: z.string(),
-    auth_domain: z.string(),
-    project_id: z.string()
+    enabled: z2.boolean(),
+    api_key: z2.string(),
+    auth_domain: z2.string(),
+    project_id: z2.string()
   }).optional()
 });
 var treeItemScreenSchema = schemaObject({
-  id: z.string(),
-  type: z.literal("Screen"),
-  title: z.string().optional()
+  id: z2.string(),
+  type: z2.literal("Screen"),
+  title: z2.string().optional()
 });
 var treeItemGroupSchema = schemaObject({
-  id: z.string(),
-  type: z.literal("Group"),
-  title: z.string().optional(),
-  children: z.array(treeItemScreenSchema)
+  id: z2.string(),
+  type: z2.literal("Group"),
+  title: z2.string().optional(),
+  children: z2.array(treeItemScreenSchema)
 });
-var treeItemSchema = z.union([treeItemScreenSchema, treeItemGroupSchema]);
-var treeNodeSchema = z.lazy(
-  () => z.object({
-    id: z.string(),
-    children: z.array(treeNodeSchema).optional()
+var treeItemSchema = z2.union([treeItemScreenSchema, treeItemGroupSchema]);
+var treeNodeSchema = z2.lazy(
+  () => z2.object({
+    id: z2.string(),
+    children: z2.array(treeNodeSchema).optional()
   })
   // .passthrough(),
 );
-var treeParentNodeSchema = z.lazy(
-  () => z.object({
-    id: z.string(),
-    children: z.array(treeNodeSchema).optional()
+var treeParentNodeSchema = z2.lazy(
+  () => z2.object({
+    id: z2.string(),
+    children: z2.array(treeNodeSchema).optional()
   })
   // .passthrough(),
 );
-var constValue = (valueSchema) => schemaObject({ type: z.literal("const" /* Const */), value: valueSchema });
-var inputOperand = schemaObject({ type: z.literal("input"), id: z.string() });
-var urlParamOperand = schemaObject({ type: z.literal("url_parameter"), name: z.string() });
-var countryOperand = schemaObject({ type: z.literal("country") });
-var browserOperand = schemaObject({ type: z.literal("browser") });
-var osOperand = schemaObject({ type: z.literal("os") });
-var paymentMethodsOperand = schemaObject({ type: z.literal("payment_methods") });
-var trafficTypeOperand = schemaObject({ type: z.literal("traffic_type") });
+var constValue = (valueSchema) => schemaObject({ type: z2.literal("const" /* Const */), value: valueSchema });
+var inputOperand = schemaObject({ type: z2.literal("input"), id: z2.string() });
+var urlParamOperand = schemaObject({ type: z2.literal("url_parameter"), name: z2.string() });
+var countryOperand = schemaObject({ type: z2.literal("country") });
+var browserOperand = schemaObject({ type: z2.literal("browser") });
+var osOperand = schemaObject({ type: z2.literal("os") });
+var paymentMethodsOperand = schemaObject({ type: z2.literal("payment_methods") });
+var trafficTypeOperand = schemaObject({ type: z2.literal("traffic_type") });
+var subscriptionStatusOperand = schemaObject({ type: z2.literal("subscription_status") });
+var subscriptionFoundOperand = schemaObject({ type: z2.literal("subscription_found") });
+var paymentInProgressOperand = schemaObject({ type: z2.literal("payment_in_progress") });
 var strEquals = (left) => schemaObject({
-  type: z.enum(["===" /* Equals */, "!==" /* NotEquals */]),
+  type: z2.enum(["===" /* Equals */, "!==" /* NotEquals */]),
   left,
-  right: constValue(z.union([z.string(), z.null()]))
+  right: constValue(z2.union([z2.string(), z2.null()]))
 });
 var strContains = (left) => schemaObject({
-  type: z.enum(["has" /* Has */, "notHas" /* NotHas */]),
+  type: z2.enum(["has" /* Has */, "notHas" /* NotHas */]),
   left,
-  right: constValue(z.union([z.string(), z.null()]))
+  right: constValue(z2.union([z2.string(), z2.null()]))
 });
 var numCompare = (left) => schemaObject({
-  type: z.enum([
+  type: z2.enum([
     "===" /* Equals */,
     "!==" /* NotEquals */,
     ">" /* Greater */,
     "<" /* Less */
   ]),
   left,
-  right: constValue(z.union([z.number(), z.null()]))
+  right: constValue(z2.union([z2.number(), z2.null()]))
 });
-var inSet = (left, item = z.string()) => schemaObject({
-  type: z.enum(["in" /* In */, "notIn" /* NotIn */]),
+var inSet = (left, item = z2.string()) => schemaObject({
+  type: z2.enum(["in" /* In */, "notIn" /* NotIn */]),
   left,
-  right: constValue(z.array(item))
+  right: constValue(z2.array(item))
 });
-var itemContains = (left, item = z.string()) => schemaObject({
-  type: z.enum(["has" /* Has */, "notHas" /* NotHas */]),
+var itemContains = (left, item = z2.string()) => schemaObject({
+  type: z2.enum(["has" /* Has */, "notHas" /* NotHas */]),
   left,
   right: constValue(item)
 });
-var itemEquals = (left, item = z.string()) => schemaObject({
-  type: z.literal("===" /* Equals */),
+var itemEquals = (left, item = z2.string()) => schemaObject({
+  type: z2.literal("===" /* Equals */),
   left,
-  right: constValue(z.union([item, z.null()]))
+  right: constValue(z2.union([item, z2.null()]))
 });
 var countSelected = (left) => schemaObject({
-  type: z.enum(["selected" /* Selected */, "selectedAtLeast" /* SelectedAtLeast */]),
+  type: z2.enum(["selected" /* Selected */, "selectedAtLeast" /* SelectedAtLeast */]),
   left,
-  right: constValue(z.union([z.number(), z.null()]))
+  right: constValue(z2.union([z2.number(), z2.null()]))
 });
 var isEmpty = (left) => schemaObject({
-  type: z.enum(["empty" /* Empty */, "notEmpty" /* NotEmpty */]),
+  type: z2.enum(["empty" /* Empty */, "notEmpty" /* NotEmpty */]),
   left
 });
-var browserValue = z.enum(Object.values(Browser));
-var osValue = z.enum(Object.values(OperatingSystem));
+var browserValue = z2.enum(Object.values(Browser));
+var osValue = z2.enum(Object.values(OperatingSystem));
 var PROVIDER_METHODS = {
   ["stripe" /* Stripe */]: [
     "card" /* Card */,
@@ -16785,30 +22979,47 @@ var PROVIDER_METHODS = {
   ],
   ["paddle" /* Paddle */]: ["paddle" /* Paddle */],
   ["paypal" /* Paypal */]: ["paypal" /* Paypal */],
-  ["fastspring" /* FastSpring */]: ["fastspring" /* FastSpring */]
+  ["fastspring" /* FastSpring */]: ["fastspring" /* FastSpring */],
+  ["zotlo" /* Zotlo */]: [
+    "card" /* Card */,
+    "apple-pay" /* ApplePay */,
+    "google-pay" /* GooglePay */
+  ]
 };
-var paymentMethodValue = z.enum(
+var paymentMethodValue = z2.enum(
   Object.entries(PROVIDER_METHODS).flatMap(([provider, methods]) => {
     const prefix = BACKEND_PAYMENT_PROVIDER[provider] || provider;
     return methods.map((method) => `${prefix}-${method}`);
   })
 );
-var countryPredicates = z.union([inSet(countryOperand), isEmpty(countryOperand)]);
-var browserPredicates = z.union([inSet(browserOperand, browserValue), isEmpty(browserOperand)]);
-var osPredicates = z.union([inSet(osOperand, osValue), isEmpty(osOperand)]);
-var trafficTypePredicates = inSet(trafficTypeOperand, z.nativeEnum(TrafficType));
-var urlParamPredicates = z.union([
+var countryPredicates = z2.union([inSet(countryOperand), isEmpty(countryOperand)]);
+var browserPredicates = z2.union([inSet(browserOperand, browserValue), isEmpty(browserOperand)]);
+var osPredicates = z2.union([inSet(osOperand, osValue), isEmpty(osOperand)]);
+var trafficTypePredicates = inSet(trafficTypeOperand, z2.nativeEnum(TrafficType));
+var subscriptionStatusPredicates = inSet(
+  subscriptionStatusOperand,
+  z2.nativeEnum(SubscriptionDisplayStatus)
+);
+var subscriptionFoundPredicates = inSet(
+  subscriptionFoundOperand,
+  z2.nativeEnum(SubscriptionPresence)
+);
+var paymentInProgressPredicates = inSet(
+  paymentInProgressOperand,
+  z2.nativeEnum(PaymentInProgress)
+);
+var urlParamPredicates = z2.union([
   strEquals(urlParamOperand),
   strContains(urlParamOperand),
   isEmpty(urlParamOperand)
 ]);
-var paymentMethodsPredicates = z.union([
+var paymentMethodsPredicates = z2.union([
   itemContains(paymentMethodsOperand, paymentMethodValue),
   itemEquals(paymentMethodsOperand, paymentMethodValue),
   countSelected(paymentMethodsOperand),
   isEmpty(paymentMethodsOperand)
 ]);
-var inputPredicates = z.union([
+var inputPredicates = z2.union([
   strEquals(inputOperand),
   // text: ===, !== (string | null)
   strContains(inputOperand),
@@ -16822,801 +23033,143 @@ var inputPredicates = z.union([
   isEmpty(inputOperand)
   // all: empty, notEmpty
 ]);
-var leafPredicateSchema = z.union([
+var leafPredicateSchema = z2.union([
   countryPredicates,
   browserPredicates,
   osPredicates,
   urlParamPredicates,
   paymentMethodsPredicates,
   inputPredicates,
-  trafficTypePredicates
+  trafficTypePredicates,
+  subscriptionStatusPredicates,
+  subscriptionFoundPredicates,
+  paymentInProgressPredicates
 ]);
-var visibilityPredicateSchema = z.union([
+var visibilityPredicateSchema = z2.union([
   leafPredicateSchema,
   schemaObject({
-    type: z.literal("&&" /* And */),
-    predicates: z.array(z.lazy(() => visibilityPredicateSchema))
+    type: z2.literal("&&" /* And */),
+    predicates: z2.array(z2.lazy(() => visibilityPredicateSchema))
   }),
   schemaObject({
-    type: z.literal("||" /* Or */),
-    predicates: z.array(z.lazy(() => visibilityPredicateSchema))
+    type: z2.literal("||" /* Or */),
+    predicates: z2.array(z2.lazy(() => visibilityPredicateSchema))
   })
 ]);
-var elementVisibilityExpressionSchema = z.union([
-  schemaObject({ type: z.literal("const" /* Const */), value: z.boolean() }),
+var elementVisibilityExpressionSchema = z2.union([
+  schemaObject({ type: z2.literal("const" /* Const */), value: z2.boolean() }),
   schemaObject({
-    type: z.literal("&&" /* And */),
-    predicates: z.array(visibilityPredicateSchema)
+    type: z2.literal("&&" /* And */),
+    predicates: z2.array(visibilityPredicateSchema)
   }),
   schemaObject({
-    type: z.literal("||" /* Or */),
-    predicates: z.array(visibilityPredicateSchema)
+    type: z2.literal("||" /* Or */),
+    predicates: z2.array(visibilityPredicateSchema)
   }),
   leafPredicateSchema
 ]);
 var createElementSchema = (type, propsSchema, stylesSchema) => schemaObject({
-  id: z.string(),
-  customId: z.string().optional(),
-  type: z.literal(type),
+  id: z2.string(),
+  customId: z2.string().optional(),
+  type: z2.literal(type),
   visibility: elementVisibilityExpressionSchema.optional(),
   props: propsSchema,
   styles: stylesSchema
 });
-var buttonPropsSchema = schemaObject({
-  action: jsonActionSchema.optional().nullable(),
-  text: z.string(),
-  fixed: z.boolean().optional()
-});
-var buttonStyleSchema = schemaObject({
-  width: nullish(unitNumberSchema),
-  backgroundColor: nullish(unitColorSchema),
-  borderColor: nullish(unitColorSchema),
-  borderRadius: nullish(unitNumberSchema),
-  borderWidth: nullish(unitNumberSchema),
-  paddingHorizontal: nullish(unitNumberSchema),
-  paddingVertical: nullish(unitNumberSchema),
-  color: nullish(unitColorSchema),
-  fontSize: nullish(unitFontSizeSchema),
-  fontFamily: nullish(unitFontFamilySchema),
-  fontWeight: nullish(unitFontWeightSchema),
-  lineHeight: nullish(unitNumberSchema),
-  textAlign: nullish(unitTextAlignSchema),
-  effect: z.enum(["none", "pulse"]).optional(),
-  animationDuration: nullish(unitNumberSchema),
-  animationEasing: z.enum(["linear", "ease", "ease-in", "ease-out", "ease-in-out"]).or(z.string()).optional(),
-  pulseShadowColor: nullish(unitColorSchema),
-  pulseShadowSize: nullish(unitNumberSchema),
-  pulseButtonGrow: nullish(unitNumberSchema)
-});
-var buttonStylesSchema = schemaObject({
-  button: buttonStyleSchema,
-  container: containerStylesSchema
-});
-var buttonElementSchema = createElementSchema(
-  "Button" /* Button */,
-  buttonPropsSchema,
-  buttonStylesSchema
-);
-var containerPropsSchema = schemaObject({
-  orientation: z.enum(CONTAINER_ORIENTATION_VALUES)
-});
-var containerElementStylesSchema = schemaObject({
-  container: containerStylesSchema.extend({
-    gap: nullish(unitNumberSchema),
-    columnSizes: z.array(z.number()).optional(),
-    vAlign: nullish(unitUniqueSchema(startCenterEndStretchEnum)),
-    hAlign: nullish(unitUniqueSchema(startCenterEndStretchEnum))
-  })
-});
-var containerElementSchema = createElementSchema(
-  "Container" /* Container */,
-  containerPropsSchema,
-  containerElementStylesSchema
-);
-var textBlockSchema = schemaObject({
-  color: nullish(unitColorSchema),
-  fontFamily: nullish(unitFontFamilySchema),
-  fontSize: nullish(unitFontSizeSchema),
-  fontWeight: nullish(unitFontWeightSchema),
-  lineHeight: nullish(unitNumberSchema),
-  textAlign: nullish(unitTextAlignSchema)
-});
-var textPropsSchema = schemaObject({
-  type: z.enum(["h1", "h2", "paragraph"]),
-  content: z.string(),
-  contentType: z.enum(["text", "html"]).describe(
-    '"html" allows inline tags only (<strong> <em> <s> <u> <a> <span> <br>); color is the only CSS property allowed in style attributes.'
-  ),
-  animation: z.enum(["off", "slow", "medium", "fast", "rapid"]).optional()
-});
-var textStylesSchema = schemaObject({
-  container: containerStylesSchema.optional(),
-  paragraph: textBlockSchema.optional(),
-  h1: textBlockSchema.optional(),
-  h2: textBlockSchema.optional(),
-  h3: textBlockSchema.optional(),
-  link: z.object({
-    color: nullish(unitColorSchema),
-    fontWeight: nullish(unitFontWeightSchema),
-    textDecoration: nullish(unitTextDecorationSchema)
-  }).optional()
-});
-var textElementSchema = createElementSchema("Text" /* Text */, textPropsSchema, textStylesSchema);
-var inputConsentSchema = schemaObject({
-  enabled: z.boolean(),
-  value: z.boolean(),
-  text: z.string()
-});
-var inputPropsSchema = schemaObject({
-  placeholder: z.string().optional(),
-  type: z.enum(["text", "email", "number", "phone", "password"]),
-  required: z.boolean().optional(),
-  validate: z.boolean().optional(),
-  blockNavigateIfAuthFailed: z.boolean().optional(),
-  // todo: add proper validation schema
-  // validations: z.record(z.unknown()).optional(),
-  min: z.number().optional().nullable(),
-  max: z.number().optional().nullable(),
-  transform: z.enum(["uppercase", "lowercase", "capitalize-words", "capitalize-sentences"]).optional().nullable(),
-  // label: z.string().optional(),
-  consent: inputConsentSchema.optional()
-});
-var inputTextStylesSchema = schemaObject({
-  color: nullish(unitColorSchema),
-  fontFamily: nullish(unitFontFamilySchema),
-  fontSize: nullish(unitFontSizeSchema),
-  fontWeight: nullish(unitFontWeightSchema)
-});
-var inputErrorTextStylesSchema = schemaObject({
-  color: nullish(unitColorSchema),
-  fontFamily: nullish(unitFontFamilySchema),
-  fontSize: nullish(unitFontSizeSchema)
-});
-var inputFieldStylesSchema = schemaObject({
-  width: nullish(unitNumberSchema),
-  height: nullish(unitNumberSchema),
-  paddingHorizontal: nullish(unitNumberSchema),
-  paddingVertical: nullish(unitNumberSchema),
-  backgroundColor: nullish(unitColorSchema),
-  borderColor: nullish(unitColorSchema),
-  borderRadius: nullish(unitNumberSchema),
-  borderWidth: nullish(unitNumberSchema),
-  invalidColor: nullish(unitColorSchema),
-  invalidBorderColor: nullish(unitColorSchema),
-  invalidBackgroundColor: nullish(unitColorSchema),
-  focusBorderColor: nullish(unitColorSchema),
-  focusBackgroundColor: nullish(unitColorSchema),
-  color: nullish(unitColorSchema),
-  fontFamily: nullish(unitFontFamilySchema),
-  fontSize: nullish(unitFontSizeSchema),
-  fontWeight: nullish(unitFontWeightSchema),
-  lineHeight: nullish(unitNumberSchema),
-  textAlign: nullish(unitTextAlignSchema)
-});
-var inputStylesSchema = schemaObject({
-  input: inputFieldStylesSchema,
-  errorText: inputErrorTextStylesSchema.optional(),
-  // по схеме обязательно, на практике нет
-  container: containerStylesSchema,
-  placeholder: schemaObject({
-    color: nullish(unitColorSchema)
-  }),
-  consentCheckbox: schemaObject({
-    borderColor: nullish(unitColorSchema),
-    backgroundColor: nullish(unitColorSchema),
-    activeBorderColor: nullish(unitColorSchema),
-    activeBackgroundColor: nullish(unitColorSchema)
-  }).optional(),
-  consentText: inputTextStylesSchema.optional()
-});
-var inputElementSchema = createElementSchema(
-  "Input" /* Input */,
-  inputPropsSchema,
-  inputStylesSchema
-);
-var optionImageSchema = z.discriminatedUnion("type", [
-  schemaObject({ type: z.literal("none") }),
-  schemaObject({
-    type: z.literal("file"),
-    url: z.string().optional(),
-    alt: z.string().optional(),
-    width: z.number().optional(),
-    height: z.number().optional()
-  }),
-  // Legacy prototypes can have an emoji image with no emoji string set
-  // (e.g. rightImage placeholder). Allow it to be missing for backward compat.
-  schemaObject({ type: z.literal("emoji"), emoji: z.string().optional() })
-]);
-var optionSchema = schemaObject({
-  id: z.string(),
-  text: z.string().optional(),
-  image: optionImageSchema.optional(),
-  rightImage: optionImageSchema.optional(),
-  value: z.string().optional(),
-  visible: elementVisibilityExpressionSchema.optional(),
-  deselectOthers: z.boolean().optional(),
-  selectAll: z.boolean().optional()
-});
-var optionsPropsSchema = schemaObject({
-  required: z.boolean().optional(),
-  action: jsonActionSchema.optional().nullable(),
-  multi: z.boolean().optional(),
-  checkboxes: z.boolean().optional(),
-  layout: z.enum(["list", "image-tiles"]).optional(),
-  maxSelect: z.number().optional(),
-  defaultValue: z.string().optional().nullable(),
-  options: z.array(optionSchema),
-  columns: z.number().optional()
-});
-var optionsStylesSchema = schemaObject({
-  container: containerStylesSchema.extend({
-    verticalGap: nullish(unitNumberSchema),
-    horizontalGap: nullish(unitNumberSchema)
-  }),
-  option: schemaObject({
-    height: nullish(unitNumberSchema),
-    backgroundColor: nullish(unitColorSchema),
-    borderColor: nullish(unitColorSchema),
-    borderRadius: nullish(unitNumberSchema),
-    borderWidth: nullish(unitNumberSchema),
-    align: nullish(unitTextAlignSchema),
-    paddingVertical: nullish(unitNumberSchema),
-    paddingHorizontal: nullish(unitNumberSchema),
-    color: nullish(unitColorSchema),
-    fontFamily: nullish(unitFontFamilySchema),
-    fontSize: nullish(unitFontSizeSchema),
-    fontWeight: nullish(unitFontWeightSchema),
-    activeBgColor: nullish(unitColorSchema),
-    activeBorderColor: nullish(unitColorSchema),
-    activeTextColor: nullish(unitColorSchema)
-  }),
-  image: schemaObject({
-    borderRadius: nullish(unitNumberSchema),
-    cover: z.boolean().optional()
-  }).optional()
-});
-var optionsElementSchema = createElementSchema(
-  "Options" /* Options */,
-  optionsPropsSchema,
-  optionsStylesSchema
-);
-var imagePropsSchema = schemaObject({
-  url: z.string().nullable(),
-  width: z.number().optional(),
-  height: z.number().optional(),
-  alt: z.string().optional()
-});
-var imageStylesSchema = schemaObject({
-  container: containerStylesSchema.optional(),
-  image: schemaObject({
-    opacity: nullish(unitNumberUniqueSchema),
-    align: nullish(unitTextAlignSchema),
-    borderRadius: nullish(unitNumberSchema),
-    height: nullish(unitNumberSchema),
-    width: nullish(unitNumberSchema),
-    objectFit: nullish(unitUniqueSchema(objectFitEnum))
-  }).optional()
-});
-var imageElementSchema = createElementSchema(
-  "Image" /* Image */,
-  imagePropsSchema,
-  imageStylesSchema
-);
-var listMarkerSchema = z.discriminatedUnion("type", [
-  schemaObject({ type: z.literal("text"), value: z.string() }),
-  schemaObject({
-    type: z.literal("image"),
-    src: z.string(),
-    width: z.number().optional(),
-    height: z.number().optional()
-  }),
-  schemaObject({ type: z.literal("iterator") }),
-  schemaObject({ type: z.literal("disc") })
-]);
-var listItemSchema = schemaObject({
-  id: z.string().optional(),
-  text: z.string(),
-  marker: listMarkerSchema.optional()
-});
-var listPropsSchema = schemaObject({
-  items: z.array(listItemSchema)
-});
-var listStylesSchema = schemaObject({
-  container: containerStylesSchema.extend({
-    rowGap: nullish(unitNumberSchema),
-    columnGap: nullish(unitNumberSchema),
-    justify: nullish(unitUniqueSchema(startCenterEndEnum))
-  }).optional(),
-  value: schemaObject({
-    color: nullish(unitColorSchema),
-    fontFamily: nullish(unitFontFamilySchema),
-    fontSize: nullish(unitFontSizeSchema),
-    fontWeight: nullish(unitFontWeightSchema),
-    lineHeight: nullish(unitNumberSchema)
-  }).optional(),
-  markerContainer: schemaObject({
-    verticalAlign: nullish(unitUniqueSchema(z.enum(VERTICAL_ALIGN_VALUES)))
-  }).optional(),
-  markerText: schemaObject({
-    color: nullish(unitColorSchema),
-    fontSize: nullish(unitFontSizeSchema),
-    fontWeight: nullish(unitFontWeightSchema),
-    lineHeight: nullish(unitNumberSchema)
-  }).optional(),
-  markerImage: schemaObject({
-    opacity: nullish(unitNumberUniqueSchema),
-    align: nullish(unitTextAlignSchema),
-    borderRadius: nullish(unitNumberSchema),
-    height: nullish(unitNumberSchema),
-    width: nullish(unitNumberSchema),
-    objectFit: nullish(unitUniqueSchema(objectFitEnum))
-  }).optional()
-});
-var listElementSchema = createElementSchema("List" /* List */, listPropsSchema, listStylesSchema);
-var faqQuestionSchema = schemaObject({
-  id: z.string().optional(),
-  title: z.string(),
-  answer: z.string(),
-  open: z.boolean()
-});
-var faqPropsSchema = schemaObject({
-  showArrow: z.boolean(),
-  items: z.array(faqQuestionSchema)
-});
-var faqStylesSchema = schemaObject({
-  container: containerStylesSchema,
-  item: schemaObject({
-    borderColor: nullish(unitColorSchema),
-    borderWidth: nullish(unitNumberSchema),
-    paddingVertical: nullish(unitNumberSchema),
-    gap: nullish(unitNumberSchema)
-  }),
-  question: schemaObject({
-    color: nullish(unitColorSchema),
-    fontFamily: nullish(unitFontFamilySchema),
-    fontSize: nullish(unitFontSizeSchema),
-    fontWeight: nullish(unitFontWeightSchema),
-    lineHeight: nullish(unitNumberSchema),
-    textAlign: nullish(unitTextAlignSchema)
-  }),
-  answer: schemaObject({
-    color: nullish(unitColorSchema),
-    fontFamily: nullish(unitFontFamilySchema),
-    fontSize: nullish(unitFontSizeSchema),
-    fontWeight: nullish(unitFontWeightSchema),
-    lineHeight: nullish(unitNumberSchema),
-    textAlign: nullish(unitTextAlignSchema),
-    gap: nullish(unitNumberSchema)
-  })
-});
-var faqElementSchema = createElementSchema("FAQ" /* Faq */, faqPropsSchema, faqStylesSchema);
-var spinnerPropsSchema = schemaObject({});
-var spinnerStylesSchema = schemaObject({
-  container: containerStylesSchema,
-  spinner: schemaObject({
-    color: nullish(unitColorSchema),
-    fill: nullish(unitColorSchema),
-    size: nullish(unitNumberSchema),
-    align: nullish(unitTextAlignSchema)
-  })
-});
-var spinnerElementSchema = createElementSchema(
-  "Spinner" /* Spinner */,
-  spinnerPropsSchema,
-  spinnerStylesSchema
-);
-var loaderPropsSchema = schemaObject({
-  type: z.enum(["linear", "circular"]).optional(),
-  action: jsonActionSchema.optional().nullable(),
-  progressAction: jsonActionSchema.optional().nullable(),
-  duration: durationObjectSchema,
-  showPercent: z.boolean()
-});
-var loaderStylesSchema = schemaObject({
-  container: containerStylesSchema,
-  percentText: schemaObject({
-    color: nullish(unitColorSchema),
-    fontSize: nullish(unitFontSizeSchema),
-    fontWeight: nullish(unitFontWeightSchema)
-  }),
-  loader: schemaObject({
-    colorStart: nullish(unitColorSchema),
-    colorEnd: nullish(unitColorSchema),
-    colorBg: nullish(unitColorSchema),
-    borderRadius: nullish(unitNumberSchema),
-    height: nullish(unitNumberSchema),
-    circleWidth: nullish(unitNumberSchema)
-  })
-});
-var loaderElementSchema = createElementSchema(
-  "Loader" /* Loader */,
-  loaderPropsSchema,
-  loaderStylesSchema
-);
-var reviewItemSchema = schemaObject({
-  id: z.string().optional(),
-  title: z.string(),
-  text: z.string(),
-  author: z.string()
-});
-var reviewsPropsSchema = schemaObject({
-  type: z.enum(["list", "carousel"]).optional(),
-  duration: durationObjectSchema.optional(),
-  reviews: z.array(reviewItemSchema)
-});
-var reviewsStylesSchema = schemaObject({
-  container: containerStylesSchema,
-  review: schemaObject({
-    color: nullish(unitColorSchema),
-    backgroundColor: nullish(unitColorSchema),
-    paddingHorizontal: nullish(unitNumberSchema),
-    paddingVertical: nullish(unitNumberSchema),
-    textAlign: unitUniqueSchema(horizontalAlignEnum)
-  })
-});
-var reviewsElementSchema = createElementSchema(
-  "Reviews" /* Reviews */,
-  reviewsPropsSchema,
-  reviewsStylesSchema
-);
-var chartLineTypeSchema = z.enum([
-  "exp-up",
-  "exp-down",
-  "log-up",
-  "log-down",
-  "waves-up",
-  "waves-down"
-]);
-var chartDateRangeSchema = schemaObject({
-  value: z.number(),
-  unit: planPeriodEnum
-});
-var chartPropsSchema = schemaObject({
-  lineType: chartLineTypeSchema,
-  leftBadge: z.string(),
-  rightBadge: z.string(),
-  x1Label: z.string().optional(),
-  x2Label: z.string().optional(),
-  dateRange: chartDateRangeSchema.optional(),
-  animationDurationMs: z.number().optional().nullable()
-});
-var chartStylesSchema = schemaObject({
-  container: containerStylesSchema,
-  chart: schemaObject({
-    colorPrimary: nullish(unitColorSchema),
-    colorSecondary: nullish(unitColorSchema),
-    colorBackground: nullish(unitColorSchema),
-    lineWidth: nullish(unitNumberSchema),
-    gridLinesColor: nullish(unitColorSchema),
-    dashWidth: nullish(unitNumberSchema),
-    leftPointBgColor: nullish(unitColorSchema),
-    rightPointBgColor: nullish(unitColorSchema)
-  }),
-  badges: partialTextPropertiesSchema.extend(partialBoxPropertiesSchema.shape).extend({
-    leftBadgeColor: nullish(unitColorSchema),
-    rightBadgeColor: nullish(unitColorSchema),
-    leftBadgeBgColor: nullish(unitColorSchema),
-    rightBadgeBgColor: nullish(unitColorSchema)
-  }),
-  xAxis: partialTextPropertiesSchema.extend({
-    x1LabelColor: nullish(unitColorSchema),
-    x2LabelColor: nullish(unitColorSchema),
-    xLabelFontSize: nullish(unitNumberSchema)
-  })
-});
-var chartElementSchema = createElementSchema(
-  "Chart" /* Chart */,
-  chartPropsSchema,
-  chartStylesSchema
-);
-var htmlPropsSchema = schemaObject({
-  __html: z.string(),
-  preserveFormatting: z.boolean().optional()
-});
-var htmlStylesSchema = schemaObject({
-  container: containerStylesSchema
-});
-var htmlElementSchema = createElementSchema("Raw" /* Html */, htmlPropsSchema, htmlStylesSchema);
-var timerPropsSchema = schemaObject({
-  type: z.enum(["button", "text", "composite"]),
-  duration: durationObjectSchema,
-  persistent: z.boolean().describe("Keep one countdown running across screens and reloads. Required true when expiry must redirect."),
-  synchronizedCountdown: z.boolean().optional().describe("true: all timers share one clock; false: this timer counts independently."),
-  text: z.string().optional().describe("May contain {{countdown}} for the remaining time."),
-  buttonText: z.string().optional().describe("May contain {{countdown}} for the remaining time."),
-  completeAction: jsonActionSchema.optional().nullable().describe("Runs when the countdown reaches zero \u2014 e.g. navigate to a full-price twin screen."),
-  clickAction: jsonActionSchema.optional().nullable()
-});
-var timerButtonStylesSchema = schemaObject({
-  backgroundColor: nullish(unitColorSchema),
-  borderColor: nullish(unitColorSchema),
-  borderRadius: nullish(unitNumberSchema),
-  borderWidth: nullish(unitNumberSchema),
-  width: nullish(unitNumberSchema),
-  height: nullish(unitNumberSchema),
-  paddingVertical: nullish(unitNumberSchema),
-  paddingHorizontal: nullish(unitNumberSchema),
-  textAlign: nullish(unitTextAlignSchema),
-  fontSize: nullish(unitFontSizeSchema),
-  fontFamily: nullish(unitFontFamilySchema),
-  fontWeight: nullish(unitFontWeightSchema),
-  lineHeight: nullish(unitNumberSchema),
-  color: nullish(unitColorSchema)
-});
-var timerStylesSchema = schemaObject({
-  container: containerStylesSchema,
-  button: timerButtonStylesSchema,
-  text: textBlockSchema,
-  countdown: textBlockSchema
-});
-var timerElementSchema = createElementSchema(
-  "Timer" /* Timer */,
-  timerPropsSchema,
-  timerStylesSchema
-);
-var popupPropsSchema = schemaObject({
-  showClose: z.boolean().optional(),
-  modal: z.boolean().optional(),
-  animation: z.enum(["fade", "slide"]).optional()
-});
-var popupStylesSchema = schemaObject({
-  container: containerStylesSchema.extend({
-    placement: z.enum(["auto", "top", "center", "bottom"]).optional(),
-    backdropColor: nullish(unitColorSchema)
-  })
-});
-var popupElementSchema = createElementSchema(
-  "Popup" /* Popup */,
-  popupPropsSchema,
-  popupStylesSchema
-);
-var containerCarouselPropsSchema = schemaObject({
-  loop: z.boolean().optional(),
-  autoplay: z.boolean().optional(),
-  durationSec: nullish(unitNumberSchema)
-});
-var containerCarouselStylesSchema = schemaObject({
-  container: containerStylesSchema,
-  slide: schemaObject({
-    size: unitNumberSchema,
-    spacing: unitNumberSchema
-  })
-});
-var containerCarouselElementSchema = createElementSchema(
-  "Carousel" /* Carousel */,
-  containerCarouselPropsSchema,
-  containerCarouselStylesSchema
-);
-var planPeriodSchema = planPeriodEnum;
-var planPriceBlockSchema = schemaObject({
-  price: z.string().describe("The price charged today, shown prominently."),
-  oldPrice: z.string().optional().describe("Struck-through pre-discount price. Present only on discounted offers."),
-  label: z.string().optional().describe("Secondary price line \u2014 usually the renewal/full price or a per-period note."),
-  oldPricePosition: z.enum(["top", "left"]).optional(),
-  // TODO: re-tighten to required once legacy prototypes are re-saved with `period` set.
-  // Old Plan data has only { price, oldPrice, label }; runtime tolerates missing period.
-  period: planPeriodSchema.optional()
-});
-var planPropsSchema = schemaObject({
-  title: z.string(),
-  price: z.string().optional(),
-  oldPrice: z.string().optional().describe("Struck-through pre-discount price. Present only on discounted offers."),
-  currency: z.string(),
-  badge: z.string().optional(),
-  offerBadge: z.string().optional(),
-  priceBlock: planPriceBlockSchema.optional().nullable(),
-  checkout: z.string().optional(),
-  radiobutton: z.boolean(),
-  clickAction: jsonActionSchema.optional().nullable()
-});
-var planCardBaseSchema = partialBoxPropertiesSchema.merge(partialTextPropertiesSchema);
-var planStylesSchema = schemaObject({
-  container: containerStylesSchema,
-  plan: planCardBaseSchema.extend({
-    primaryColor: nullish(unitColorSchema),
-    textColor: nullish(unitColorSchema),
-    numericFontFamily: nullish(unitFontFamilySchema),
-    titleFontSize: nullish(unitFontSizeSchema),
-    titleFontWeight: nullish(unitFontWeightSchema),
-    titleFontFamily: nullish(unitFontFamilySchema),
-    priceFontSize: nullish(unitFontSizeSchema),
-    priceFontWeight: nullish(unitFontWeightSchema)
-  }),
-  activePlan: schemaObject({
-    backgroundColor: nullish(unitColorSchema),
-    borderColor: nullish(unitColorSchema),
-    textColor: nullish(unitColorSchema)
-  }),
-  badge: partialTextPropertiesSchema.extend({
-    fullWidth: z.boolean().optional(),
-    align: horizontalAlignEnum.optional(),
-    textColor: nullish(unitColorSchema),
-    backgroundColor: nullish(unitColorSchema)
-  }).optional(),
-  priceBlock: partialTextPropertiesSchema.extend({
-    smallFractions: z.boolean().optional(),
-    backgroundType: shapeOrNoneEnum.optional(),
-    wrapOldPrice: z.boolean().optional(),
-    backgroundColor: nullish(unitColorSchema),
-    digitsFontSize: nullish(unitFontSizeSchema),
-    digitsFontWeight: nullish(unitFontWeightSchema),
-    oldPriceFontSize: nullish(unitFontSizeSchema),
-    oldPriceFontWeight: nullish(unitFontWeightSchema),
-    labelFontSize: nullish(unitFontSizeSchema),
-    labelFontWeight: nullish(unitFontWeightSchema),
-    labelFontFamily: nullish(unitFontFamilySchema)
-  }).optional(),
-  activePriceBlock: partialTextPropertiesSchema.extend({
-    backgroundColor: nullish(unitColorSchema),
-    labelFontSize: nullish(unitFontSizeSchema),
-    labelFontWeight: nullish(unitFontWeightSchema),
-    labelFontFamily: nullish(unitFontFamilySchema)
-  }).optional(),
-  offerBadge: partialBoxPropertiesSchema.extend({
-    textColor: nullish(unitColorSchema),
-    activeTextColor: nullish(unitColorSchema),
-    activeBackgroundColor: nullish(unitColorSchema),
-    activeBorderColor: nullish(unitColorSchema),
-    fontSize: nullish(unitFontSizeSchema),
-    fontWeight: nullish(unitFontWeightSchema)
-  }).optional(),
-  radiobutton: schemaObject({
-    color: nullish(unitColorSchema),
-    activeColor: nullish(unitColorSchema),
-    size: nullish(unitNumberSchema)
-  }).optional()
-});
-var planElementSchema = createElementSchema("Plan" /* Plan */, planPropsSchema, planStylesSchema);
-var planPickerPropsSchema = schemaObject({
-  required: z.boolean().optional(),
-  defaultPlan: z.string().optional(),
-  expandLabel: z.string().optional()
-});
-var planPickerStylesSchema = schemaObject({
-  container: containerStylesSchema.extend({
-    gap: nullish(unitNumberSchema)
-  }),
-  plan: planCardBaseSchema.extend({
-    primaryColor: nullish(unitColorSchema),
-    textColor: nullish(unitColorSchema),
-    numericFontFamily: nullish(unitFontFamilySchema),
-    titleFontSize: nullish(unitFontSizeSchema),
-    titleFontWeight: nullish(unitFontWeightSchema),
-    titleFontFamily: nullish(unitFontFamilySchema),
-    priceFontSize: nullish(unitFontSizeSchema),
-    priceFontWeight: nullish(unitFontWeightSchema)
-  }),
-  activePlan: schemaObject({
-    backgroundColor: nullish(unitColorSchema),
-    borderColor: nullish(unitColorSchema),
-    textColor: nullish(unitColorSchema)
-  }),
-  badge: partialTextPropertiesSchema.extend({
-    fullWidth: z.boolean().optional(),
-    align: horizontalAlignEnum.optional(),
-    textColor: nullish(unitColorSchema),
-    backgroundColor: nullish(unitColorSchema)
-  }).optional(),
-  priceBlock: partialTextPropertiesSchema.extend({
-    smallFractions: z.boolean().optional(),
-    backgroundType: shapeOrNoneEnum.optional(),
-    wrapOldPrice: z.boolean().optional(),
-    backgroundColor: nullish(unitColorSchema),
-    digitsFontSize: nullish(unitFontSizeSchema),
-    digitsFontWeight: nullish(unitFontWeightSchema),
-    oldPriceFontSize: nullish(unitFontSizeSchema),
-    oldPriceFontWeight: nullish(unitFontWeightSchema),
-    labelFontSize: nullish(unitFontSizeSchema),
-    labelFontWeight: nullish(unitFontWeightSchema),
-    labelFontFamily: nullish(unitFontFamilySchema)
-  }).optional(),
-  activePriceBlock: partialTextPropertiesSchema.extend({
-    backgroundColor: nullish(unitColorSchema),
-    labelFontSize: nullish(unitFontSizeSchema),
-    labelFontWeight: nullish(unitFontWeightSchema),
-    labelFontFamily: nullish(unitFontFamilySchema)
-  }).optional(),
-  radiobutton: schemaObject({
-    color: nullish(unitColorSchema),
-    activeColor: nullish(unitColorSchema),
-    size: nullish(unitNumberSchema)
-  }).optional()
-});
-var planPickerElementSchema = createElementSchema(
-  "Plans" /* PlanPicker */,
-  planPickerPropsSchema,
-  planPickerStylesSchema
-);
-var currencySchema = z.nativeEnum(Currency);
+var currencySchema = z2.nativeEnum(Currency);
 var paypalManualPriceSchema = schemaObject({
-  amount: z.number().nullable(),
+  amount: z2.number().nullable(),
   currency: currencySchema
 });
 var paypalProductSubscriptionSchema = schemaObject({
-  type: z.literal("subscription" /* Subscription */),
-  planId: z.string()
+  type: z2.literal("subscription" /* Subscription */),
+  planId: z2.string()
 });
 var paypalProductManualSchema = schemaObject({
-  type: z.literal("manual" /* Manual */),
+  type: z2.literal("manual" /* Manual */),
   price: paypalManualPriceSchema
 });
-var paypalPurchaseProductSchema = z.union([
+var paypalPurchaseProductSchema = z2.union([
   paypalProductSubscriptionSchema,
   paypalProductManualSchema
 ]);
 var solidgatePriceSchema = schemaObject({
-  amount: z.number(),
+  amount: z2.number(),
   currency: currencySchema
 });
 var solidgateFlowSubscriptionSchema = schemaObject({
-  type: z.literal("subscription" /* Subscription */),
-  productId: z.string(),
+  type: z2.literal("subscription" /* Subscription */),
+  productId: z2.string(),
   price: solidgatePriceSchema
 });
 var solidgateFlowOneTimeSchema = schemaObject({
-  type: z.literal("one-time" /* OneTime */),
+  type: z2.literal("one-time" /* OneTime */),
   price: solidgatePriceSchema
 });
-var solidgateFlowItemSchema = z.union([
+var solidgateFlowItemSchema = z2.union([
   solidgateFlowSubscriptionSchema,
   solidgateFlowOneTimeSchema
 ]);
 var stripeCheckoutPayloadSchema = schemaObject({
   // accountId: z.stirng(), ?
-  priceId: z.string(),
-  trialPeriodDays: z.number().optional(),
-  trialPriceId: z.string().optional(),
-  coupon: z.string().optional(),
-  automaticTax: z.boolean().optional(),
-  upgrade: z.boolean().optional(),
-  customPriceValue: z.number().nullable(),
-  billingReason: z.string().optional()
+  priceId: z2.string(),
+  trialPeriodDays: z2.number().optional(),
+  trialPriceId: z2.string().optional(),
+  coupon: z2.string().optional(),
+  automaticTax: z2.boolean().optional(),
+  upgrade: z2.boolean().optional(),
+  customPriceValue: z2.number().nullable(),
+  customPriceVariable: z2.string().nullable().optional(),
+  billingReason: z2.string().optional()
 });
 var paddleCheckoutPayloadSchema = schemaObject({
-  priceId: z.string(),
-  productId: z.string(),
-  discountId: z.string().optional(),
-  customPriceValue: z.number().optional(),
-  canApplyDiscounts: z.boolean().optional(),
-  allowedPaymentMethods: z.array(z.string()).optional(),
-  flow: z.nativeEnum(PaddleCheckoutFlow),
-  updateToPriceId: z.string().nullable().optional(),
-  email: z.string().optional(),
-  showAddTaxId: z.boolean().optional()
+  priceId: z2.string(),
+  productId: z2.string(),
+  discountId: z2.string().optional(),
+  customPriceValue: z2.number().optional(),
+  customPriceVariable: z2.string().nullable().optional(),
+  canApplyDiscounts: z2.boolean().optional(),
+  allowedPaymentMethods: z2.array(z2.string()).optional(),
+  flow: z2.nativeEnum(PaddleCheckoutFlow),
+  updateToPriceId: z2.string().nullable().optional(),
+  email: z2.string().optional(),
+  showAddTaxId: z2.boolean().optional()
 });
 var paypalCheckoutPayloadSchema = schemaObject({
   product: paypalPurchaseProductSchema,
-  customPriceValue: z.number().nullable().optional(),
-  trackingId: z.string().nullable().optional(),
-  billingReason: z.string().optional()
+  customPriceValue: z2.number().nullable().optional(),
+  customPriceVariable: z2.string().nullable().optional(),
+  trackingId: z2.string().nullable().optional(),
+  billingReason: z2.string().optional()
 });
-var primerCheckoutPayloadSchema = z.record(z.string(), z.unknown());
+var primerCheckoutPayloadSchema = z2.record(z2.string(), z2.unknown());
 var solidgateCheckoutPayloadSchema = schemaObject({
   item: solidgateFlowItemSchema,
-  customPriceValue: z.number().nullable().optional(),
-  cardNumberInputLabel: z.string().optional()
+  customPriceValue: z2.number().nullable().optional(),
+  customPriceVariable: z2.string().nullable().optional(),
+  cardNumberInputLabel: z2.string().optional()
 });
 var failActionRuleSchema = schemaObject({
-  reason: z.enum(PAYMENT_FAILURE_REASONS),
-  action: jsonActionSchema.nullable()
+  reason: z2.enum(PAYMENT_FAILURE_REASONS),
+  action: nullable(jsonActionSchema)
 });
 var providerSharedConfigSchema = schemaObject({
-  entitlementId: z.string().optional(),
-  successAction: jsonActionSchema.nullable(),
-  failActions: z.array(failActionRuleSchema).nullable().optional(),
-  cancelAction: jsonActionSchema.nullable().optional()
+  entitlementId: z2.string().optional(),
+  successAction: nullable(jsonActionSchema),
+  failActions: z2.array(failActionRuleSchema).nullable().optional(),
+  cancelAction: nullish(jsonActionSchema)
 });
 var stripeCheckoutConfigSchema = providerSharedConfigSchema.extend({
-  provider: z.literal("stripe" /* Stripe */),
-  accountId: z.string().optional(),
-  trialPeriodDays: z.number().optional(),
-  automaticTax: z.boolean().optional(),
+  provider: z2.literal("stripe" /* Stripe */),
+  accountId: z2.string().optional(),
+  trialPeriodDays: z2.number().optional(),
+  automaticTax: z2.boolean().optional(),
   coupons: schemaObject({
-    allow: z.boolean(),
-    show: z.boolean(),
-    variable: z.string()
+    allow: z2.boolean(),
+    show: z2.boolean(),
+    variable: z2.string()
   }).optional(),
-  flow: z.enum([
+  flow: z2.enum([
     "one-off",
     "subscription",
     "subscription_intro",
@@ -17626,23 +23179,26 @@ var stripeCheckoutConfigSchema = providerSharedConfigSchema.extend({
   // payload: makeProviderPayloadWrapperSchema(stripeCheckoutPayloadSchema),
 });
 var paddleCheckoutConfigSchema = providerSharedConfigSchema.extend({
-  provider: z.literal("paddle" /* Paddle */),
-  entitlementId: z.string().optional(),
-  forceRedirect: z.boolean().optional(),
-  variant: z.enum(PADDLE_CHECKOUT_VARIANTS).optional(),
-  showNonExpressPaymentMethods: z.boolean().optional()
+  provider: z2.literal("paddle" /* Paddle */),
+  entitlementId: z2.string().optional(),
+  forceRedirect: z2.boolean().optional(),
+  variant: z2.enum(PADDLE_CHECKOUT_VARIANTS).optional(),
+  showNonExpressPaymentMethods: z2.boolean().optional()
   // payload: makeProviderPayloadWrapperSchema(paddleCheckoutPayloadSchema),
 });
 var primerCheckoutConfigSchema = providerSharedConfigSchema.extend({
-  provider: z.literal("primer" /* Primer */),
-  priceId: z.string(),
-  priceExternalId: z.string(),
-  currency: z.string().optional(),
-  priceValue: z.number().optional(),
-  customPriceValue: z.number().optional().nullable(),
-  productId: z.string(),
-  upgrade: z.boolean().optional(),
-  flow: z.enum([
+  provider: z2.literal("primer" /* Primer */),
+  priceId: z2.string(),
+  priceExternalId: z2.string(),
+  currency: z2.string().optional(),
+  priceValue: z2.number().optional(),
+  customPriceValue: z2.number().optional().nullable(),
+  customPriceVariable: z2.string().nullable().optional().describe(
+    "A variable such as {{inputs.ltv}}, read when the checkout loads. When set it replaces customPriceValue; an empty or non-numeric value sends the real price."
+  ),
+  productId: z2.string(),
+  upgrade: z2.boolean().optional(),
+  flow: z2.enum([
     "one-off",
     "subscription",
     "subscription_intro",
@@ -17652,39 +23208,43 @@ var primerCheckoutConfigSchema = providerSharedConfigSchema.extend({
   // payload: makeProviderPayloadWrapperSchema(primerCheckoutPayloadSchema),
 });
 var paypalCheckoutConfigSchema = providerSharedConfigSchema.extend({
-  provider: z.literal("paypal" /* Paypal */),
-  entitlementId: z.string().optional()
+  provider: z2.literal("paypal" /* Paypal */),
+  entitlementId: z2.string().optional()
   // payload: makeProviderPayloadWrapperSchema(paypalCheckoutPayloadSchema),
 });
 var solidgateCheckoutConfigSchema = providerSharedConfigSchema.extend({
-  provider: z.literal("solidgate" /* Solidgate */),
-  orderDescription: z.string().optional(),
-  entitlementId: z.string().optional()
+  provider: z2.literal("solidgate" /* Solidgate */),
+  orderDescription: z2.string().optional(),
+  entitlementId: z2.string().optional()
   // payload: makeProviderPayloadWrapperSchema(solidgateCheckoutPayloadSchema),
 });
 var fastspringCheckoutConfigSchema = providerSharedConfigSchema.extend({
-  provider: z.literal("fastspring" /* FastSpring */),
-  entitlementId: z.string().optional()
+  provider: z2.literal("fastspring" /* FastSpring */),
+  entitlementId: z2.string().optional()
   // payload: makeProviderPayloadWrapperSchema(fastspringCheckoutPayloadSchema),
 });
+var zotloCheckoutConfigSchema = providerSharedConfigSchema.extend({
+  provider: z2.literal("zotlo" /* Zotlo */)
+});
 var noProviderCheckoutConfigSchema = schemaObject({
-  successAction: jsonActionSchema.nullable(),
+  successAction: nullable(jsonActionSchema),
   payload: schemaObject({
-    release: z.null(),
-    preview: z.null()
+    release: z2.null(),
+    preview: z2.null()
   })
 });
-var providerCheckoutRawConfigSchema = z.union([
+var providerCheckoutRawConfigSchema = z2.union([
   stripeCheckoutConfigSchema,
   paddleCheckoutConfigSchema,
   primerCheckoutConfigSchema,
   paypalCheckoutConfigSchema,
   solidgateCheckoutConfigSchema,
   fastspringCheckoutConfigSchema,
+  zotloCheckoutConfigSchema,
   noProviderCheckoutConfigSchema
 ]);
 var checkoutProviderEntrySchema = (config) => schemaObject({
-  enabled: z.boolean(),
+  enabled: z2.boolean(),
   config
 }).optional();
 var checkoutProvidersSchema = schemaObject({
@@ -17693,612 +23253,279 @@ var checkoutProvidersSchema = schemaObject({
   ["paddle" /* Paddle */]: checkoutProviderEntrySchema(paddleCheckoutConfigSchema),
   ["paypal" /* Paypal */]: checkoutProviderEntrySchema(paypalCheckoutConfigSchema),
   ["solidgate" /* Solidgate */]: checkoutProviderEntrySchema(solidgateCheckoutConfigSchema),
-  ["fastspring" /* FastSpring */]: checkoutProviderEntrySchema(fastspringCheckoutConfigSchema)
+  ["fastspring" /* FastSpring */]: checkoutProviderEntrySchema(fastspringCheckoutConfigSchema),
+  ["zotlo" /* Zotlo */]: checkoutProviderEntrySchema(zotloCheckoutConfigSchema)
 });
 var paymentMethodCommonFields = {
-  caption: z.string().optional(),
-  fallback: z.boolean().optional()
+  caption: z2.string().optional(),
+  fallback: z2.boolean().optional()
 };
 var paymentMethodConfigCardSchema = schemaObject({
-  type: z.literal("card" /* Card */),
-  provider: z.union([z.literal("stripe" /* Stripe */), z.literal("paddle" /* Paddle */)]),
+  type: z2.literal("card" /* Card */),
+  provider: z2.union([
+    z2.literal("stripe" /* Stripe */),
+    z2.literal("paddle" /* Paddle */),
+    z2.literal("zotlo" /* Zotlo */)
+  ]),
   config: schemaObject({
-    image: z.string().optional(),
-    bullets: z.array(z.string()).optional(),
-    footerText: z.string().optional(),
-    buttonText: z.string().optional()
+    image: z2.string().optional(),
+    bullets: z2.array(z2.string()).optional(),
+    footerText: z2.string().optional(),
+    buttonText: z2.string().optional()
   }),
   ...paymentMethodCommonFields
 });
 var paymentMethodConfigCardSolidgateSchema = schemaObject({
-  type: z.literal("card" /* Card */),
-  provider: z.literal("solidgate" /* Solidgate */),
+  type: z2.literal("card" /* Card */),
+  provider: z2.literal("solidgate" /* Solidgate */),
   config: schemaObject({
-    image: z.string().optional(),
-    bullets: z.array(z.string()).optional(),
-    footerText: z.string().optional(),
-    buttonText: z.string().optional(),
-    cssStyles: z.string().optional(),
-    cardNumberInputLabel: z.string().optional(),
-    showTryAgainButton: z.boolean().optional()
+    image: z2.string().optional(),
+    bullets: z2.array(z2.string()).optional(),
+    footerText: z2.string().optional(),
+    buttonText: z2.string().optional(),
+    cssStyles: z2.string().optional(),
+    cardNumberInputLabel: z2.string().optional(),
+    showTryAgainButton: z2.boolean().optional()
   }),
   ...paymentMethodCommonFields
 });
 var paymentMethodConfigPaddleSchema = schemaObject({
-  type: z.literal("paddle" /* Paddle */),
-  provider: z.literal("paddle" /* Paddle */),
+  type: z2.literal("paddle" /* Paddle */),
+  provider: z2.literal("paddle" /* Paddle */),
   config: schemaObject({
-    image: z.string().optional(),
-    bullets: z.array(z.string()).optional(),
-    footerText: z.string().optional()
+    image: z2.string().optional(),
+    bullets: z2.array(z2.string()).optional(),
+    footerText: z2.string().optional()
   }),
   ...paymentMethodCommonFields
 });
 var paymentMethodConfigWalletStripeSchema = schemaObject({
-  type: z.union([z.literal("apple-pay" /* ApplePay */), z.literal("google-pay" /* GooglePay */)]),
-  provider: z.literal("stripe" /* Stripe */),
+  type: z2.union([z2.literal("apple-pay" /* ApplePay */), z2.literal("google-pay" /* GooglePay */)]),
+  provider: z2.literal("stripe" /* Stripe */),
   config: schemaObject({
-    image: z.string().optional(),
-    bullets: z.array(z.string()).optional(),
-    footerText: z.string().optional(),
-    buttonPrefix: z.string().optional(),
-    totalLabel: z.string().optional()
+    image: z2.string().optional(),
+    bullets: z2.array(z2.string()).optional(),
+    footerText: z2.string().optional(),
+    buttonPrefix: z2.string().optional(),
+    totalLabel: z2.string().optional()
   }),
   ...paymentMethodCommonFields
 });
 var paymentMethodConfigPaypalStripeSchema = schemaObject({
-  type: z.literal("paypal" /* Paypal */),
-  provider: z.literal("stripe" /* Stripe */),
+  type: z2.literal("paypal" /* Paypal */),
+  provider: z2.literal("stripe" /* Stripe */),
   config: schemaObject({
-    image: z.string().optional(),
-    bullets: z.array(z.string()).optional(),
-    footerText: z.string().optional(),
-    buttonPrefix: z.string().optional()
+    image: z2.string().optional(),
+    bullets: z2.array(z2.string()).optional(),
+    footerText: z2.string().optional(),
+    buttonPrefix: z2.string().optional()
   }),
   ...paymentMethodCommonFields
 });
 var paymentMethodConfigPixStripeSchema = schemaObject({
-  type: z.literal("pix" /* Pix */),
-  provider: z.literal("stripe" /* Stripe */),
+  type: z2.literal("pix" /* Pix */),
+  provider: z2.literal("stripe" /* Stripe */),
   config: schemaObject({
-    image: z.string().optional(),
-    bullets: z.array(z.string()).optional(),
-    footerText: z.string().optional(),
-    buttonText: z.string().optional(),
-    emailLabel: z.string().optional(),
-    emailPlaceholder: z.string().optional(),
-    emailInvalidMessage: z.string().optional(),
-    nameLabel: z.string().optional(),
-    namePlaceholder: z.string().optional(),
-    taxIdLabel: z.string().optional(),
-    taxIdPlaceholder: z.string().optional(),
-    taxIdInvalidMessage: z.string().optional(),
-    absorbIof: z.boolean().optional(),
-    expiresAfterSeconds: nullish(z.number())
+    image: z2.string().optional(),
+    bullets: z2.array(z2.string()).optional(),
+    footerText: z2.string().optional(),
+    buttonText: z2.string().optional(),
+    emailLabel: z2.string().optional(),
+    emailPlaceholder: z2.string().optional(),
+    emailInvalidMessage: z2.string().optional(),
+    nameLabel: z2.string().optional(),
+    namePlaceholder: z2.string().optional(),
+    nameInvalidMessage: z2.string().optional(),
+    taxIdLabel: z2.string().optional(),
+    taxIdPlaceholder: z2.string().optional(),
+    taxIdInvalidMessage: z2.string().optional(),
+    qrHintText: z2.string().optional(),
+    waitingMessage: z2.string().optional(),
+    absorbIof: z2.boolean().optional(),
+    iofDisclosure: z2.string().optional(),
+    iofAbsorbedDisclosure: z2.string().optional(),
+    termsLinkText: z2.string().optional(),
+    expiresAfterSeconds: nullish(z2.number())
   }),
   ...paymentMethodCommonFields
 });
 var paymentMethodConfigPaypalSchema = schemaObject({
-  type: z.literal("paypal" /* Paypal */),
-  provider: z.literal("paypal" /* Paypal */),
+  type: z2.literal("paypal" /* Paypal */),
+  provider: z2.literal("paypal" /* Paypal */),
   config: schemaObject({
-    image: z.string().optional(),
-    bullets: z.array(z.string()).optional(),
-    footerText: z.string().optional(),
+    image: z2.string().optional(),
+    bullets: z2.array(z2.string()).optional(),
+    footerText: z2.string().optional(),
     style: schemaObject({
-      color: z.enum(["gold", "blue", "silver", "black", "white"]).optional(),
-      shape: z.enum(["pill", "rect"]).optional(),
-      height: z.number().optional()
+      color: z2.enum(["gold", "blue", "silver", "black", "white"]).optional(),
+      shape: z2.enum(["pill", "rect"]).optional(),
+      height: z2.number().optional()
     }).optional()
   }),
   ...paymentMethodCommonFields
 });
 var paymentMethodConfigApplePaySolidgateSchema = schemaObject({
-  type: z.literal("apple-pay" /* ApplePay */),
-  provider: z.literal("solidgate" /* Solidgate */),
+  type: z2.literal("apple-pay" /* ApplePay */),
+  provider: z2.literal("solidgate" /* Solidgate */),
   config: schemaObject({
-    image: z.string().optional(),
-    bullets: z.array(z.string()).optional(),
-    footerText: z.string().optional(),
-    buttonPrefix: z.string().optional(),
+    image: z2.string().optional(),
+    bullets: z2.array(z2.string()).optional(),
+    footerText: z2.string().optional(),
+    buttonPrefix: z2.string().optional(),
     style: schemaObject({
-      color: z.enum(["black", "white-outline", "white"]).optional(),
-      label: z.enum(["buy", "pay", "check-out", "continue", "subscribe", "order"]).optional()
-    }).optional()
+      color: z2.enum(["black", "white-outline", "white"]).optional(),
+      label: z2.enum(["buy", "pay", "check-out", "continue", "subscribe", "order"]).optional()
+    }).optional(),
+    showOutsideSafari: z2.boolean().optional()
   }),
   ...paymentMethodCommonFields
 });
 var paymentMethodConfigGooglePaySolidgateSchema = schemaObject({
-  type: z.literal("google-pay" /* GooglePay */),
-  provider: z.literal("solidgate" /* Solidgate */),
+  type: z2.literal("google-pay" /* GooglePay */),
+  provider: z2.literal("solidgate" /* Solidgate */),
   config: schemaObject({
-    image: z.string().optional(),
-    bullets: z.array(z.string()).optional(),
-    footerText: z.string().optional(),
-    buttonPrefix: z.string().optional(),
+    image: z2.string().optional(),
+    bullets: z2.array(z2.string()).optional(),
+    footerText: z2.string().optional(),
+    buttonPrefix: z2.string().optional(),
     style: schemaObject({
-      color: z.enum(["default", "black", "white"]).optional(),
-      label: z.enum(["buy", "plain", "checkout", "order", "pay", "subscribe"]).optional()
+      color: z2.enum(["default", "black", "white"]).optional(),
+      label: z2.enum(["buy", "plain", "checkout", "order", "pay", "subscribe"]).optional()
     }).optional()
   }),
   ...paymentMethodCommonFields
 });
 var paymentMethodConfigPaypalSolidgateSchema = schemaObject({
-  type: z.literal("paypal" /* Paypal */),
-  provider: z.literal("solidgate" /* Solidgate */),
+  type: z2.literal("paypal" /* Paypal */),
+  provider: z2.literal("solidgate" /* Solidgate */),
   config: schemaObject({
-    image: z.string().optional(),
-    bullets: z.array(z.string()).optional(),
-    footerText: z.string().optional(),
+    image: z2.string().optional(),
+    bullets: z2.array(z2.string()).optional(),
+    footerText: z2.string().optional(),
     style: schemaObject({
-      color: z.enum(["gold", "blue", "silver", "black"]).optional(),
-      shape: z.enum(["pill", "rect", "sharp"]).optional(),
-      label: z.enum(["paypal", "checkout", "buynow", "pay"]).optional(),
-      height: z.number().optional()
+      color: z2.enum(["gold", "blue", "silver", "black"]).optional(),
+      shape: z2.enum(["pill", "rect", "sharp"]).optional(),
+      label: z2.enum(["paypal", "checkout", "buynow", "pay"]).optional(),
+      height: z2.number().optional()
     }).optional()
   }),
   ...paymentMethodCommonFields
 });
 var paymentMethodConfigPrimerSchema = schemaObject({
-  type: z.literal("card" /* Card */),
-  provider: z.literal("primer" /* Primer */),
+  type: z2.literal("card" /* Card */),
+  provider: z2.literal("primer" /* Primer */),
   config: schemaObject({
-    image: z.string().optional(),
-    bullets: z.array(z.string()).optional(),
-    footerText: z.string().optional(),
-    showCardholderName: z.boolean().optional(),
-    buttonText: z.string().optional()
+    image: z2.string().optional(),
+    bullets: z2.array(z2.string()).optional(),
+    footerText: z2.string().optional(),
+    showCardholderName: z2.boolean().optional(),
+    buttonText: z2.string().optional()
   }),
   ...paymentMethodCommonFields
 });
 var paymentMethodConfigWalletPrimerSchema = schemaObject({
-  type: z.union([
-    z.literal("apple-pay" /* ApplePay */),
-    z.literal("google-pay" /* GooglePay */),
-    z.literal("paypal" /* Paypal */)
+  type: z2.union([
+    z2.literal("apple-pay" /* ApplePay */),
+    z2.literal("google-pay" /* GooglePay */),
+    z2.literal("paypal" /* Paypal */)
   ]),
-  provider: z.literal("primer" /* Primer */),
+  provider: z2.literal("primer" /* Primer */),
   config: schemaObject({
-    image: z.string().optional(),
-    bullets: z.array(z.string()).optional(),
-    footerText: z.string().optional(),
-    buttonPrefix: z.string().optional()
+    image: z2.string().optional(),
+    bullets: z2.array(z2.string()).optional(),
+    footerText: z2.string().optional(),
+    buttonPrefix: z2.string().optional()
   }),
   ...paymentMethodCommonFields
 });
 var paymentMethodConfigFastSpringSchema = schemaObject({
-  type: z.literal("fastspring" /* FastSpring */),
-  provider: z.literal("fastspring" /* FastSpring */),
+  type: z2.literal("fastspring" /* FastSpring */),
+  provider: z2.literal("fastspring" /* FastSpring */),
   config: schemaObject({
-    image: z.string().optional(),
-    bullets: z.array(z.string()).optional(),
-    footerText: z.string().optional(),
-    buttonText: z.string().optional(),
-    checkoutId: z.string().optional(),
-    mode: z.enum(["popup", "embedded"]).optional(),
-    isUpsell: z.boolean().optional()
+    image: z2.string().optional(),
+    bullets: z2.array(z2.string()).optional(),
+    footerText: z2.string().optional(),
+    buttonText: z2.string().optional(),
+    checkoutId: z2.string().optional(),
+    mode: z2.enum(["popup", "embedded"]).optional(),
+    isUpsell: z2.boolean().optional()
   }),
   ...paymentMethodCommonFields
 });
-var checkoutMethodSchema = z.union([
-  paymentMethodConfigFastSpringSchema.extend({ enabled: z.boolean() }),
-  paymentMethodConfigCardSchema.extend({ enabled: z.boolean() }),
-  paymentMethodConfigCardSolidgateSchema.extend({ enabled: z.boolean() }),
-  paymentMethodConfigWalletStripeSchema.extend({ enabled: z.boolean() }),
-  paymentMethodConfigPaddleSchema.extend({ enabled: z.boolean() }),
-  paymentMethodConfigPaypalSchema.extend({ enabled: z.boolean() }),
-  paymentMethodConfigApplePaySolidgateSchema.extend({ enabled: z.boolean() }),
-  paymentMethodConfigGooglePaySolidgateSchema.extend({ enabled: z.boolean() }),
-  paymentMethodConfigPaypalSolidgateSchema.extend({ enabled: z.boolean() }),
-  paymentMethodConfigPaypalStripeSchema.extend({ enabled: z.boolean() }),
-  paymentMethodConfigPixStripeSchema.extend({ enabled: z.boolean() }),
-  paymentMethodConfigPrimerSchema.extend({ enabled: z.boolean() }),
-  paymentMethodConfigWalletPrimerSchema.extend({ enabled: z.boolean() })
+var checkoutMethodSchema = z2.union([
+  paymentMethodConfigFastSpringSchema.extend({ enabled: z2.boolean() }),
+  paymentMethodConfigCardSchema.extend({ enabled: z2.boolean() }),
+  paymentMethodConfigCardSolidgateSchema.extend({ enabled: z2.boolean() }),
+  paymentMethodConfigWalletStripeSchema.extend({ enabled: z2.boolean() }),
+  paymentMethodConfigPaddleSchema.extend({ enabled: z2.boolean() }),
+  paymentMethodConfigPaypalSchema.extend({ enabled: z2.boolean() }),
+  paymentMethodConfigApplePaySolidgateSchema.extend({ enabled: z2.boolean() }),
+  paymentMethodConfigGooglePaySolidgateSchema.extend({ enabled: z2.boolean() }),
+  paymentMethodConfigPaypalSolidgateSchema.extend({ enabled: z2.boolean() }),
+  paymentMethodConfigPaypalStripeSchema.extend({ enabled: z2.boolean() }),
+  paymentMethodConfigPixStripeSchema.extend({ enabled: z2.boolean() }),
+  paymentMethodConfigPrimerSchema.extend({ enabled: z2.boolean() }),
+  paymentMethodConfigWalletPrimerSchema.extend({ enabled: z2.boolean() })
 ]);
-var checkoutPropsSchema = schemaObject({
-  methods: z.array(checkoutMethodSchema),
-  providers: checkoutProvidersSchema.optional()
+var MANIFEST_ZOD_PRIMITIVES = {
+  unitNumber: unitNumberSchema,
+  unitNumberUnique: unitNumberUniqueSchema,
+  unitColor: unitColorSchema,
+  unitFontFamily: unitFontFamilySchema,
+  unitEnvelopes: [unitFontSizeSchema, durationObjectSchema, unitDateSchema, chartDateRangeSchema],
+  unitUniqueEnvelopes: [unitFontWeightSchema, unitTextAlignSchema, unitTextDecorationSchema],
+  unitUnique: unitUniqueSchema,
+  nullable,
+  nullish,
+  action: jsonActionSchema,
+  visibility: elementVisibilityExpressionSchema,
+  containerStyles: containerStylesSchema,
+  enumSources: { authProviders: authProviderSchema, paymentProviders: paymentProviderSchema }
+};
+var MANIFEST_ATTACHED_SCHEMAS = {
+  ["Checkout" /* Checkout */]: {
+    methods: z2.array(checkoutMethodSchema),
+    providers: checkoutProvidersSchema
+  },
+  ["WalletButton" /* WalletButton */]: {
+    paymentConfig: providerCheckoutRawConfigSchema
+  }
+};
+var generatedElementSchemas = NATIVE_MANIFESTS.map((manifest) => {
+  const { props, styles } = manifestToZod(manifest, {
+    primitives: MANIFEST_ZOD_PRIMITIVES,
+    attached: MANIFEST_ATTACHED_SCHEMAS[manifest.id]
+  });
+  return createElementSchema(manifest.id, props, styles);
 });
-var checkoutStylesSchema = schemaObject({
-  errors: schemaObject({
-    color: nullish(unitColorSchema),
-    bgColor: nullish(unitColorSchema)
-  }),
-  container: containerStylesSchema.extend({
-    accentColor: nullish(unitColorSchema)
-  }),
-  accordion: schemaObject({
-    gap: nullish(unitNumberSchema),
-    backgroundColor: nullish(unitColorSchema),
-    borderColor: nullish(unitColorSchema),
-    borderRadius: nullish(unitNumberSchema),
-    borderWidth: nullish(unitNumberSchema),
-    color: nullish(unitColorSchema)
-  }).merge(boxShadowPropertiesSchema).optional(),
-  button: buttonStyleSchema.extend({
-    color: nullish(unitColorSchema)
-  }),
-  couponInput: inputFieldStylesSchema.extend({
-    buttonTextColor: nullish(unitColorSchema)
-  })
-});
-var checkoutElementSchema = createElementSchema(
-  "Checkout" /* Checkout */,
-  checkoutPropsSchema,
-  checkoutStylesSchema
+var nativeElementSchema = z2.discriminatedUnion(
+  "type",
+  generatedElementSchemas
 );
-var processingLoaderSchema = schemaObject({
-  label: z.string(),
-  duration: durationObjectSchema,
-  doneText: z.string().optional(),
-  progressAction: jsonActionSchema.optional().nullable()
-});
-var processingPropsSchema = schemaObject({
-  loaders: z.array(processingLoaderSchema),
-  action: jsonActionSchema.optional()
-});
-var processingStylesSchema = schemaObject({
-  container: containerStylesSchema,
-  text: schemaObject({
-    color: nullish(unitColorSchema),
-    fontFamily: nullish(unitFontFamilySchema),
-    fontSize: nullish(unitFontSizeSchema),
-    fontWeight: nullish(unitFontWeightSchema)
-  }),
-  loaders: schemaObject({
-    colorStart: nullish(unitColorSchema),
-    colorEnd: nullish(unitColorSchema),
-    colorBg: nullish(unitColorSchema),
-    borderRadius: nullish(unitNumberSchema),
-    height: nullish(unitNumberSchema)
-  })
-});
-var processingElementSchema = createElementSchema(
-  "Processing" /* Processing */,
-  processingPropsSchema,
-  processingStylesSchema
-);
-var datePickerPlaceholdersSchema = schemaObject({
-  day: z.string().optional(),
-  month: z.string().optional(),
-  year: z.string().optional()
-});
-var datePickerPropsSchema = schemaObject({
-  format: z.enum(["dd-mm-yyyy", "mm-dd-yyyy"]).optional(),
-  inputType: z.enum(["select", "input"]),
-  min: nullish(unitDateSchema),
-  max: nullish(unitDateSchema),
-  required: z.boolean().optional(),
-  placeholders: datePickerPlaceholdersSchema.optional()
-});
-var datePickerStylesSchema = schemaObject({
-  container: containerStylesSchema,
-  wrapper: schemaObject({
-    gap: nullish(unitNumberSchema)
-  }),
-  input: schemaObject({
-    height: nullish(unitNumberSchema),
-    borderRadius: nullish(unitNumberSchema),
-    backgroundColor: nullish(unitColorSchema),
-    borderColor: nullish(unitColorSchema),
-    borderWidth: nullish(unitNumberSchema),
-    paddingVertical: nullish(unitNumberSchema),
-    paddingHorizontal: nullish(unitNumberSchema),
-    color: nullish(unitColorSchema),
-    fontFamily: nullish(unitFontFamilySchema),
-    fontSize: nullish(unitFontSizeSchema),
-    fontWeight: nullish(unitFontWeightSchema),
-    textAlign: nullish(unitTextAlignSchema),
-    lineHeight: nullish(unitNumberSchema)
-  })
-});
-var datePickerElementSchema = createElementSchema(
-  "DatePicker" /* DatePicker */,
-  datePickerPropsSchema,
-  datePickerStylesSchema
-);
-var pricePickerPriceSchema = schemaObject({
-  id: z.string(),
-  customId: z.string().optional(),
-  text: z.string(),
-  badge: z.string().optional().nullable()
-});
-var pricePickerPropsSchema = schemaObject({
-  required: z.boolean().optional(),
-  defaultPrice: z.string().optional().nullable(),
-  prices: z.array(pricePickerPriceSchema)
-});
-var pricePickerStylesSchema = schemaObject({
-  container: containerStylesSchema.extend({
-    columns: nullish(unitNumberUniqueSchema),
-    gap: nullish(unitNumberSchema)
-  }),
-  option: schemaObject({
-    height: nullish(unitNumberSchema),
-    backgroundColor: nullish(unitColorSchema),
-    borderColor: nullish(unitColorSchema),
-    borderRadius: nullish(unitNumberSchema),
-    borderWidth: nullish(unitNumberSchema),
-    align: nullish(unitTextAlignSchema),
-    paddingVertical: nullish(unitNumberSchema),
-    paddingHorizontal: nullish(unitNumberSchema),
-    color: nullish(unitColorSchema),
-    fontSize: nullish(unitFontSizeSchema),
-    fontWeight: nullish(unitFontWeightSchema)
-  }),
-  badge: schemaObject({
-    textColor: nullish(unitColorSchema),
-    backgroundColor: nullish(unitColorSchema)
-  }),
-  activeOption: schemaObject({
-    backgroundColor: nullish(unitColorSchema),
-    borderColor: nullish(unitColorSchema),
-    color: nullish(unitColorSchema)
-  })
-});
-var pricePickerElementSchema = createElementSchema(
-  "PriceOptions" /* PricePicker */,
-  pricePickerPropsSchema,
-  pricePickerStylesSchema
-);
-var cookieGroupSchema = schemaObject({
-  title: z.string(),
-  description: z.string(),
-  isNecessary: z.boolean(),
-  id: z.string()
-});
-var cookieConsentPropsSchema = schemaObject({
-  text: z.string(),
-  fixed: z.boolean().optional(),
-  showPreferencesButton: z.string().optional(),
-  savePreferencesButton: z.string().optional(),
-  acceptAllButton: z.string().optional(),
-  rejectAllButton: z.string().optional(),
-  displayRejectAll: z.boolean().optional(),
-  items: z.array(cookieGroupSchema),
-  action: jsonActionSchema.optional().nullable()
-});
-var cookieConsentStylesSchema = schemaObject({
-  body: schemaObject({
-    color: nullish(unitColorSchema),
-    fontFamily: nullish(unitFontFamilySchema),
-    fontSize: nullish(unitFontSizeSchema),
-    fontWeight: nullish(unitFontWeightSchema),
-    lineHeight: nullish(unitNumberSchema),
-    textAlign: nullish(unitTextAlignSchema)
-  }),
-  button: buttonStyleSchema.extend({
-    outlineColor: nullish(unitColorSchema)
-  }).optional(),
-  container: containerStylesSchema,
-  title: schemaObject({
-    color: nullish(unitColorSchema),
-    fontFamily: nullish(unitFontFamilySchema),
-    fontSize: nullish(unitFontSizeSchema),
-    fontWeight: nullish(unitFontWeightSchema),
-    lineHeight: nullish(unitNumberSchema),
-    textAlign: nullish(unitTextAlignSchema)
-  }).optional(),
-  popup: schemaObject({
-    background: nullish(unitColorSchema)
-  }).optional()
-});
-var cookieConsentElementSchema = createElementSchema(
-  "CookieConsent" /* CookieConsent */,
-  cookieConsentPropsSchema,
-  cookieConsentStylesSchema
-);
-var authorizationProviderConfigSchema = schemaObject({
-  enabled: z.boolean(),
-  id: z.string().optional()
-});
-var authorizationProvidersSchema = schemaObject({
-  ["email" /* Email */]: authorizationProviderConfigSchema.optional(),
-  ["facebook" /* Facebook */]: authorizationProviderConfigSchema.optional(),
-  ["google" /* Google */]: authorizationProviderConfigSchema.optional(),
-  ["apple" /* Apple */]: authorizationProviderConfigSchema.optional()
-});
-var authorizationPropsSchema = schemaObject({
-  providers: authorizationProvidersSchema,
-  input: schemaObject({
-    placeholder: z.string().optional(),
-    transform: z.string().optional()
-  }),
-  required: z.boolean()
-});
-var authorizationStylesSchema = schemaObject({
-  container: containerStylesSchema,
-  button: buttonStyleSchema,
-  input: inputFieldStylesSchema,
-  placeholder: schemaObject({
-    color: nullish(unitColorSchema)
-  })
-});
-var authorizationElementSchema = createElementSchema(
-  "Authorization" /* Authorization */,
-  authorizationPropsSchema,
-  authorizationStylesSchema
-);
-var walletButtonPropsSchema = schemaObject({
-  text: z.string(),
-  configSource: z.enum(["linked", "independent"]).optional().nullable(),
-  linkedElementId: z.string().optional().nullable(),
-  paymentConfig: providerCheckoutRawConfigSchema,
-  // successAction: jsonActionSchema.optional(),
-  // failAction: jsonActionSchema.optional(),
-  fallbackAction: jsonActionSchema.nullable(),
-  fallbackText: z.string()
-});
-var walletButtonStylesSchema = schemaObject({
-  container: containerStylesSchema,
-  button: buttonStyleSchema
-});
-var walletButtonElementSchema = createElementSchema(
-  "WalletButton" /* WalletButton */,
-  walletButtonPropsSchema,
-  walletButtonStylesSchema
-);
-var oauthButtonPropsSchema = schemaObject({
-  provider: authProviderSchema.optional(),
-  type: oauthProviderSchema,
-  // icon: z.string().optional(),
-  text: z.string().optional(),
-  actions: schemaObject({
-    successSignIn: jsonActionSchema.nullable(),
-    successSignUp: jsonActionSchema.nullable(),
-    fail: jsonActionSchema.optional().nullable()
-  })
-});
-var oauthButtonStylesSchema = schemaObject({
-  container: containerStylesSchema,
-  button: buttonStyleSchema
-});
-var oauthButtonElementSchema = createElementSchema(
-  "OAuthButton" /* OAuthButton */,
-  oauthButtonPropsSchema,
-  oauthButtonStylesSchema
-);
-var customerCarouselCustomerSchema = schemaObject({
-  text: z.string()
-});
-var customerCarouselPropsSchema = schemaObject({
-  durationSec: z.number().optional(),
-  customers: z.array(customerCarouselCustomerSchema)
-});
-var customerCarouselStylesSchema = schemaObject({
-  container: containerStylesSchema.extend({
-    gap: nullish(unitNumberSchema)
-  }),
-  item: partialBoxPropertiesSchema.merge(partialTextPropertiesSchema).optional()
-});
-var customerCarouselElementSchema = createElementSchema(
-  "CustomerCarousel" /* CustomerCarousel */,
-  customerCarouselPropsSchema,
-  customerCarouselStylesSchema
-);
-var scratchPropsSchema = schemaObject({
-  subtitle: z.string().optional(),
-  discount: z.string().optional(),
-  discountMessage: z.string().optional(),
-  action: jsonActionSchema.nullable()
-});
-var scratchStylesSchema = schemaObject({
-  container: containerStylesSchema
-});
-var scratchElementSchema = createElementSchema(
-  "Scratch" /* Scratch */,
-  scratchPropsSchema,
-  scratchStylesSchema
-);
-var totalsSectionSchema = schemaObject({
-  text: z.string()
-});
-var totalsPropsSchema = schemaObject({
-  checkout: z.string(),
-  totals: schemaObject({
-    product: totalsSectionSchema,
-    total: totalsSectionSchema,
-    next: totalsSectionSchema.optional()
-  })
-});
-var totalsStylesSchema = schemaObject({
-  container: schemaObject({}),
-  // .passthrough(),
-  productGap: unitNumberSchema,
-  productText: textBlockSchema,
-  productPrice: textBlockSchema,
-  discountGap: unitNumberSchema,
-  discountText: textBlockSchema,
-  discountPrice: textBlockSchema,
-  dividerGap: unitNumberSchema,
-  dividerColor: unitColorSchema,
-  totalGap: unitNumberSchema,
-  totalText: textBlockSchema,
-  totalPrice: textBlockSchema,
-  nextGap: unitNumberSchema,
-  nextText: textBlockSchema,
-  nextPrice: textBlockSchema,
-  trialGap: unitNumberSchema,
-  trialText: textBlockSchema,
-  trialPrice: textBlockSchema
-});
-var totalsElementSchema = createElementSchema(
-  "Totals" /* Totals */,
-  totalsPropsSchema,
-  totalsStylesSchema
-);
-var videoPropsSchema = schemaObject({
-  url: z.string().nullable()
-});
-var videoStylesSchema = schemaObject({
-  container: containerStylesSchema.optional(),
-  video: schemaObject({
-    opacity: nullish(unitNumberUniqueSchema),
-    borderRadius: nullish(unitNumberSchema),
-    height: nullish(unitNumberSchema),
-    width: nullish(unitNumberSchema),
-    objectFit: nullish(unitUniqueSchema(objectFitEnum))
-  }).optional()
-});
-var videoElementSchema = createElementSchema(
-  "Video" /* Video */,
-  videoPropsSchema,
-  videoStylesSchema
-);
-var lottiePropsSchema = schemaObject({
-  url: z.string().nullable(),
-  loop: z.boolean().optional(),
-  speed: z.number().optional(),
-  poster: z.string().optional()
-});
-var lottieStylesSchema = schemaObject({
-  container: containerStylesSchema.optional(),
-  lottie: schemaObject({
-    opacity: nullish(unitNumberUniqueSchema),
-    align: nullish(unitTextAlignSchema),
-    height: nullish(unitNumberSchema),
-    width: nullish(unitNumberSchema),
-    objectFit: nullish(unitUniqueSchema(objectFitEnum))
-  }).optional()
-});
-var lottieElementSchema = createElementSchema(
-  "Lottie" /* Lottie */,
-  lottiePropsSchema,
-  lottieStylesSchema
-);
-var prototypeElementSchema = z.discriminatedUnion("type", [
-  containerElementSchema,
-  containerCarouselElementSchema,
-  popupElementSchema,
-  textElementSchema,
-  htmlElementSchema,
-  buttonElementSchema,
-  oauthButtonElementSchema,
-  walletButtonElementSchema,
-  inputElementSchema,
-  authorizationElementSchema,
-  datePickerElementSchema,
-  pricePickerElementSchema,
-  optionsElementSchema,
-  imageElementSchema,
-  listElementSchema,
-  faqElementSchema,
-  spinnerElementSchema,
-  loaderElementSchema,
-  reviewsElementSchema,
-  chartElementSchema,
-  timerElementSchema,
-  videoElementSchema,
-  lottieElementSchema,
-  customerCarouselElementSchema,
-  scratchElementSchema,
-  totalsElementSchema,
-  planElementSchema,
-  planPickerElementSchema,
-  checkoutElementSchema,
-  processingElementSchema,
-  cookieConsentElementSchema
+var FORBIDDEN_PLACEMENT_KEYS = ["code", "source", "compiled", "markup", "scripts", "css"];
+var localeFieldSpecSchema = z2.union([
+  z2.string(),
+  schemaObject({ path: z2.string(), category: z2.enum(["text", "html", "value"]) })
 ]);
+var forbiddenPlacementKeys = Object.fromEntries(
+  FORBIDDEN_PLACEMENT_KEYS.map((key) => [
+    key,
+    z2.never({ error: `a placement holds no ${key}: custom element code lives in the project library` }).optional()
+  ])
+);
+var customPlacementSchema = schemaObject({
+  id: z2.string(),
+  customId: z2.string().optional(),
+  displayName: z2.string().optional(),
+  type: z2.string().regex(CUSTOM_TYPE_PATTERN, "custom element type must be prj_<projectId>/<slug>"),
+  version: z2.number().int().positive(),
+  visibility: elementVisibilityExpressionSchema.optional(),
+  props: z2.record(z2.string(), z2.unknown()),
+  styles: schemaObject({ container: containerStylesSchema.optional() }).catchall(z2.record(z2.string(), z2.unknown())),
+  i18n: z2.array(localeFieldSpecSchema).optional(),
+  ...forbiddenPlacementKeys
+});
+var prototypeElementSchema = z2.union([nativeElementSchema, customPlacementSchema]);
 var prototypeScreenStyleSchema = schemaObject({
   container: schemaObject({
     alignItems: unitTextAlignWithUndefinedSchema,
@@ -18309,7 +23536,7 @@ var prototypeScreenStyleSchema = schemaObject({
     paddingHorizontal: nullish(unitNumberSchema),
     paddingTop: nullish(unitNumberSchema)
   }),
-  progressBar: z.object({
+  progressBar: z2.object({
     textColor: nullish(unitColorSchema),
     titleFontFamily: nullish(unitFontFamilySchema),
     titleFontSize: nullish(unitFontSizeSchema),
@@ -18324,7 +23551,7 @@ var prototypeScreenStyleSchema = schemaObject({
     counterTotalColor: nullish(unitColorSchema)
   }).optional()
 });
-var prototypeScreenTypeSchema = z.enum([
+var prototypeScreenTypeSchema = z2.enum([
   "default",
   "auth",
   "checkout",
@@ -18333,34 +23560,34 @@ var prototypeScreenTypeSchema = z.enum([
   "upsell"
 ]);
 var prototypeScreenSchema = schemaObject({
-  id: z.string(),
-  type: z.literal("Screen").optional(),
-  title: z.string().optional(),
+  id: z2.string(),
+  type: z2.literal("Screen").optional(),
+  title: z2.string().optional(),
   // Template-instantiated screens carry their origin template id; the agent workspace doctrine
   // instructs the agent to preserve it, so the schema must allow it through.
-  templateId: z.string().optional(),
-  customId: z.string().optional(),
+  templateId: z2.string().optional(),
+  customId: z2.string().optional(),
   // lastUpdatedAt: z.number(),
   props: schemaObject({
     type: prototypeScreenTypeSchema.optional(),
     header: schemaObject({
-      back: z.boolean().optional(),
-      counter: z.boolean().optional(),
-      progressBar: z.boolean().optional(),
-      title: z.string().optional().describe("Header title text. Always centered."),
-      image: z.string().optional().describe("Header image/logo URL. Always centered."),
-      alt: z.string().optional(),
-      imagePos: z.enum(["left", "right"]).optional().describe(
+      back: z2.boolean().optional(),
+      counter: z2.boolean().optional(),
+      progressBar: z2.boolean().optional(),
+      title: z2.string().optional().describe("Header title text. Always centered."),
+      image: z2.string().optional().describe("Header image/logo URL. Always centered."),
+      alt: z2.string().optional(),
+      imagePos: z2.enum(["left", "right"]).optional().describe(
         'Image placement relative to the title: "left" = image before title, "right" = image after title. Only "left" or "right" are valid. Irrelevant when title or image is empty (they are centered automatically).'
       )
     }),
     autoNavigation: schemaObject({
-      enabled: z.boolean(),
-      delay: z.number().optional()
+      enabled: z2.boolean(),
+      delay: z2.number().optional()
     })
   }),
   styles: prototypeScreenStyleSchema,
-  elements: z.array(prototypeElementSchema),
+  elements: z2.array(prototypeElementSchema),
   hierarchy: treeParentNodeSchema
 });
 var prototypeThemeSchema = schemaObject({
@@ -18452,9 +23679,9 @@ var prototypeThemeSchema = schemaObject({
   })
 });
 var prototypeBillingSchema = schemaObject({
-  enabled: z.boolean(),
-  production: schemaObject({ organizationId: z.string() }).optional(),
-  sandbox: schemaObject({ organizationId: z.string() }).optional()
+  enabled: z2.boolean(),
+  production: schemaObject({ organizationId: z2.string() }).optional(),
+  sandbox: schemaObject({ organizationId: z2.string() }).optional()
 });
 var PrototypeSchema = schemaObject({
   // schemeVersion: z.string().regex(/^v\d+\.\d+\.\d+$/),
@@ -18471,8 +23698,8 @@ var PrototypeSchema = schemaObject({
   // integrations: prototypeIntegrationsSchema.optional(),
   // billing: prototypeBillingSchema.optional(),
   progressBar: prototypeProgressBarSchema,
-  screens: z.array(prototypeScreenSchema),
-  tree: z.array(treeItemSchema)
+  screens: z2.array(prototypeScreenSchema),
+  tree: z2.array(treeItemSchema)
   // theme: prototypeThemeSchema,
   // themeId: z.string().optional(),
   // __changes: z
@@ -18488,6 +23715,28 @@ var PrototypeSchema = schemaObject({
   //   .nullable(),
 });
 
+// ../../packages/common/src/types/element-issues.ts
+function failsOnType(branch) {
+  return branch.some((issue) => issue.path.length === 1 && issue.path[0] === "type");
+}
+function prefixed(branch, prefix) {
+  return branch.map((issue) => ({ ...issue, path: [...prefix, ...issue.path] }));
+}
+function flattenElementIssues(issues) {
+  return issues.flatMap((issue) => {
+    if (issue.code !== "invalid_union" || issue.errors.length !== 2) return [issue];
+    const [native, custom] = issue.errors;
+    const nativeWrong = failsOnType(native);
+    const customWrong = failsOnType(custom);
+    if (nativeWrong && !customWrong) return flattenElementIssues(prefixed(custom, issue.path));
+    if (customWrong && !nativeWrong) return flattenElementIssues(prefixed(native, issue.path));
+    if (nativeWrong && customWrong) {
+      return flattenElementIssues([...prefixed(native, issue.path), ...prefixed(custom, issue.path)]);
+    }
+    return [issue];
+  });
+}
+
 // ../../packages/common/src/utils/array.ts
 function asArray(value) {
   return Array.isArray(value) ? value : [];
@@ -18496,6 +23745,12 @@ function asArray(value) {
 // ../../packages/common/src/utils/object.ts
 function isRecord(value) {
   return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+// ../../packages/common/src/utils/css.ts
+var HEX_COLOR = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
+function isHexColor(value) {
+  return HEX_COLOR.test(value);
 }
 
 // ../../packages/common/src/vendors/gfonts.json
@@ -34826,7 +40081,6 @@ var gfonts_default = {
 var GROUPS = prototypeThemeSchema.shape;
 var FONT_UNITS = /* @__PURE__ */ new Set(["google", "user", "cdn", "inherit"]);
 var HEX = { value: null, unit: "hex" };
-var HEX_CODE = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 var EDITOR_APP_KEYS = {
   buttonBGColor: HEX,
   buttonTextColor: HEX,
@@ -34850,7 +40104,7 @@ function leafValueError(leaf, schema, snap) {
   const unit = shapeOf(schema).unit;
   const colour = leaf.unit === "hex" || isRecord(snap) && snap.unit === "hex" || !!unit && unit.safeParse("hex").success && !unit.safeParse("px").success;
   const v = leaf.value;
-  if (colour && v != null && v !== "" && !(typeof v === "string" && HEX_CODE.test(v)))
+  if (colour && v != null && v !== "" && !(typeof v === "string" && isHexColor(v)))
     return `${JSON.stringify(v)} is not a colour; use #RGB, #RRGGBB or #RRGGBBAA`;
   if (leaf.unit === "google" && typeof v === "string" && v !== "" && !Object.hasOwn(gfonts_default, v))
     return `${JSON.stringify(v)} is not a Google Fonts family; spell it as on fonts.google.com`;
@@ -34871,11 +40125,11 @@ function themeOverrideErrors(overrides, snapshot) {
   const root = "localThemeOverrides";
   if (!isRecord(overrides)) return [`${root}: must be an object of theme groups`];
   const errors = [];
-  for (const [group, value] of Object.entries(overrides)) {
-    const path = `${root}.${group}`;
-    const schema = Object.hasOwn(GROUPS, group) ? GROUPS[group] : void 0;
-    let snapGroup = isRecord(snapshot) && Object.hasOwn(snapshot, group) && isRecord(snapshot[group]) ? snapshot[group] : void 0;
-    if (group === "app") snapGroup = { ...EDITOR_APP_KEYS, ...snapGroup };
+  for (const [group2, value] of Object.entries(overrides)) {
+    const path = `${root}.${group2}`;
+    const schema = Object.hasOwn(GROUPS, group2) ? GROUPS[group2] : void 0;
+    let snapGroup = isRecord(snapshot) && Object.hasOwn(snapshot, group2) && isRecord(snapshot[group2]) ? snapshot[group2] : void 0;
+    if (group2 === "app") snapGroup = { ...EDITOR_APP_KEYS, ...snapGroup };
     if (!schema && !snapGroup) {
       errors.push(`${path}: unknown theme group; known groups: ${Object.keys(GROUPS).join(", ")}`);
       continue;
@@ -34893,11 +40147,11 @@ function themeOverrideErrors(overrides, snapshot) {
         if (!snapGroup || !Object.hasOwn(snapGroup, key)) {
           const known = [.../* @__PURE__ */ new Set([...Object.keys(keys), ...Object.keys(snapGroup ?? {})])];
           errors.push(
-            `${path}.${key}: unknown key in theme group "${group}"; known keys: ${known.join(", ")}`
+            `${path}.${key}: unknown key in theme group "${group2}"; known keys: ${known.join(", ")}`
           );
         } else if (!sameFamily(snapGroup[key], leaf)) {
           errors.push(
-            `${path}.${key}: leaf shape differs from theme.${group}.${key}; use the same shape`
+            `${path}.${key}: leaf shape differs from theme.${group2}.${key}; use the same shape`
           );
         } else {
           const why2 = leafValueError(leaf, void 0, snapGroup[key]);
@@ -34908,7 +40162,7 @@ function themeOverrideErrors(overrides, snapshot) {
       const parsed = leafSchema.safeParse(leaf);
       if (!parsed.success) {
         const why2 = parsed.error.issues.map((i) => i.path.length ? `${i.path.join(".")}: ${i.message}` : i.message).join("; ");
-        errors.push(`${path}.${key}: ${why2}; use the same shape as theme.${group}.${key}`);
+        errors.push(`${path}.${key}: ${why2}; use the same shape as theme.${group2}.${key}`);
         continue;
       }
       const why = leafValueError(leaf, leafSchema, snapGroup?.[key]);
@@ -34978,9 +40232,9 @@ function listIds(ids) {
 function findDuplicates(ids) {
   const seen = /* @__PURE__ */ new Set();
   const dupes = /* @__PURE__ */ new Set();
-  for (const id of ids) {
-    if (seen.has(id)) dupes.add(id);
-    seen.add(id);
+  for (const id2 of ids) {
+    if (seen.has(id2)) dupes.add(id2);
+    seen.add(id2);
   }
   return [...dupes];
 }
@@ -34996,19 +40250,19 @@ function structuralErrors(proto) {
   for (const dupe of findDuplicates(treeIds)) {
     errors.push(`tree: screen "${dupe}" appears more than once`);
   }
-  for (const id of treeIds) {
-    if (!screenIdSet.has(id))
-      errors.push(`tree: references screen "${id}" that does not exist in screens`);
+  for (const id2 of treeIds) {
+    if (!screenIdSet.has(id2))
+      errors.push(`tree: references screen "${id2}" that does not exist in screens`);
   }
   const treeIdSet = new Set(treeIds);
-  for (const id of screenIds) {
-    if (!treeIdSet.has(id))
+  for (const id2 of screenIds) {
+    if (!treeIdSet.has(id2))
       errors.push(
-        `screens: screen "${id}" is not referenced anywhere in tree (unreachable / no position in flow)`
+        `screens: screen "${id2}" is not referenced anywhere in tree (unreachable / no position in flow)`
       );
   }
-  const sameMembers = treeIds.length === screenIds.length && treeIdSet.size === treeIds.length && treeIds.every((id) => screenIdSet.has(id));
-  if (sameMembers && treeIds.some((id, i) => id !== screenIds[i])) {
+  const sameMembers = treeIds.length === screenIds.length && treeIdSet.size === treeIds.length && treeIds.every((id2) => screenIdSet.has(id2));
+  if (sameMembers && treeIds.some((id2, i) => id2 !== screenIds[i])) {
     errors.push(
       `tree/screens order mismatch: the flattened tree reads [${listIds(treeIds)}] but the screens array is ordered [${listIds(screenIds)}]. Reorder the screens array to match the tree \u2014 the editor treats screens as the source of order and, on a mismatch, rebuilds the tree from it (dropping groups and your reorder)`
     );
@@ -35026,15 +40280,15 @@ function structuralErrors(proto) {
       errors.push(`${label}: hierarchy references element "${dupe}" more than once`);
     }
     const hierarchyIdSet = new Set(hierarchyIds);
-    for (const id of hierarchyIds) {
-      if (!elementIdSet.has(id))
+    for (const id2 of hierarchyIds) {
+      if (!elementIdSet.has(id2))
         errors.push(
-          `${label}: hierarchy references element "${id}" that does not exist in elements`
+          `${label}: hierarchy references element "${id2}" that does not exist in elements`
         );
     }
-    for (const id of elementIds) {
-      if (!hierarchyIdSet.has(id))
-        errors.push(`${label}: element "${id}" is missing from hierarchy (would not render)`);
+    for (const id2 of elementIds) {
+      if (!hierarchyIdSet.has(id2))
+        errors.push(`${label}: element "${id2}" is missing from hierarchy (would not render)`);
     }
   }
   const targets = [];
@@ -35053,7 +40307,7 @@ function validatePrototype(proto) {
   }
   const parsed = PrototypeSchema.safeParse(proto);
   if (!parsed.success) {
-    for (const issue of parsed.error.issues) {
+    for (const issue of flattenElementIssues(parsed.error.issues)) {
       errors.push(`schema ${issue.path.join(".") || "(root)"}: ${issue.message}`);
     }
   }
