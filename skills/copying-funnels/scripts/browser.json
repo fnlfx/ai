@@ -1,0 +1,18 @@
+{
+  "browser": {
+    "contextOptions": { "acceptDownloads": false }
+  },
+  "console": { "level": "error" },
+  "outputMaxSize": 50000000,
+  "network": {
+    "blockedOrigins": [
+      "localhost", "localhost:*", "*.localhost", "*.localhost:*",
+      "127.*", "0.0.0.0", "0.0.0.0:*", "10.*", "192.168.*", "169.254.*",
+      "172.16.*", "172.17.*", "172.18.*", "172.19.*", "172.20.*", "172.21.*", "172.22.*", "172.23.*",
+      "172.24.*", "172.25.*", "172.26.*", "172.27.*", "172.28.*", "172.29.*", "172.30.*", "172.31.*",
+      "[::1]", "[::1]:*", "[::ffff:*", "[fc*", "[fd*", "[fe8*", "[fe9*", "[fea*", "[feb*",
+      "*.local", "*.local:*", "*.lan", "*.lan:*", "*.internal", "*.internal:*", "*.intranet", "*.intranet:*",
+      "*.localdomain", "*.localdomain:*", "*.home.arpa", "*.home.arpa:*"
+    ]
+  }
+}

@@ -6,16 +6,21 @@
 // --allow-low-contrast only when the user asked for exactly those colours.
 // Also refuses the save check findings (checks.mjs) that design.orig.json lacks and counts the others
 // in one line (--warnings lists them); --whole, a missing design.orig.json or the .new-funnel marker
-// judge every finding.
+// judge every finding. With the .url-copy marker (a copy of a funnel from its link) a question whose
+// answer nothing uses is no finding: the copy keeps the source's questions.
 // Prints the HTTP status (expect 200), or the validation errors / HTTP error; exits non-zero on failure.
 // After a successful upload it adds what the save touched (path-change.mjs), against design.orig.json:
 //   path: touched | untouched
 //   screens changed: <id>,<id>,… | all | none
+// It also records what it sent to the link in funnelfox/.sent/ (sentFile), where the agents of a copy
+// cannot write: before a copy saves an upload, the plugin checks that file's design.
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, rmSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { deepEqual } from '../../../hooks/lib.mjs';
-import { findings, where } from './checks.mjs';
+import { sentFile } from '../../../hooks/walk-guard.mjs';
+import { findings, isCopy, where } from './checks.mjs';
 import { lowContrast } from './contrast.mjs';
 import { KIT_DIR, kitMismatch } from './kit.mjs';
 import { saveTouched } from './path-change.mjs';
@@ -24,7 +29,7 @@ const args = process.argv.slice(2);
 const allowLowContrast = args.includes('--allow-low-contrast');
 const whole = args.includes('--whole');
 const listWarnings = args.includes('--warnings');
-const [file, url] = args.filter((a) => !['--allow-low-contrast', '--whole', '--warnings'].includes(a));
+const [file, url] = args.filter((a) => !a.startsWith('--'));
 if (!file || !/^https?:\/\//.test(url ?? '')) {
   console.error('usage: node upload.mjs <design.json> <upload_url> [--allow-low-contrast] [--whole] [--warnings]');
   process.exit(2);
@@ -94,10 +99,11 @@ let origDoc = null;
 try { origDoc = existsSync(origFile) ? JSON.parse(readFileSync(origFile, 'utf8')) : null; } catch {}
 // A Checkout finding is judged per payment provider: an old one of one provider hides no new one of another.
 const key = (f) => `${f.rule}|${f.screen}|${f.element}|${f.part ?? ''}`;
-const oldKeys = new Set(whole || !origDoc || existsSync(marker) ? [] : findings(origDoc, origDoc).map(key));
+const copy = { copy: isCopy(file) };
+const oldKeys = new Set(whole || !origDoc || existsSync(marker) ? [] : findings(origDoc, origDoc, copy).map(key));
 // Old findings are one count line by default: one line each made agents pipe the output to read it.
 const old = [];
-for (const f of findings(doc, origDoc)) {
+for (const f of findings(doc, origDoc, copy)) {
   if (f.warn) console.error(`warning: ${where(f)}: ${f.reason}`);
   else if (oldKeys.has(key(f))) old.push(`warning: ${where(f)}: ${f.reason} (already in the downloaded design)`);
   else { console.error(`refused: ${where(f)}: ${f.reason}`); refused = true; }
@@ -108,6 +114,16 @@ else if (old.length) console.error(`${old.length} finding${old.length === 1 ? ' 
 if (refused) {
   console.error('not uploaded: fix the errors above and run upload.mjs again');
   process.exit(1);
+}
+
+// The record of what went to this link goes before the upload, so a failed or cut-off upload leaves
+// none, and comes back only once the upload is done.
+const sent = sentFile(file, url);
+if (sent) {
+  try { rmSync(sent, { force: true }); } catch (e) {
+    console.error(`not uploaded: the record of an earlier upload to this link could not be removed (${e.message})`);
+    process.exit(1);
+  }
 }
 
 try {
@@ -121,6 +137,16 @@ try {
   if (!res.ok) {
     console.error((await res.text()).slice(0, 500));
     process.exit(1);
+  }
+  if (sent) {
+    try {
+      mkdirSync(dirname(sent), { recursive: true });
+      // Upload links last minutes: records older than a day go.
+      for (const f of readdirSync(dirname(sent))) { const p = join(dirname(sent), f); if (Date.now() - statSync(p).mtimeMs > 864e5) rmSync(p, { force: true }); }
+      writeFileSync(sent, JSON.stringify({ file: resolve(file), sha256: createHash('sha256').update(body).digest('hex') }));
+    } catch (e) {
+      console.error(`warning: this upload could not be recorded (${e.message}); during a copy, funnel_design_update refuses it`);
+    }
   }
   const { path, screens } = saveTouched(doc, origDoc);
   console.log(`path: ${path ? 'touched' : 'untouched'}\nscreens changed: ${screens === 'all' ? 'all' : screens.join(',') || 'none'}`);

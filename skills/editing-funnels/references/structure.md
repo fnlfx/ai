@@ -73,11 +73,14 @@ A screen renders top to bottom as the header, then the content flow in hierarchy
 when tall), then the **attached stack**. Every top-level element whose
 `styles.container.position` is `{ "value": "fixed" }` is pinned to the bottom of the viewport, in
 document order. A fixed element nested inside a Container stays in the flow. Primary CTAs and
-footers are usually fixed. For an attached button set only `position` = `{ "value": "fixed" }` and
-its gap from the screen edge with `styles.container.spacingBottom` (the editor's own attached button
-uses 32 px); never set `top` or `bottom` on it (they are for `sticky`, and the editor and the live
-page treat them differently). Screens render at about 375×700. Omitting spacing inherits the theme
-default; when you set a gap, use 4/8/12/16/24/32/48 px.
+footers are usually fixed. The attached stack takes its own room under the content, so the end of
+a long screen scrolls clear of it: never pad a screen's bottom to make room for it, since the
+screen's `paddingBottom` lifts the pinned elements off the bottom edge by the same amount. For an
+attached button set only `position` = `{ "value": "fixed" }` and its gap from the screen edge with
+`styles.container.spacingBottom` (the editor's own attached button uses 32 px); never set `top` or
+`bottom` on it (they are for `sticky`, and the editor and the live page treat them differently).
+Screens render at about 375×700. Omitting spacing inherits the theme default; when you set a gap,
+use 4/8/12/16/24/32/48 px.
 
 ## Ids
 

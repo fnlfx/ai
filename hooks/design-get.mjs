@@ -2,10 +2,13 @@
 // PostToolUse on funnel_design_get: download the design to funnelfox/<funnel_id>/design.json under the
 // project dir, keep a pristine design.orig.json, write the full structure index to index.txt (the main
 // agent reads it for funnel context without touching the design), and hand the model the path plus the index.
+// While a copy runs, the walk guard also keeps the download where the agents cannot write: it checks an
+// upload of the copy against that.
 // Fails open: any problem → exit 0 with no output, and the model downloads it itself as the skill says.
 import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { INDEX, SAFE_ID, changes, deepEqual, emit, findResult, funnelDir, kitProblem, loadIndex, readStdin } from './lib.mjs';
+import { keepOriginal } from './walk-guard.mjs';
 
 const parse = (t) => { try { return JSON.parse(t); } catch { return null; } };
 const readOrNull = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : null);
@@ -65,6 +68,7 @@ try {
   if (!res.ok) process.exit(0);
   const text = await res.text();
   const doc = JSON.parse(text);
+  try { keepOriginal(input, d.funnel_id, text, doc); } catch {}
 
   const dir = funnelDir(input, d.funnel_id);
   const file = join(dir, 'design.json');

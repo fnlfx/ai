@@ -3,7 +3,7 @@
 //   node index.mjs <design.json>                       overview: every screen in order + warnings
 //   node index.mjs <design.json> --screen <id|n> [...]  each named screen (id or 1-based position):
 //                                                        its elements as a tree with text previews
-import { readFileSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 // Types that make a screen worth noticing; the rest (Text, Image, Button, Container, List) is layout.
@@ -258,8 +258,22 @@ function rawPreview(html, screens) {
   ].filter(Boolean).join(' ');
 }
 
+// A custom element placement (prj_<project>/<name>) reads an answer through a prop that names it.
+const CUSTOM = /^prj_[^/]+\/./;
+const ANSWER_TYPES = new Set(['Options', 'Input', 'DatePicker']);
+const propStrings = (v) => (typeof v === 'string' ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(propStrings) : []);
+/** The names of the answers a custom element's props name: the customId, else the id, of an element that collects one. */
+function customAnswers(e, screens) {
+  const names = new Set();
+  for (const s of screens) for (const x of Array.isArray(s?.elements) ? s.elements : []) {
+    if (ANSWER_TYPES.has(x?.type) || CUSTOM.test(String(x?.type ?? ''))) names.add(x.customId || x.id);
+  }
+  return [...new Set(propStrings(e.props).filter((v) => names.has(v)))];
+}
+
 function preview(e, screens) {
   const p = e.props ?? {};
+  if (CUSTOM.test(String(e.type ?? ''))) { const read = customAnswers(e, screens); return read.length ? `answers=${read.join(',')}` : ''; }
   switch (e.type) {
     case 'Text': return q(p.content, 90) + (p.contentType === 'html' ? ' html' : '') + (p.type ? ` ${p.type}` : '');
     case 'Button': return q(p.text);
@@ -341,7 +355,7 @@ export function screenText(doc, sel) {
   return lines.join('\n');
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) {
   const [file, flag, ...sels] = process.argv.slice(2);
   if (!file || (flag && flag !== '--screen') || (flag && !sels.length)) {
     console.error('usage: node index.mjs <design.json> [--screen <id|n> [<id|n> ...]]');

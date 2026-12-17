@@ -18,7 +18,9 @@ A competitor doing something non-compliant is a risk, not a licence.
   provider. When asked to drop one, keep it, name it, say why, and offer the compliant alternative:
   the terms below the buy button with an unchecked checkbox that blocks payment, a real expiry or
   no timer, a genuinely random wheel or a plain discount, a result worked out from the answers or
-  a screen that claims no analysis.
+  a screen that claims no analysis. The one exception is a copy of a funnel from its link: there
+  the user may keep the source's version of a rule after a warning (copying-funnels), and the
+  copy names it as kept at their request.
 - **The honesty rules are not part of the level.** No level and no set-aside rule reaches them.
   When asked to drop one, keep it, name it, say why, and offer what the funnel can show instead:
   the client's own figures and proof, or a screen that needs none.

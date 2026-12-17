@@ -1,5 +1,5 @@
 {
-  "description": "FunnelFox: save each design and its structure index after funnel_design_get; save the pictures of a funnel check after task_get; let the check's waits, save checks and screen views run without a permission prompt.",
+  "description": "FunnelFox: save each design and its structure index after funnel_design_get; save the pictures of a funnel check after task_get; let the check's waits, save checks and screen views run without a permission prompt; guard a funnel walk: the plugin's browser opens only the briefed link, runs only its page helpers, types only test values and saves only into funnelfox/captures/, and a page on this computer or the local network stops the walk; during a copy, the plugin's other agents write files only in a funnel folder of funnelfox/ and never an agent's instruction file, read only funnelfox/ and the plugin, run only the plugin's scripts, waits and their own code in Node's sandbox, download only pictures the walk saw, load only the plugin's skills, use only the FunnelFox tools a copy needs, change only the funnel the copy made, save only a design checked against the one FunnelFox delivered, and send to or link only addresses that FunnelFox or the user gave.",
   "hooks": {
     "PreToolUse": [
       {
@@ -8,9 +8,17 @@
           { "type": "command", "if": "Bash(node *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/approve-check.mjs\"", "timeout": 10 },
           { "type": "command", "if": "Bash(sleep *)", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/approve-check.mjs\"", "timeout": 10 }
         ]
+      },
+      {
+        "matcher": "^(mcp__plugin_funnelfox_browser__.*|Agent|Task|SendMessage|Skill|Bash|Write|Edit|MultiEdit|NotebookEdit|Read|Grep|Glob|mcp__.*funnelfox.*__.*)$",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/walk-guard.mjs\"", "timeout": 15 }]
       }
     ],
     "PostToolUse": [
+      {
+        "matcher": "^(mcp__plugin_funnelfox_browser__.*|mcp__.*funnelfox.*__.*|Agent|Task|Read)$",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/walk-guard.mjs\"", "timeout": 15 }]
+      },
       {
         "matcher": "^mcp__.*__funnel_design_get$",
         "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/design-get.mjs\"", "timeout": 60 }]

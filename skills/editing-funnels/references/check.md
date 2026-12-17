@@ -11,6 +11,7 @@ organization.
 | After | What runs |
 |---|---|
 | A build from an approved screen list (funnel-strategy, step 8) | the check, `Asked by: build` |
+| A copy of a funnel from its link (copying-funnels) | the check, `Asked by: build`, with the `Copy:` line |
 | A change whose designer report says `Path: touched`, or a saved change whose report has no `Path:` line | the check, `Asked by: change` |
 | A change with `Path: untouched` and `Changed screens:` naming more than one screen, or `all` | a look at those screens, `Asked by: look` |
 | A change with `Path: untouched` and one screen changed, or none | nothing: end the reply with "Run the check?" |
@@ -38,26 +39,37 @@ To replace: <the designer's To replace line>
 Compliance: <the designer's Compliance line>
 Asked by: build | change | look | user
 Changed screens: <the designer's Changed screens line>
+Copy: funnelfox/captures/<name>/
 ```
 
 - `Check:` is the designer's `Check:` line. A check the user asks for takes
   `Check: funnel <funnel_id> latest saved`.
 - `Strategy:` is the file in `funnelfox/strategies/` whose `## Status` names this funnel, or
   `Strategy: none`.
-- Leave out `To replace:` and `Compliance:` when there is no designer report, and
-  `Changed screens:` except for a look.
+- Leave out `To replace:` and `Compliance:` when there is no designer report,
+  `Changed screens:` except for a look, and `Copy:` except for a copy of a funnel from its link
+  (the capture folder the copy was built from).
 
 ## The loop (build, change, look)
 
-- `Ready: yes`: report.
+- `Ready: yes`: report, except a copy that still differs from its source (below).
 - `Ready: no`: send the criticals to the same designer with SendMessage, by screen title, and ask
   it to fix them, save and report again. Pass each critical as the reviewer wrote it, the screen
   and the fault, with no fix of your own such as "pin the button" or "centre the content": the
-  designer picks the fix by its rules. Warnings stay out of the round and never become criticals.
-  After a build, the same message carries the gaps of the screen-list check (funnel-strategy,
-  step 8). Then start a new reviewer on the version of the designer's new `Check:` line. Run at
-  most two rounds of fixes. After the second, report each critical and gap left as open, and the
-  funnel as not ready.
+  designer picks the fix by its rules. Warnings stay out of the round, except in a copy (below),
+  and never become criticals. After a build, the same message carries the gaps of the screen-list
+  check (funnel-strategy, step 8). Then start a new reviewer on the version of the designer's new
+  `Check:` line. Run at most two rounds of fixes. After the second, report each critical and gap
+  left as open, and the funnel as not ready.
+- A copy of a funnel from its link (`Copy:`): the round's message also carries the reviewer's
+  differences from the source, to bring closer where the designer can and never blocking, and
+  says that a fix keeps what the source does (the copy rules, "Fixes after the check"). Closeness
+  to the source is the default of a copy, not an offer: the first check with `Ready: yes` whose
+  warnings name differences from the source gets one such round as well, and the check after it
+  ends the loop unless it finds a critical. Run rounds while each leaves fewer criticals than the
+  one before, at most four. Then report each critical left as open, with the designer's reason
+  when it kept the source's version, and each difference left in short, with the designer's
+  reason.
 - A look again covers the screens of the change and of its fixes. When a fix report says
   `Path: touched`, the next run is the check, `Asked by: change`.
 - `Ready: not checked`: no fix round. Report it, or with an `Unsaved edits:` line ask the question

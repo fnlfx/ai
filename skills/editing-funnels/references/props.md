@@ -70,7 +70,7 @@ BASE element `styles.container` keys: spacingTop:len, spacingBottom:len, spacing
 
 ### Plan
 
-- `props`: title!:string, badge:string, offerBadge:string, price:string, oldPrice:string, currency!:string, priceBlock:{price:string, oldPrice:string, label:string, period:day|week|month|year, oldPricePosition:top|left}, checkout:string, billing:{pricePoint:string, price:any, mainPrice:full|trial|day|week|month, label:string, oldPrice:{mode,text,base,operator,value,rounding}}, radiobutton!:boolean, clickAction:action
+- `props`: title!:string, badge:string, offerBadge:string, price:string, oldPrice:string, currency!:string, priceBlock:{price:string, oldPrice:string, label:string, period:day|week|month|year, oldPricePosition:top|left}, checkout:string, billing:{pricePoint,price,priceId,productId,flow,customPriceValue,customPriceVariable,mainPrice,label,oldPrice}, radiobutton!:boolean, clickAction:action
 - `styles`:
   - `container!`: BASE
   - `plan!`: width:len, height:len, BOX, paddingTop:len, paddingBottom:len, PAD, marginHorizontal:len, marginVertical:len, SHADOW, color:color, textAlign:=left|center|right, FONT, lineHeight:len, textDecoration:=none|underline|overline|line-through|inherit, primaryColor:color, textColor:color, numericFontFamily:font, titleFontSize:len(px|em), titleFontWeight:="inherit" or number, titleFontFamily:font, priceFontSize:len(px|em), priceFontWeight:="inherit" or number

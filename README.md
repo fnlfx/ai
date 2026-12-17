@@ -34,9 +34,35 @@ Name the funnel and say what you want, the way you'd brief a colleague:
 - "Make every Continue button purple."
 - "Check *Sleep quiz* and tell me what keeps it from going live."
 - "Which plans and prices does the *Keto 30* paywall offer?"
+- "Build a funnel like this one: https://example.com/quiz" (see "Copy a funnel from its link" below)
 
 Claude tells you which screens changed, by their titles, and links the funnel in the FunnelFox
 editor. Preview it there and publish when you're happy.
+
+## Copy a funnel from its link
+
+Give Claude the link to a web funnel and ask for a funnel like it. Claude opens the link in a
+browser on your computer as a test visitor, answers the quiz up to the checkout and saves a
+picture and the content of every screen. Then it rebuilds the funnel in FunnelFox screen by
+screen, with the same texts, answers, flow and look, checks it, and saves it as an unpublished
+draft. It never pays, signs in or types your personal details on the page.
+
+By default the copy is the funnel as it is. Add your own wishes in the same message ("like this,
+but for my yoga app", "only up to the paywall"), and Claude follows them. Before it builds, Claude
+asks about what it should not take over without your word:
+
+- when the funnel belongs to another company: its name and logo, its press logos and awards, its
+  figures and claims, and its prices. You can keep them, with a warning that you take on the
+  trademark and advertising risk, or have Claude put your own brand and placeholders in their
+  place;
+- for any funnel: what breaks the rules payment providers and consumer-protection law set for
+  subscription funnels, such as missing charge terms above the buy button. Claude proposes the
+  compliant version and tells you what keeping the original risks.
+
+Claude answers each question once, like one visitor, or the way you ask ("as a woman over 40").
+If the original shows different screens after a different answer, the copy has only the screens
+Claude saw, and every answer leads to them. Screens after the payment are not in the copy either.
+Pictures are generated anew to look like the originals; you can upload your own in the editor.
 
 ## How it keeps you safe
 
@@ -57,6 +83,14 @@ editor. Preview it there and publish when you're happy.
   organization's AI usage. One check runs at a time in an organization: a check that follows
   Claude's own work waits up to 8 minutes for a running one; a check you ask for while another
   runs is refused, and Claude asks you to try again when it ends.
+- **A page you copy cannot steer Claude.** The funnel you copy is another site's page, and a page
+  can hide instructions for an AI in its text. Claude treats every word of it as content to copy,
+  and the plugin's walk guard enforces hard limits in code, whatever the page says: the browser
+  opens only your link and the pages the funnel leads to, never your computer or your local
+  network; the walk types only test values, saves only into its own folder and downloads nothing;
+  the agents that build the copy write only in the `funnelfox` folder, run their scripts in a
+  sandbox, read no secret files, send nothing anywhere but FunnelFox, and put no code or outside
+  link of the page into your funnel. Details under "What runs on your machine".
 
 ## Reference
 
@@ -70,8 +104,11 @@ editor. Preview it there and publish when you're happy.
 | `designing-funnels` skill | What makes a funnel convert without hurting trust: screen order, quiz questions, paywalls, honest urgency and pricing. Loads for "improve / design / review this funnel" requests, not for plain edits. |
 | `funnel-strategy` skill | Before a new funnel or a restructure, checks that the project context names your product, audience and brand, asks for your plans and prices when no product has a price (or plans placeholder prices, flagged for you to set up in billing before going live), reads the market brief of your niche from FunnelFox Radar when your organization has one, and writes a strategy and a screen list for your product (who it is for, the questions that matter, how each answer is used, what not to ask, the offer, how far the funnel follows the compliance rules). Follows your team's standing instructions from the project context. Always asks you to approve or edit the list, then builds the funnel from it and checks the result against it. |
 | `designer` subagent | Does the funnel work in its own context, so large designs stay out of your conversation, and returns a short report of what changed. Uses the same model as your session. |
+| `copying-funnels` skill | Copies a web funnel from its link: walks it in the plugin's browser, collects a picture and the content of every screen, asks you about brands, prices, claims and rule breaks it should not copy as they are, then has the designer rebuild it and the reviewer compare the copy with the original. Asked only to walk a funnel, it saves its screens and stops. |
+| `walker` subagent | Walks a funnel at a link in the plugin's browser like a visitor and saves every screen into your project folder. It never pays, signs in or types personal details. Runs on Sonnet. |
+| Browser (Playwright MCP) | A headless browser that opens pages as a phone, in memory, with nothing saved between runs; used only to walk a funnel you asked to copy or to walk. Started with `npx` from the official `@playwright/mcp` package at a pinned version; it uses the Chrome installed on your computer. |
 | `reviewer` subagent | Checks a saved funnel and never changes it: runs the diagnostics, walks it, looks at the picture of every screen and returns the problems that keep it from being ready. A new one runs for each check, with the same model as your session. |
-| Hooks | After Claude reads a funnel's design, save it and a structure overview to your project folder. After a check, save its pictures there. Let the check's waits and its save checks run without a permission prompt. |
+| Hooks | After Claude reads a funnel's design, save it and a structure overview to your project folder. After a check, save its pictures there. Let the check's waits and its save checks run without a permission prompt. Guard a copy: check each step of the walk and of the agents that build the copy. |
 
 ### Install and sign-in details
 
@@ -112,7 +149,10 @@ So you can review it before installing:
   results (FunnelFox file storage). The pictures of a check are downloaded from the short-lived
   https addresses the FunnelFox server returns with them. The check itself runs on the FunnelFox
   server: no browser is needed on your computer, and the walk never pays and blocks analytics and
-  tracking requests. The plugin sends data nowhere else and collects no telemetry.
+  tracking requests. When you ask for a copy of a funnel, the plugin's browser opens that link and
+  the pages it leads to, the agent that builds the copy may download pictures the walk saw, and
+  `npx` downloads the browser tool from the npm registry the first time.
+  The plugin sends data nowhere else and collects no telemetry.
 - **Files**: the plugin saves its files in a `funnelfox` folder in your project directory, and so
   does Claude when it writes a funnel strategy:
   - a `.gitignore` file, written once when the folder is created, so git ignores everything in it;
@@ -122,21 +162,63 @@ So you can review it before installing:
   - the pictures of each check, per funnel and saved version; the last 3 versions per funnel are
     kept;
   - funnel strategies, one file per strategy: the strategy, the screen list, the facts it uses, the
-    market evidence, the compliance level, and whether you approved it.
+    market evidence, the compliance level, and whether you approved it;
+  - per copied link, in `funnelfox/captures/`: a picture and the content of every screen of the
+    walk, the walk's log and a summary to build from.
 
   Delete the folder whenever you like.
-- **Hooks**: four Node.js scripts. One runs after Claude reads a funnel's design and saves the
+- **Hooks**: five Node.js scripts. One runs after Claude reads a funnel's design and saves the
   files above. It fails open: if anything goes wrong it steps aside and Claude downloads the files
   itself. The second runs after Claude creates a funnel from a template and marks it, so its first
   save is checked whole. The third runs after Claude reads the result of a check and saves its
   pictures: only https answers that are PNG images, under plain file names. The fourth runs before
   shell commands and approves exactly three: `sleep` for 1 to 60 seconds, the wait between a
   check's retries, and `node` running this plugin's save checks or its view of a screen on a design
-  in the `funnelfox` folder. Everything else gets your normal permission rules.
+  in the `funnelfox` folder. Everything else gets your normal permission rules. The fifth, the
+  walk guard, checks every step of a copy before it runs and reads what the walk and FunnelFox
+  return. It refuses a step it cannot check, and it holds:
+  - the plugin's browser to your link and the pages the funnel itself leads to. It never opens an
+    address on your computer or your local network, and a page that moves there stops the walk;
+  - the walk to the plugin's own page helpers, one key at a time (no shortcut that pastes, saves or
+    prints), the left button, short test values (no email but the test address, no card number,
+    key, web address or file path), at most 30 seconds of waiting at a time and 2000 steps. The
+    browser downloads nothing and has no clipboard;
+  - the walk's files to its folder in `funnelfox/captures/`, in a fixed layout and size. Characters
+    that hide words are removed from what the walk reads and saves;
+  - the agents that build the copy to:
+    - files only in the funnel folders of `funnelfox/`, and no instruction or settings file for an
+      AI agent (such as `CLAUDE.md`) anywhere in `funnelfox/`: one a page managed to leave there is
+      removed before Claude works in that folder;
+    - reads only in `funnelfox/` and the plugin's own files, so no secret or settings file (such
+      as `.env`, SSH keys or Claude's settings), and only the plugin's own skills;
+    - commands: only the plugin's own scripts, waits, and their own code in Node.js's sandbox,
+      which reads only `funnelfox/` and the plugin, writes only the funnel folders, and gets no
+      network, no environment variables and no other programs. A plain run of their code is
+      refused with its sandbox form to run instead: the guard never changes a command itself, so
+      another hook that changes commands cannot undo a check;
+    - downloads only of pictures the walk saw, through the plugin's download script, which opens
+      only public sites and connects to the address it checked;
+    - the design sent only to FunnelFox's upload address for that funnel, and saved only as the
+      plugin's upload script sent it, checked against the design FunnelFox delivered;
+    - links in the funnel, in its custom elements and in every FunnelFox call only to addresses
+      that FunnelFox or you gave; no scripts, frames or event handlers in the funnel; custom element
+      scripts that send, open and load nothing on their own;
+    - only the FunnelFox tools a copy needs: never customer data, analytics or a tool FunnelFox
+      adds later; changes only to the funnel and custom elements the copy made.
+
+  Your own Claude session keeps your normal permission rules. What the guard cannot rule out: the
+  site you copy sees a visit from your computer and the test email the walk types (a made-up
+  Gmail address with a random part that names no one); words a page
+  hides with styling or puts in its pictures still reach the model as content, under the same
+  limits; the check of a custom element's script reads its words, so a script written to disguise
+  what it does can pass it. Look over the custom elements of a copy before you publish it, copy
+  funnels from sites you would visit yourself, and keep Chrome up to date.
 - **Scripts**: run locally with `node` on the design file: the structure overview, the save checks,
   the upload (it validates the design, then uploads it to the signed address) and the FunnelFox
-  editor's validator, generated from the editor's source. All scripts ship in the plugin, so you
-  can read them before you install it.
+  editor's validator, generated from the editor's source. During a copy, the walk guard lets
+  Claude run its own scripts only through `hooks/sandbox.mjs`, which runs them in Node.js's sandbox
+  with `hooks/no-net.mjs` loaded first. All scripts ship in the plugin, so you can read them before you
+  install it.
 
 ### Privacy
 
@@ -181,8 +263,12 @@ then `/mcp` → `funnelfox` → **Authenticate**.
 ### Requirements
 
 - Claude Code (tested with 2.1.284).
-- Node.js 20 or later on your `PATH`. The hooks and bundled scripts run with `node`.
+- Node.js 20 or later on your `PATH`. The hooks and bundled scripts run with `node`. A copy from a
+  link runs Claude's own scripts in Node.js's sandbox, which needs Node.js 22.15 or later; on an
+  older Node.js, Claude edits the copy without scripts.
 - A FunnelFox account with access to the project you want to edit.
+- To copy a funnel from its link: Google Chrome installed, and access to the npm registry the first
+  time (the browser tool is fetched with `npx`).
 
 ### License
 

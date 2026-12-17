@@ -1,14 +1,17 @@
 // Save checks of a design: a headline that shows a variable or a template placeholder name, an answer
 // nothing uses, a payment or an upsell with nowhere to go, an id the save duplicates, and in the
 // elements the save changes, rich text the editor cannot keep and a {{placeholder}} nothing fills.
-//   findings(doc, orig) -> [{ rule, screen, element, reason, part?, warn? }]; screen and element are
-//   null when the finding has none, part names the payment provider of a Checkout finding, and warn
-//   marks a finding that is never refused. orig (design.orig.json) tells whether the design had a
-//   finish screen and the save added or removed screens, which ids were already duplicated and which
-//   elements the save changed; upload.mjs decides which of the other findings are new.
+//   findings(doc, orig, { copy }) -> [{ rule, screen, element, reason, part?, warn? }]; screen and
+//   element are null when the finding has none, part names the payment provider of a Checkout
+//   finding, and warn marks a finding that is never refused. orig (design.orig.json) tells whether the
+//   design had a finish screen and the save added or removed screens, which ids were already
+//   duplicated and which elements the save changed; upload.mjs decides which of the other findings
+//   are new. copy: the funnel is a copy of a funnel from its link (the .url-copy marker next to
+//   design.json), which keeps every question of the source, so an answer nothing uses is no finding.
 //   node checks.mjs <design.json>   prints the findings of the whole design (no orig), one per line:
 //   <rule> on screen <id>, element <id>: <reason>
-import { readFileSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { rawInputs, rawJs } from './index.mjs';
 import { KIT_DIR } from './kit.mjs';
@@ -22,12 +25,16 @@ const ACTION_KEYS = ['action', 'clickAction', 'completeAction'];
 // In Raw code without comments: a fox.inputs reference that is not a call of get, set, setEmail or
 // getEmail (getAll, subscribe, an alias), or inputs destructured out of fox, could read any answer.
 const RAW_ANY_INPUT = /\bfox\s*\??\.\s*inputs\b(?!\s*\??\.\s*(?:get|set|setEmail|getEmail)\s*(?:\?\.)?\s*\()|\{[^{}]*\binputs\b[^{}]*\}\s*=\s*fox\b/;
+// Code that may read any answer is marked with a value no text or prop of the design can hold.
+const ANY_INPUT = Symbol('any input');
+/** The marker a copy of a funnel from its link keeps next to its design.json (hooks/trust-funnel.mjs). */
+export const isCopy = (file) => existsSync(join(dirname(file), '.url-copy'));
 
 const strings = (v) => (typeof v === 'string' ? [v] : isObj(v) || Array.isArray(v) ? Object.values(v).flatMap(strings) : []);
 
 /**
  * Every name the design reads as an answer: {{name}} in any text or Raw HTML, a fox.inputs call in Raw
- * code ('?' when the name is computed), a branch's inputId, an input operand of a condition, and any
+ * code (ANY_INPUT when the name is computed), a branch's inputId, an input operand of a condition, and any
  * prop value of a custom element placement.
  */
 function usedNames(doc) {
@@ -46,7 +53,7 @@ function usedNames(doc) {
       if (e?.type === 'Raw') {
         const html = String(e.props?.__html ?? '');
         for (const name of rawInputs(html)) used.add(name);
-        if (RAW_ANY_INPUT.test(rawJs(html).js)) used.add('?');
+        if (RAW_ANY_INPUT.test(rawJs(html).js)) used.add(ANY_INPUT);
       }
       if (CUSTOM_ELEMENT.test(String(e?.type ?? ''))) for (const value of strings(e.props)) used.add(value);
     }
@@ -58,7 +65,7 @@ function usedNames(doc) {
 // in the design.
 const isQuestion = (e) => e?.type === 'Options' || (e?.type === 'Input' && !['email', 'phone', 'password'].includes(e.props?.type));
 
-function elementFindings(e, used) {
+function elementFindings(e, used, copy) {
   const p = isObj(e?.props) ? e.props : {};
   const out = [];
   if (e?.type === 'Text' && (p.type === 'h1' || p.type === 'h2')) {
@@ -66,7 +73,7 @@ function elementFindings(e, used) {
     if (m) out.push(['headline', `the ${p.type} shows "${m[0]}"; write the words the visitor reads instead`]);
   }
   // A computed fox.inputs name could read any answer, so it counts as a use of every answer.
-  if (isQuestion(e) && !used.has('?') && !used.has(e.id) && !(e.customId && used.has(e.customId))) {
+  if (!copy && isQuestion(e) && !used.has(ANY_INPUT) && !used.has(e.id) && !(e.customId && used.has(e.customId))) {
     out.push(['unused answer', `nothing uses the answer of this ${e.type}; use it in a text, a branch, a condition or a custom element prop, or remove the question`]);
   }
   if (e?.type === 'Checkout') {
@@ -182,14 +189,14 @@ function duplicateIds(doc) {
   return new Map([...on].filter(([id]) => count.get(id) > 1));
 }
 
-export function findings(doc, orig = null) {
+export function findings(doc, orig = null, { copy = false } = {}) {
   const out = [];
   const used = usedNames(doc);
   const screens = arr(doc?.screens);
   for (const s of screens) {
     const els = arr(s?.elements);
     for (const e of els) {
-      for (const [rule, reason, part] of elementFindings(e, used)) out.push({ rule, screen: s.id ?? null, element: e.id ?? null, reason, ...(part ? { part } : {}) });
+      for (const [rule, reason, part] of elementFindings(e, used, copy)) out.push({ rule, screen: s.id ?? null, element: e.id ?? null, reason, ...(part ? { part } : {}) });
     }
     if (s?.props?.type === 'upsell') {
       const kinds = new Set(els.flatMap((e) => ACTION_KEYS.map((k) => e?.props?.[k]?.type)));
@@ -242,5 +249,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.a
     console.error(`cannot read ${file} as JSON: ${e.message}`);
     process.exit(1);
   }
-  for (const f of findings(doc)) console.log(`${where(f)}: ${f.reason}`);
+  for (const f of findings(doc, null, { copy: isCopy(file) })) console.log(`${where(f)}: ${f.reason}`);
 }

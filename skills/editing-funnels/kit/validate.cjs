@@ -16049,6 +16049,11 @@ var z2 = __toESM(require_zod(), 1);
 // ../../packages/common/src/constants/mixpanel.ts
 var MIXPANEL_REGIONS = ["US", "EU"];
 
+// ../../packages/common/src/utils/object.ts
+function isRecord(value) {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
 // ../../packages/common/src/elements/manifests/core.ts
 var NATIVE = { schema: 1, api: 1, version: 53, engine: { type: "native" } };
 var LOTTIE_WASM = "https://cdn.fnlfx.com/vendor-libs/dotlottie-player@0.74.0.wasm";
@@ -16086,7 +16091,8 @@ var NATIVE_CORE_MANIFESTS = [
     capabilities: {
       writable: { value: "plan" },
       children: ["Plan" /* Plan */],
-      privileged: ["offers"]
+      privileged: ["offers"],
+      priceSource: { prop: "billing", truthy: true }
     }
   },
   {
@@ -16174,8 +16180,11 @@ var WRITABLE_ELEMENT_TYPES = deriveWritable(NATIVE_CORE_MANIFESTS);
 var CONTAINER_ELEMENT_TYPES = deriveContainers(NATIVE_CORE_MANIFESTS);
 
 // ../../packages/common/src/elements/custom/type.ts
+var PROJECT_ID = "[A-Za-z0-9]+";
 var SLUG = "[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?";
-var CUSTOM_TYPE_PATTERN = new RegExp(`^prj_([A-Za-z0-9]+)/(${SLUG})$`);
+var CUSTOM_PROJECT_ID_PATTERN = new RegExp(`^${PROJECT_ID}$`);
+var CUSTOM_SLUG_PATTERN = new RegExp(`^${SLUG}$`);
+var CUSTOM_TYPE_PATTERN = new RegExp(`^prj_(${PROJECT_ID})/(${SLUG})$`);
 
 // ../../packages/common/src/elements/manifest/to-zod.ts
 var import_zod = __toESM(require_zod(), 1);
@@ -19259,6 +19268,20 @@ var planManifest = {
         price: json("Price point snapshot", {
           description: "Price point data saved when it was selected, rendered in the builder."
         }),
+        priceId: text("Price ID", {
+          i18n: false,
+          description: "FunnelFox Billing price id of the price point, sent in checkout analytics."
+        }),
+        productId: text("Product ID", {
+          i18n: false,
+          description: "FunnelFox Billing product id of the price point, sent in checkout analytics."
+        }),
+        flow: select("Flow", ["one-off", "subscription", "free_trial_subscription", "paid_trial_subscription"]),
+        customPriceValue: num("Custom purchase value", { nullable: true }),
+        customPriceVariable: text("Custom purchase value variable", {
+          i18n: false,
+          description: "A variable such as {{inputs.ltv}}, read when the plan is selected. When set it replaces customPriceValue; an empty or non-numeric value sends the real price."
+        }),
         mainPrice: select("Main price", ["full", "trial", "day", "week", "month"]),
         label: text("Label", { i18n: "value" }),
         oldPrice: group("Old price", {
@@ -19489,7 +19512,8 @@ var planPickerManifest = {
   capabilities: {
     writable: { value: "plan" },
     children: ["Plan" /* Plan */],
-    privileged: ["offers"]
+    privileged: ["offers"],
+    priceSource: { prop: "billing", truthy: true }
   },
   ssr: "hydrate",
   presets: [
@@ -20058,6 +20082,7 @@ var checkoutManifest = {
           showTryAgainButton: bool("Show try again"),
           showCardholderName: bool("Show cardholder name"),
           showOutsideSafari: bool("Show outside Safari"),
+          loadButtonFromApple: bool("Load button from Apple"),
           checkoutId: id("Checkout id"),
           mode: select("Mode", ["popup", "embedded"]),
           isUpsell: bool("Upsell"),
@@ -21605,7 +21630,7 @@ var walletButtonManifest = {
   inspector: {
     props: "override",
     styles: "normalized",
-    reason: "provider-branching panel (Solidgate linked/independent, Stripe-only fields); Primer preset color writes color+backgroundColor together"
+    reason: "provider-branching panel (Solidgate linked/independent, Stripe-only fields); Primer and independent Solidgate preset color writes color+backgroundColor together, independent Solidgate offers only roundness besides"
   }
 };
 
@@ -22411,7 +22436,8 @@ var PAYMENT_FAILURE_REASONS = [
   "invalid_card_details",
   "do_not_honor",
   "transaction_not_allowed",
-  "fraud"
+  "fraud",
+  "blocked_by_merchant_rule"
 ];
 
 // ../../packages/common/src/constants/actions.ts
@@ -22710,9 +22736,11 @@ var jsonCheckoutActionSchema = schemaObject({
   payload: checkoutActionPayloadExpressionSchema.optional().nullable(),
   delayMs: z2.number().optional(),
   showFallbackCheckout: z2.boolean().optional(),
+  fallbackFunnelMethods: z2.boolean().optional(),
   oneClickCardSilent: z2.boolean().optional(),
   oneClickCardNetworks: z2.array(z2.enum(CARD_NETWORKS)).optional(),
-  oneClickWalletConfirm: z2.boolean().optional()
+  oneClickWalletConfirm: z2.boolean().optional(),
+  oneClickDeclineFallback: z2.boolean().optional()
 });
 var jsonLinkActionSchema = schemaObject({
   type: z2.literal("link"),
@@ -23132,6 +23160,7 @@ var paddleCheckoutPayloadSchema = schemaObject({
   allowedPaymentMethods: z2.array(z2.string()).optional(),
   flow: z2.nativeEnum(PaddleCheckoutFlow),
   updateToPriceId: z2.string().nullable().optional(),
+  upgradePriceId: z2.string().optional(),
   email: z2.string().optional(),
   showAddTaxId: z2.boolean().optional()
 });
@@ -23190,6 +23219,8 @@ var primerCheckoutConfigSchema = providerSharedConfigSchema.extend({
   provider: z2.literal("primer" /* Primer */),
   priceId: z2.string(),
   priceExternalId: z2.string(),
+  priceSource: z2.enum(["fixed", "element"]).optional(),
+  priceElementId: z2.string().nullable().optional(),
   currency: z2.string().optional(),
   priceValue: z2.number().optional(),
   customPriceValue: z2.number().optional().nullable(),
@@ -23376,7 +23407,8 @@ var paymentMethodConfigApplePaySolidgateSchema = schemaObject({
       color: z2.enum(["black", "white-outline", "white"]).optional(),
       label: z2.enum(["buy", "pay", "check-out", "continue", "subscribe", "order"]).optional()
     }).optional(),
-    showOutsideSafari: z2.boolean().optional()
+    showOutsideSafari: z2.boolean().optional(),
+    loadButtonFromApple: z2.boolean().optional()
   }),
   ...paymentMethodCommonFields
 });
@@ -23740,11 +23772,6 @@ function flattenElementIssues(issues) {
 // ../../packages/common/src/utils/array.ts
 function asArray(value) {
   return Array.isArray(value) ? value : [];
-}
-
-// ../../packages/common/src/utils/object.ts
-function isRecord(value) {
-  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 // ../../packages/common/src/utils/css.ts

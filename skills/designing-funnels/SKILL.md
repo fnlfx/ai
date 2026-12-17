@@ -55,7 +55,9 @@ Load it before changing anything. This skill decides *what* to change; editing-f
   template's sample name. Asked to copy a named competitor, say you will not reuse their words,
   numbers, pictures, expert names or brand, and offer their structure, mechanics and offer shape.
   Words, prices and claims the user quotes from a competitor stay the competitor's: never use them
-  as the client's. A competitor's name or logo never reaches a screen, permission or not.
+  as the client's. A competitor's name or logo never reaches a screen, unless the user asked
+  for a copy of that funnel from its link and approved it after the warning (copying-funnels).
+  In a copy, the copy rules say which of these rules give way to the source.
 - **Honest urgency only.** A countdown or "limited-time" offer must really end: when it expires the
   visitor sees the full price, whatever is asked. Use the full-price twin in
   `references/timed-offers.md`. Never fake scarcity ("only 3 spots left"), never reset a timer to

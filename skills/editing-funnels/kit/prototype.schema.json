@@ -1190,6 +1190,37 @@
                                       "description": "Price point data saved when it was selected, rendered in the builder.",
                                       "$ref": "#/$defs/__schema71"
                                     },
+                                    "priceId": {
+                                      "description": "FunnelFox Billing price id of the price point, sent in checkout analytics.",
+                                      "$ref": "#/$defs/__schema72"
+                                    },
+                                    "productId": {
+                                      "description": "FunnelFox Billing product id of the price point, sent in checkout analytics.",
+                                      "$ref": "#/$defs/__schema73"
+                                    },
+                                    "flow": {
+                                      "type": "string",
+                                      "enum": [
+                                        "one-off",
+                                        "subscription",
+                                        "free_trial_subscription",
+                                        "paid_trial_subscription"
+                                      ]
+                                    },
+                                    "customPriceValue": {
+                                      "anyOf": [
+                                        {
+                                          "type": "number"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "customPriceVariable": {
+                                      "description": "A variable such as {{inputs.ltv}}, read when the plan is selected. When set it replaces customPriceValue; an empty or non-numeric value sends the real price.",
+                                      "$ref": "#/$defs/__schema74"
+                                    },
                                     "mainPrice": {
                                       "type": "string",
                                       "enum": [
@@ -1280,22 +1311,22 @@
                               "$ref": "#/$defs/__schema49"
                             },
                             "plan": {
-                              "$ref": "#/$defs/__schema72"
-                            },
-                            "activePlan": {
-                              "$ref": "#/$defs/__schema74"
-                            },
-                            "badge": {
                               "$ref": "#/$defs/__schema75"
                             },
-                            "priceBlock": {
-                              "$ref": "#/$defs/__schema76"
-                            },
-                            "activePriceBlock": {
+                            "activePlan": {
                               "$ref": "#/$defs/__schema77"
                             },
-                            "radiobutton": {
+                            "badge": {
                               "$ref": "#/$defs/__schema78"
+                            },
+                            "priceBlock": {
+                              "$ref": "#/$defs/__schema79"
+                            },
+                            "activePriceBlock": {
+                              "$ref": "#/$defs/__schema80"
+                            },
+                            "radiobutton": {
+                              "$ref": "#/$defs/__schema81"
                             },
                             "offerBadge": {
                               "type": "object",
@@ -1419,7 +1450,7 @@
                             },
                             "billing": {
                               "description": "Plans take their prices from FunnelFox Billing price points.",
-                              "$ref": "#/$defs/__schema79"
+                              "$ref": "#/$defs/__schema82"
                             }
                           },
                           "additionalProperties": false
@@ -1428,25 +1459,25 @@
                           "type": "object",
                           "properties": {
                             "container": {
-                              "$ref": "#/$defs/__schema80"
+                              "$ref": "#/$defs/__schema83"
                             },
                             "plan": {
-                              "$ref": "#/$defs/__schema72"
-                            },
-                            "activePlan": {
-                              "$ref": "#/$defs/__schema74"
-                            },
-                            "badge": {
                               "$ref": "#/$defs/__schema75"
                             },
-                            "priceBlock": {
-                              "$ref": "#/$defs/__schema76"
-                            },
-                            "activePriceBlock": {
+                            "activePlan": {
                               "$ref": "#/$defs/__schema77"
                             },
-                            "radiobutton": {
+                            "badge": {
                               "$ref": "#/$defs/__schema78"
+                            },
+                            "priceBlock": {
+                              "$ref": "#/$defs/__schema79"
+                            },
+                            "activePriceBlock": {
+                              "$ref": "#/$defs/__schema80"
+                            },
+                            "radiobutton": {
+                              "$ref": "#/$defs/__schema81"
                             }
                           },
                           "required": [
@@ -1534,10 +1565,10 @@
                                         "additionalProperties": false
                                       },
                                       "caption": {
-                                        "$ref": "#/$defs/__schema81"
+                                        "$ref": "#/$defs/__schema84"
                                       },
                                       "fallback": {
-                                        "$ref": "#/$defs/__schema82"
+                                        "$ref": "#/$defs/__schema85"
                                       },
                                       "enabled": {
                                         "type": "boolean"
@@ -1596,10 +1627,10 @@
                                         "additionalProperties": false
                                       },
                                       "caption": {
-                                        "$ref": "#/$defs/__schema81"
+                                        "$ref": "#/$defs/__schema84"
                                       },
                                       "fallback": {
-                                        "$ref": "#/$defs/__schema82"
+                                        "$ref": "#/$defs/__schema85"
                                       },
                                       "enabled": {
                                         "type": "boolean"
@@ -1655,10 +1686,10 @@
                                         "additionalProperties": false
                                       },
                                       "caption": {
-                                        "$ref": "#/$defs/__schema81"
+                                        "$ref": "#/$defs/__schema84"
                                       },
                                       "fallback": {
-                                        "$ref": "#/$defs/__schema82"
+                                        "$ref": "#/$defs/__schema85"
                                       },
                                       "enabled": {
                                         "type": "boolean"
@@ -1716,10 +1747,10 @@
                                         "additionalProperties": false
                                       },
                                       "caption": {
-                                        "$ref": "#/$defs/__schema81"
+                                        "$ref": "#/$defs/__schema84"
                                       },
                                       "fallback": {
-                                        "$ref": "#/$defs/__schema82"
+                                        "$ref": "#/$defs/__schema85"
                                       },
                                       "enabled": {
                                         "type": "boolean"
@@ -1763,10 +1794,10 @@
                                         "additionalProperties": false
                                       },
                                       "caption": {
-                                        "$ref": "#/$defs/__schema81"
+                                        "$ref": "#/$defs/__schema84"
                                       },
                                       "fallback": {
-                                        "$ref": "#/$defs/__schema82"
+                                        "$ref": "#/$defs/__schema85"
                                       },
                                       "enabled": {
                                         "type": "boolean"
@@ -1836,10 +1867,10 @@
                                         "additionalProperties": false
                                       },
                                       "caption": {
-                                        "$ref": "#/$defs/__schema81"
+                                        "$ref": "#/$defs/__schema84"
                                       },
                                       "fallback": {
-                                        "$ref": "#/$defs/__schema82"
+                                        "$ref": "#/$defs/__schema85"
                                       },
                                       "enabled": {
                                         "type": "boolean"
@@ -1909,15 +1940,18 @@
                                           },
                                           "showOutsideSafari": {
                                             "type": "boolean"
+                                          },
+                                          "loadButtonFromApple": {
+                                            "type": "boolean"
                                           }
                                         },
                                         "additionalProperties": false
                                       },
                                       "caption": {
-                                        "$ref": "#/$defs/__schema81"
+                                        "$ref": "#/$defs/__schema84"
                                       },
                                       "fallback": {
-                                        "$ref": "#/$defs/__schema82"
+                                        "$ref": "#/$defs/__schema85"
                                       },
                                       "enabled": {
                                         "type": "boolean"
@@ -1989,10 +2023,10 @@
                                         "additionalProperties": false
                                       },
                                       "caption": {
-                                        "$ref": "#/$defs/__schema81"
+                                        "$ref": "#/$defs/__schema84"
                                       },
                                       "fallback": {
-                                        "$ref": "#/$defs/__schema82"
+                                        "$ref": "#/$defs/__schema85"
                                       },
                                       "enabled": {
                                         "type": "boolean"
@@ -2071,10 +2105,10 @@
                                         "additionalProperties": false
                                       },
                                       "caption": {
-                                        "$ref": "#/$defs/__schema81"
+                                        "$ref": "#/$defs/__schema84"
                                       },
                                       "fallback": {
-                                        "$ref": "#/$defs/__schema82"
+                                        "$ref": "#/$defs/__schema85"
                                       },
                                       "enabled": {
                                         "type": "boolean"
@@ -2121,10 +2155,10 @@
                                         "additionalProperties": false
                                       },
                                       "caption": {
-                                        "$ref": "#/$defs/__schema81"
+                                        "$ref": "#/$defs/__schema84"
                                       },
                                       "fallback": {
-                                        "$ref": "#/$defs/__schema82"
+                                        "$ref": "#/$defs/__schema85"
                                       },
                                       "enabled": {
                                         "type": "boolean"
@@ -2226,10 +2260,10 @@
                                         "additionalProperties": false
                                       },
                                       "caption": {
-                                        "$ref": "#/$defs/__schema81"
+                                        "$ref": "#/$defs/__schema84"
                                       },
                                       "fallback": {
-                                        "$ref": "#/$defs/__schema82"
+                                        "$ref": "#/$defs/__schema85"
                                       },
                                       "enabled": {
                                         "type": "boolean"
@@ -2279,10 +2313,10 @@
                                         "additionalProperties": false
                                       },
                                       "caption": {
-                                        "$ref": "#/$defs/__schema81"
+                                        "$ref": "#/$defs/__schema84"
                                       },
                                       "fallback": {
-                                        "$ref": "#/$defs/__schema82"
+                                        "$ref": "#/$defs/__schema85"
                                       },
                                       "enabled": {
                                         "type": "boolean"
@@ -2341,10 +2375,10 @@
                                         "additionalProperties": false
                                       },
                                       "caption": {
-                                        "$ref": "#/$defs/__schema81"
+                                        "$ref": "#/$defs/__schema84"
                                       },
                                       "fallback": {
-                                        "$ref": "#/$defs/__schema82"
+                                        "$ref": "#/$defs/__schema85"
                                       },
                                       "enabled": {
                                         "type": "boolean"
@@ -2797,7 +2831,7 @@
                                   "$ref": "#/$defs/__schema12"
                                 },
                                 "textDecoration": {
-                                  "$ref": "#/$defs/__schema73"
+                                  "$ref": "#/$defs/__schema76"
                                 }
                               },
                               "additionalProperties": false
@@ -2865,7 +2899,7 @@
                               "$ref": "#/$defs/__schema49"
                             },
                             "image": {
-                              "$ref": "#/$defs/__schema83"
+                              "$ref": "#/$defs/__schema86"
                             }
                           },
                           "additionalProperties": false
@@ -2924,7 +2958,7 @@
                               "type": "object",
                               "properties": {
                                 "opacity": {
-                                  "$ref": "#/$defs/__schema84"
+                                  "$ref": "#/$defs/__schema87"
                                 },
                                 "borderRadius": {
                                   "$ref": "#/$defs/__schema8"
@@ -3028,7 +3062,7 @@
                               "type": "object",
                               "properties": {
                                 "opacity": {
-                                  "$ref": "#/$defs/__schema84"
+                                  "$ref": "#/$defs/__schema87"
                                 },
                                 "align": {
                                   "$ref": "#/$defs/__schema3"
@@ -3102,7 +3136,7 @@
                             },
                             "preserveFormatting": {
                               "description": "Keep original styles, line breaks, and structure from word processors on paste (RTF-like content).",
-                              "$ref": "#/$defs/__schema85"
+                              "$ref": "#/$defs/__schema88"
                             }
                           },
                           "required": [
@@ -3111,7 +3145,7 @@
                           "additionalProperties": false
                         },
                         "styles": {
-                          "$ref": "#/$defs/__schema86"
+                          "$ref": "#/$defs/__schema89"
                         }
                       },
                       "required": [
@@ -3505,7 +3539,7 @@
                               "additionalProperties": false
                             },
                             "value": {
-                              "$ref": "#/$defs/__schema87"
+                              "$ref": "#/$defs/__schema90"
                             },
                             "markerContainer": {
                               "type": "object",
@@ -3538,10 +3572,10 @@
                               "additionalProperties": false
                             },
                             "markerText": {
-                              "$ref": "#/$defs/__schema87"
+                              "$ref": "#/$defs/__schema90"
                             },
                             "markerImage": {
-                              "$ref": "#/$defs/__schema83"
+                              "$ref": "#/$defs/__schema86"
                             }
                           },
                           "additionalProperties": false
@@ -4139,10 +4173,10 @@
                               "type": "boolean"
                             },
                             "min": {
-                              "$ref": "#/$defs/__schema88"
+                              "$ref": "#/$defs/__schema91"
                             },
                             "max": {
-                              "$ref": "#/$defs/__schema88"
+                              "$ref": "#/$defs/__schema91"
                             },
                             "placeholders": {
                               "type": "object",
@@ -4379,7 +4413,7 @@
                                   "$ref": "#/$defs/__schema3"
                                 },
                                 "columns": {
-                                  "$ref": "#/$defs/__schema84"
+                                  "$ref": "#/$defs/__schema87"
                                 },
                                 "gap": {
                                   "$ref": "#/$defs/__schema8"
@@ -4782,7 +4816,7 @@
                                 },
                                 "animationEasing": {
                                   "description": "CSS easing: linear, ease, ease-in, ease-out or ease-in-out, or any other CSS easing function such as cubic-bezier(0.75, 0, 0, 1).",
-                                  "$ref": "#/$defs/__schema89"
+                                  "$ref": "#/$defs/__schema92"
                                 },
                                 "pulseShadowColor": {
                                   "$ref": "#/$defs/__schema6"
@@ -4850,16 +4884,16 @@
                               "type": "object",
                               "properties": {
                                 "email": {
-                                  "$ref": "#/$defs/__schema90"
+                                  "$ref": "#/$defs/__schema93"
                                 },
                                 "facebook": {
-                                  "$ref": "#/$defs/__schema90"
+                                  "$ref": "#/$defs/__schema93"
                                 },
                                 "google": {
-                                  "$ref": "#/$defs/__schema90"
+                                  "$ref": "#/$defs/__schema93"
                                 },
                                 "apple": {
-                                  "$ref": "#/$defs/__schema90"
+                                  "$ref": "#/$defs/__schema93"
                                 }
                               },
                               "additionalProperties": false
@@ -4967,7 +5001,7 @@
                           "type": "object",
                           "properties": {
                             "container": {
-                              "$ref": "#/$defs/__schema80"
+                              "$ref": "#/$defs/__schema83"
                             },
                             "item": {
                               "type": "object",
@@ -5042,7 +5076,7 @@
                                   "$ref": "#/$defs/__schema8"
                                 },
                                 "textDecoration": {
-                                  "$ref": "#/$defs/__schema73"
+                                  "$ref": "#/$defs/__schema76"
                                 }
                               },
                               "additionalProperties": false
@@ -5100,7 +5134,7 @@
                           "additionalProperties": false
                         },
                         "styles": {
-                          "$ref": "#/$defs/__schema86"
+                          "$ref": "#/$defs/__schema89"
                         }
                       },
                       "required": [
@@ -5137,13 +5171,13 @@
                               "type": "object",
                               "properties": {
                                 "product": {
-                                  "$ref": "#/$defs/__schema91"
+                                  "$ref": "#/$defs/__schema94"
                                 },
                                 "total": {
-                                  "$ref": "#/$defs/__schema91"
+                                  "$ref": "#/$defs/__schema94"
                                 },
                                 "next": {
-                                  "$ref": "#/$defs/__schema91"
+                                  "$ref": "#/$defs/__schema94"
                                 }
                               },
                               "required": [
@@ -5384,7 +5418,7 @@
                                   "$ref": "#/$defs/__schema8"
                                 },
                                 "textDecoration": {
-                                  "$ref": "#/$defs/__schema73"
+                                  "$ref": "#/$defs/__schema76"
                                 },
                                 "width": {
                                   "$ref": "#/$defs/__schema8"
@@ -5474,7 +5508,7 @@
                                   "$ref": "#/$defs/__schema8"
                                 },
                                 "textDecoration": {
-                                  "$ref": "#/$defs/__schema73"
+                                  "$ref": "#/$defs/__schema76"
                                 },
                                 "x1LabelColor": {
                                   "$ref": "#/$defs/__schema6"
@@ -5625,7 +5659,7 @@
               "children": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/$defs/__schema92"
+                  "$ref": "#/$defs/__schema95"
                 }
               }
             },
@@ -5650,7 +5684,7 @@
       "items": {
         "anyOf": [
           {
-            "$ref": "#/$defs/__schema93"
+            "$ref": "#/$defs/__schema96"
           },
           {
             "type": "object",
@@ -5668,7 +5702,7 @@
               "children": {
                 "type": "array",
                 "items": {
-                  "$ref": "#/$defs/__schema93"
+                  "$ref": "#/$defs/__schema96"
                 }
               }
             },
@@ -7302,6 +7336,9 @@
             "showFallbackCheckout": {
               "type": "boolean"
             },
+            "fallbackFunnelMethods": {
+              "type": "boolean"
+            },
             "oneClickCardSilent": {
               "type": "boolean"
             },
@@ -7325,6 +7362,9 @@
               }
             },
             "oneClickWalletConfirm": {
+              "type": "boolean"
+            },
+            "oneClickDeclineFallback": {
               "type": "boolean"
             }
           },
@@ -8234,7 +8274,8 @@
                   "invalid_card_details",
                   "do_not_honor",
                   "transaction_not_allowed",
-                  "fraud"
+                  "fraud",
+                  "blocked_by_merchant_rule"
                 ]
               },
               "action": {
@@ -8317,6 +8358,23 @@
         },
         "priceExternalId": {
           "type": "string"
+        },
+        "priceSource": {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "element"
+          ]
+        },
+        "priceElementId": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "currency": {
           "type": "string"
@@ -8934,6 +8992,15 @@
     },
     "__schema71": {},
     "__schema72": {
+      "type": "string"
+    },
+    "__schema73": {
+      "type": "string"
+    },
+    "__schema74": {
+      "type": "string"
+    },
+    "__schema75": {
       "type": "object",
       "properties": {
         "width": {
@@ -9006,7 +9073,7 @@
           "$ref": "#/$defs/__schema8"
         },
         "textDecoration": {
-          "$ref": "#/$defs/__schema73"
+          "$ref": "#/$defs/__schema76"
         },
         "primaryColor": {
           "$ref": "#/$defs/__schema6"
@@ -9035,7 +9102,7 @@
       },
       "additionalProperties": false
     },
-    "__schema73": {
+    "__schema76": {
       "anyOf": [
         {
           "type": "object",
@@ -9061,7 +9128,7 @@
         }
       ]
     },
-    "__schema74": {
+    "__schema77": {
       "type": "object",
       "properties": {
         "backgroundColor": {
@@ -9076,7 +9143,7 @@
       },
       "additionalProperties": false
     },
-    "__schema75": {
+    "__schema78": {
       "type": "object",
       "properties": {
         "color": {
@@ -9098,7 +9165,7 @@
           "$ref": "#/$defs/__schema8"
         },
         "textDecoration": {
-          "$ref": "#/$defs/__schema73"
+          "$ref": "#/$defs/__schema76"
         },
         "fullWidth": {
           "type": "boolean"
@@ -9120,7 +9187,7 @@
       },
       "additionalProperties": false
     },
-    "__schema76": {
+    "__schema79": {
       "type": "object",
       "properties": {
         "color": {
@@ -9142,7 +9209,7 @@
           "$ref": "#/$defs/__schema8"
         },
         "textDecoration": {
-          "$ref": "#/$defs/__schema73"
+          "$ref": "#/$defs/__schema76"
         },
         "smallFractions": {
           "type": "boolean"
@@ -9184,7 +9251,7 @@
       },
       "additionalProperties": false
     },
-    "__schema77": {
+    "__schema80": {
       "type": "object",
       "properties": {
         "color": {
@@ -9206,7 +9273,7 @@
           "$ref": "#/$defs/__schema8"
         },
         "textDecoration": {
-          "$ref": "#/$defs/__schema73"
+          "$ref": "#/$defs/__schema76"
         },
         "backgroundColor": {
           "$ref": "#/$defs/__schema6"
@@ -9223,7 +9290,7 @@
       },
       "additionalProperties": false
     },
-    "__schema78": {
+    "__schema81": {
       "type": "object",
       "properties": {
         "color": {
@@ -9238,10 +9305,10 @@
       },
       "additionalProperties": false
     },
-    "__schema79": {
+    "__schema82": {
       "type": "boolean"
     },
-    "__schema80": {
+    "__schema83": {
       "type": "object",
       "properties": {
         "spacingTop": {
@@ -9310,17 +9377,17 @@
       },
       "additionalProperties": false
     },
-    "__schema81": {
+    "__schema84": {
       "type": "string"
     },
-    "__schema82": {
+    "__schema85": {
       "type": "boolean"
     },
-    "__schema83": {
+    "__schema86": {
       "type": "object",
       "properties": {
         "opacity": {
-          "$ref": "#/$defs/__schema84"
+          "$ref": "#/$defs/__schema87"
         },
         "align": {
           "$ref": "#/$defs/__schema3"
@@ -9361,7 +9428,7 @@
       },
       "additionalProperties": false
     },
-    "__schema84": {
+    "__schema87": {
       "anyOf": [
         {
           "type": "object",
@@ -9387,10 +9454,10 @@
         }
       ]
     },
-    "__schema85": {
+    "__schema88": {
       "type": "boolean"
     },
-    "__schema86": {
+    "__schema89": {
       "type": "object",
       "properties": {
         "container": {
@@ -9402,7 +9469,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema87": {
+    "__schema90": {
       "type": "object",
       "properties": {
         "color": {
@@ -9423,7 +9490,7 @@
       },
       "additionalProperties": false
     },
-    "__schema88": {
+    "__schema91": {
       "anyOf": [
         {
           "type": "object",
@@ -9462,10 +9529,10 @@
         }
       ]
     },
-    "__schema89": {
+    "__schema92": {
       "type": "string"
     },
-    "__schema90": {
+    "__schema93": {
       "type": "object",
       "properties": {
         "enabled": {
@@ -9480,7 +9547,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema91": {
+    "__schema94": {
       "type": "object",
       "properties": {
         "text": {
@@ -9493,7 +9560,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema92": {
+    "__schema95": {
       "type": "object",
       "properties": {
         "id": {
@@ -9502,7 +9569,7 @@
         "children": {
           "type": "array",
           "items": {
-            "$ref": "#/$defs/__schema92"
+            "$ref": "#/$defs/__schema95"
           }
         }
       },
@@ -9511,7 +9578,7 @@
       ],
       "additionalProperties": false
     },
-    "__schema93": {
+    "__schema96": {
       "type": "object",
       "properties": {
         "id": {

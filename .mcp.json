@@ -3,6 +3,29 @@
     "funnelfox": {
       "type": "http",
       "url": "https://mcp.funnelfox.com/mcp"
+    },
+    "browser": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.86",
+        "--headless",
+        "--isolated",
+        "--device",
+        "iPhone 15",
+        "--viewport-size",
+        "390x844",
+        "--block-service-workers",
+        "--snapshot-mode",
+        "none",
+        "--no-webmcp",
+        "--config",
+        "${CLAUDE_PLUGIN_ROOT}/skills/copying-funnels/scripts/browser.json",
+        "--init-script",
+        "${CLAUDE_PLUGIN_ROOT}/skills/copying-funnels/scripts/capture.js",
+        "--output-dir",
+        "funnelfox/captures/.browser"
+      ]
     }
   }
 }
